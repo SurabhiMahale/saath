@@ -1,4 +1,4 @@
-"""Settings for SolveMyCase, read from environment variables and the .env file."""
+"""Settings for SAATH, read from environment variables and the .env file."""
 
 from functools import lru_cache
 

@@ -9,7 +9,7 @@ from app.rules import load_rules
 from app.search import LawSearch
 from app.tools import CalculateDeadline, EvidenceChecklist, FindAuthority, SearchLaw, Toolbox, Topic
 
-server = MCPServer("solvemycase")
+server = MCPServer("saath")
 _corpus = load_corpus()
 _engine, _rules = LawSearch(_corpus), load_rules(_corpus)
 

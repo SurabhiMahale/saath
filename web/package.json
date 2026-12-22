@@ -1,5 +1,5 @@
 {
-  "name": "solvemycase-web",
+  "name": "saath-web",
   "private": true,
   "scripts": {
     "dev": "next dev",

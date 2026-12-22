@@ -1,4 +1,4 @@
-# SolveMyCase: system design (women's legal rights)
+# SAATH: system design (women's legal rights)
 
 Status: proposed design. Built so far: settings, LLM client, corpus models and loader. Every number marked "target" is a goal, not a result. Every law named here must be checked against official text before it enters the corpus.
 

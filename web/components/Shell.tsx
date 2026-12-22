@@ -89,8 +89,11 @@ export default function Shell({ children }: { children: ReactNode }) {
 function Brand({ small = false }: { small?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
-      <span className="grid size-9 place-items-center rounded-2xl bg-rose text-on-rose"><Scale aria-hidden className="size-5" /></span>
-      <span className={cn("text-lg", small && "sr-only sm:not-sr-only")}>SolveMyCase</span>
+      <span className="grid size-9 shrink-0 place-items-center rounded-2xl bg-rose text-on-rose"><Scale aria-hidden className="size-5" /></span>
+      <span className={cn("leading-tight", small && "sr-only min-[27rem]:not-sr-only")}>
+        <span className="block whitespace-nowrap text-lg tracking-wide">SAATH</span>
+        <span className={cn("block text-xs font-medium tracking-normal text-soft", small && "hidden sm:block")}>Legal AI for women</span>
+      </span>
     </Link>
   );
 }

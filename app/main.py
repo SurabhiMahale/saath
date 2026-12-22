@@ -28,7 +28,7 @@ from app.search import LawSearch
 from app.tools import DraftFields, write_draft
 
 log = logging.getLogger(__name__)
-app = FastAPI(title="SolveMyCase", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="SAATH", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @lru_cache

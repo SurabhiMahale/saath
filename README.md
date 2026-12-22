@@ -1,4 +1,6 @@
-# SolveMyCase
+# SAATH
+
+*Saath* (साथ) means "together" in Hindi.
 
 Legal information for women in India facing abuse or harassment: which laws apply, what to do next and where to go, with checked sources. A rebuild of the SolveMyCase team capstone with a new focus.
 
