@@ -1,0 +1,54 @@
+[
+  {
+    "id": "posh_complaint",
+    "title": "Complain about workplace sexual harassment",
+    "source_id": "posh_2013_s9",
+    "quote": "within a period of three months from the date of last incident",
+    "amount": 3,
+    "unit": "months",
+    "counted_from": "the last incident",
+    "applies_to": [
+      "posh_2013_s9"
+    ],
+    "note": "The committee can allow up to three more months if circumstances prevented an earlier complaint."
+  },
+  {
+    "id": "posh_appeal",
+    "title": "Appeal against the workplace committee's recommendations",
+    "source_id": "posh_2013_s18",
+    "quote": "within a period of ninety days of the recommendations",
+    "amount": 90,
+    "unit": "days",
+    "counted_from": "the recommendations",
+    "applies_to": [
+      "posh_2013_s18"
+    ]
+  },
+  {
+    "id": "dv_appeal",
+    "title": "Appeal against a Magistrate's order under the Domestic Violence Act",
+    "source_id": "dv_2005_s29",
+    "quote": "within thirty days from the date on which the order made by the Magistrate is served",
+    "amount": 30,
+    "unit": "days",
+    "counted_from": "the date the order was served, on her or on the respondent, whichever is later",
+    "applies_to": [
+      "dv_2005_s29"
+    ]
+  },
+  {
+    "id": "offence_up_to_3_years",
+    "title": "Report an offence punishable with more than one and up to three years in prison",
+    "source_id": "bnss_2023_s514",
+    "quote": "three years, if the offence is punishable with imprisonment for a term exceeding one year but not exceeding three years",
+    "amount": 3,
+    "unit": "years",
+    "counted_from": "the offence",
+    "applies_to": [
+      "bns_2023_s85",
+      "bns_2023_s79",
+      "bns_2023_s351"
+    ],
+    "note": "A court can accept a late case in some situations. More serious offences have no limit in this section. Cruelty can be a continuing offence, so get legal advice before assuming it is too late."
+  }
+]

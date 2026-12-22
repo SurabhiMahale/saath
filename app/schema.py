@@ -2,24 +2,25 @@
 
 from datetime import date
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
-OFFICIAL_HOSTS = ("indiacode.gov.in", "indiacode.nic.in", "indiankanoon.org")
+OFFICIAL_HOSTS = ("indiacode.gov.in", "indiacode.nic.in", "registry.opendata.aws")
 
 
 class Domain(str, Enum):
-    MOTOR_VEHICLE = "motor_vehicle_accident"
-    PROPERTY = "property_conflict"
-    CONSUMER = "consumer_rights"
-    GENERAL = "general_dispute"  # also used for criminal law, which applies in every domain
+    DOMESTIC_VIOLENCE = "domestic_violence"
+    DOWRY = "dowry"
+    SEXUAL_OFFENCES = "sexual_offences"
+    WORKPLACE_HARASSMENT = "workplace_harassment"
+    PROCEDURE = "procedure"  # police, courts, medical help and legal aid; useful for every topic
+    GENERAL = "general"  # other laws that can apply to any topic, such as threats
 
 
 class Category(str, Enum):
     CRIMINAL = "criminal"
     CIVIL = "civil"
-    CONSUMER = "consumer"
-    TRAFFIC = "traffic"
 
 
 class TextKind(str, Enum):
@@ -59,6 +60,7 @@ class SourceRecord(StrictModel):
     text_kind: TextKind
     source_url: HttpUrl
     domain: Domain
+    last_checked: date | None = None  # when the text was last compared with its source
     note: str | None = None  # our own comment; never mixed into `text`
 
     @field_validator("source_url")
@@ -97,12 +99,47 @@ class LegalProvision(SourceRecord):
 
 
 class LegalPrecedent(SourceRecord):
-    """One judgment."""
+    """One extract from a judgment, in the court's own words (never the editor's summary)."""
 
+    topic: str  # what the extract decides, in plain words
     court: str
+    pages: str = Field(pattern=r"^\d+(-\d+)?$")  # page numbers in the S.C.R. report
     citation: str
     year: int = Field(ge=1800, le=2100)
-    disposition: str | None = None
+
+
+# --- Fixed rules (used by code, never written by the model) ----------------
+
+
+class Helpline(StrictModel):
+    id: str
+    number: str = Field(pattern=r"^\d{3,5}$")
+    name: str
+    use_for: str
+    source_url: HttpUrl
+    last_checked: date
+
+
+class LawRule(StrictModel):
+    """A rule taken from a corpus section. `quote` must appear word for word in that section."""
+
+    id: str
+    title: str
+    source_id: str
+    quote: str = Field(min_length=10)
+
+
+class Deadline(LawRule):
+    amount: int = Field(ge=1)
+    unit: Literal["days", "months", "years"]
+    counted_from: str
+    applies_to: list[str]  # doc_ids of the sections it covers
+    note: str | None = None
+
+
+class Authority(LawRule):
+    domains: list[Domain]
+    when: str
 
 
 # --- Search results and answer --------------------------------------------

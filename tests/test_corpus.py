@@ -5,6 +5,8 @@ from datetime import date
 import pytest
 
 from app.ingest import CORPUS_DIR, CorpusError, load_corpus
+from app.rules import RULES_DIR, load_rules
+from app.schema import Domain, TextKind
 
 
 @pytest.fixture
@@ -32,7 +34,9 @@ def by_id():
 
 def test_full_corpus_loads():
     corpus = load_corpus()
-    assert (len(corpus.provisions), len(corpus.precedents)) == (47, 9)
+    provisions = corpus.provisions
+    assert (len(provisions), len(corpus.precedents)) == (85, 6)
+    assert {p.domain for p in provisions} == set(Domain)
 
 
 @pytest.mark.parametrize(
@@ -48,7 +52,7 @@ def test_full_corpus_loads():
 )
 def test_bad_field_is_rejected_by_name(broken, field, value):
     message = broken(lambda rows: rows[0].update({field: value}))
-    assert "central_bns_2023_sec_316" in message and field in message
+    assert "dv_2005_s2" in message and field in message
 
 
 def test_every_bad_record_is_reported(broken):
@@ -78,12 +82,40 @@ def test_missing_file_is_reported(tmp_path):
 
 @pytest.mark.parametrize("day, old, new", [(date(2024, 6, 30), True, False), (date(2024, 7, 1), False, True)])
 def test_criminal_law_switches_on_1_july_2024(by_id, day, old, new):
-    ipc = by_id["central_ipc_1860_sec_279"]
+    ipc = by_id["ipc_1860_s498A"]
     assert ipc.applies_on(day) is old
     assert by_id[ipc.replaced_by].applies_on(day) is new
 
 
-def test_no_status_notes_left_inside_the_law_text(by_id):
+def test_text_is_clean(by_id):
     for p in by_id.values():
-        assert "[" not in p.text + p.title, p.doc_id
-        assert "\ufffd" not in p.text, p.doc_id
+        for junk in ("<", "&nbsp;", "\ufffd", "w.e.f", "Subs. by", "STATE AMENDMENT", "[Repealed"):
+            assert junk not in p.text, (p.doc_id, junk)
+        assert not p.text.lstrip("[").startswith(f"{p.section_number}."), p.doc_id
+
+
+def test_current_law_is_official_and_checked(by_id):
+    for p in by_id.values():
+        if p.repealed_on is None:
+            assert p.text_kind is TextKind.OFFICIAL and p.last_checked, p.doc_id
+
+
+def test_key_wording_is_present(by_id):
+    assert "property or valuable security" in by_id["dowry_1961_s2"].text
+    assert '"aggrieved person" means any woman' in by_id["dv_2005_s2"].text
+    assert "commits the offence of stalking" in by_id["bns_2023_s78"].text
+
+
+def test_rules_match_the_law():
+    rules = load_rules(load_corpus())
+    assert rules.helplines["emergency"].number == "112"
+    assert rules.deadlines["posh_complaint"].amount == 3
+
+
+def test_rule_with_invented_quote_is_rejected(tmp_path):
+    for f in RULES_DIR.glob("*.json"):
+        shutil.copy(f, tmp_path)
+    path = tmp_path / "deadlines.json"
+    path.write_text(path.read_text(encoding="utf-8").replace("ninety days", "ninety weeks"), encoding="utf-8")
+    with pytest.raises(CorpusError, match="posh_appeal: quote not found"):
+        load_rules(load_corpus(), tmp_path)

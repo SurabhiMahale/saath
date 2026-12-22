@@ -1,0 +1,89 @@
+[
+  {
+    "id": "police",
+    "title": "Any police station",
+    "domains": [
+      "domestic_violence",
+      "dowry",
+      "sexual_offences",
+      "workplace_harassment"
+    ],
+    "when": "To report a serious offence. It can be any station, not only the local one.",
+    "source_id": "bnss_2023_s173",
+    "quote": "irrespective of the area where the offence is committed"
+  },
+  {
+    "id": "protection_officer",
+    "title": "Protection Officer",
+    "domains": [
+      "domestic_violence"
+    ],
+    "when": "For help with a domestic violence complaint. Someone else can also inform them.",
+    "source_id": "dv_2005_s4",
+    "quote": "may give information about it to the concerned Protection Officer"
+  },
+  {
+    "id": "magistrate",
+    "title": "Magistrate",
+    "domains": [
+      "domestic_violence"
+    ],
+    "when": "To ask for protection, residence, money or custody orders.",
+    "source_id": "dv_2005_s12",
+    "quote": "may present an application to the Magistrate seeking one or more reliefs under this Act"
+  },
+  {
+    "id": "dowry_officer",
+    "title": "Dowry Prohibition Officer",
+    "domains": [
+      "dowry"
+    ],
+    "when": "To report a dowry demand.",
+    "source_id": "dowry_1961_s8B",
+    "quote": "Dowry Prohibition Officers"
+  },
+  {
+    "id": "internal_committee",
+    "title": "Internal Committee at the workplace",
+    "domains": [
+      "workplace_harassment"
+    ],
+    "when": "When the workplace has one.",
+    "source_id": "posh_2013_s9",
+    "quote": "a complaint of sexual harassment at workplace to the Internal Committee if so constituted"
+  },
+  {
+    "id": "local_committee",
+    "title": "Local Committee of the district",
+    "domains": [
+      "workplace_harassment"
+    ],
+    "when": "When the workplace has fewer than ten workers, or the complaint is against the employer.",
+    "source_id": "posh_2013_s6",
+    "quote": "due to having less than ten workers or if the complaint is against the employer himself"
+  },
+  {
+    "id": "hospital",
+    "title": "Any hospital, public or private",
+    "domains": [
+      "sexual_offences"
+    ],
+    "when": "For free treatment after rape or an acid attack.",
+    "source_id": "bnss_2023_s397",
+    "quote": "shall immediately, provide the first-aid or medical treatment, free of cost"
+  },
+  {
+    "id": "legal_aid",
+    "title": "Legal Services Authority",
+    "domains": [
+      "domestic_violence",
+      "dowry",
+      "sexual_offences",
+      "workplace_harassment",
+      "procedure"
+    ],
+    "when": "For a free lawyer. Women qualify whatever their income.",
+    "source_id": "legal_aid_1987_s12",
+    "quote": "a woman or a child"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "emergency",
+    "number": "112",
+    "name": "Emergency",
+    "use_for": "Immediate danger: police, ambulance, fire",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "women",
+    "number": "181",
+    "name": "Women Helpline",
+    "use_for": "Support, shelter and police help for women",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "ncw",
+    "number": "14490",
+    "name": "National Commission for Women helpline",
+    "use_for": "Support for women, 24 hours",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "child",
+    "number": "1098",
+    "name": "Child Helpline",
+    "use_for": "Anyone under 18",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "cyber",
+    "number": "1930",
+    "name": "Cyber Crime Helpline",
+    "use_for": "Online abuse and fraud",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines/",
+    "last_checked": "2026-12-22"
+  },
+  {
+    "id": "legal_aid",
+    "number": "15100",
+    "name": "NALSA legal aid",
+    "use_for": "Free legal help",
+    "source_url": "https://nalsa.gov.in/",
+    "last_checked": "2026-12-22"
+  }
+]
