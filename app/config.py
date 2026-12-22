@@ -1,0 +1,24 @@
+"""Settings for SolveMyCase, read from environment variables and the .env file."""
+
+from functools import lru_cache
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    # env_ignore_empty: a blank line like "GEMINI_API_KEY=" counts as no key.
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
+
+    gemini_api_key: SecretStr | None = None  # hidden when printed
+    # Gemini's OpenAI-compatible address, so the openai library works unchanged.
+    llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
+    model_primary: str = "gemini-3.8-flash"
+    model_fast: str = "gemini-3.5-flash-lite"
+    llm_timeout_seconds: float = 30.0
+    llm_max_retries: int = 2
+
+
+@lru_cache  # read the settings once, reuse everywhere
+def get_settings() -> Settings:
+    return Settings()
