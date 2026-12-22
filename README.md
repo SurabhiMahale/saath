@@ -64,21 +64,21 @@ python -m app.mcp_server          # share the read-only tools with other AI apps
 pytest                 # run the tests
 ```
 
-## Progress
+## Results so far
 
-See [plan.md](plan.md) for what each phase covers and [docs/system-design.md](docs/system-design.md) for the design.
+25 invented legal stories with 29 expected laws, all run on the same Gemini models:
 
-- [x] Phase 1: setup and config
-- [x] Phase 2: legal corpus
-- [x] Phase 3: embeddings and vector database
-- [x] Phase 4: hybrid search
-- [x] Phase 5: baseline RAG and first test set
-- [x] Phase 6: input guardrails, intake and query rewriting
-- [x] Phase 7: reranking and applicability
-- [x] Phase 8: answer and output guardrails
-- [x] Phase 9: LangGraph workflow
-- [x] Phase 10: evaluation
-- [ ] Phase 11: API, website and hosting (built, not deployed yet)
-- [x] Phase 12: agent and MCP server
+| System | Expected laws cited | Stories fully right |
+| --- | --- | --- |
+| Gemini alone | 21 of 29 | 19 of 25 |
+| Simple search + Gemini | 26 of 29 | 22 of 25 |
+| **SAATH** | **28 of 29** | **24 of 25** |
 
-Later features, including document upload, are in the [future roadmap](plan.md#future-roadmap).
+Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
+
+## Roadmap
+
+- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 14-25 seconds, target under 10), tracing without message text
+- **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
+- **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
+- **Never:** predicting who will win, or filing or sending anything for the user
