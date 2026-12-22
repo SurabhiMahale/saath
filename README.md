@@ -18,6 +18,8 @@ Then open `.env` and add your Gemini API key (from Google AI Studio) after `GEMI
 ```powershell
 python -m app.llm      # test the API key
 python -m app.ingest   # check the legal corpus
+python -m app.embeddings          # update the search index after changing laws
+python -m eval.compare_search     # compare search methods
 pytest                 # run the tests
 ```
 
@@ -27,8 +29,8 @@ See [plan.md](plan.md) for what each phase covers and [docs/system-design.md](do
 
 - [x] Phase 1: setup and config
 - [ ] Phase 2: legal corpus (in progress)
-- [ ] Phase 3: embeddings and vector database
-- [ ] Phase 4: hybrid search
+- [x] Phase 3: embeddings and vector database
+- [x] Phase 4: hybrid search
 - [ ] Phase 5: baseline RAG and first test set
 - [ ] Phase 6: input guardrails, intake and query rewriting
 - [ ] Phase 7: reranking and applicability

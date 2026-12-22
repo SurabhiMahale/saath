@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     model_primary: str = "gemini-3.8-flash"
     model_fast: str = "gemini-3.5-flash-lite"
+    model_embedding: str = "gemini-embedding-001"
+    embedding_size: int = 768
     llm_timeout_seconds: float = 30.0
     llm_max_retries: int = 2
 

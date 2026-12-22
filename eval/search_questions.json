@@ -1,0 +1,295 @@
+[
+  {
+    "question": "My husband beats me and my mother-in-law insults me every day",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s3"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "They want to throw me out of the house because it is in my husband's name",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s17",
+      "dv_2005_s19"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "I need the court to order him to stay away from me",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s18"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My husband has stopped giving me money for the children's school fees and food",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s20",
+      "dv_2005_s3"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My in-laws keep asking my parents for a car and cash after the wedding",
+    "on": "2026-12-01",
+    "expected": [
+      "dowry_1961_s2",
+      "dowry_1961_s4",
+      "bns_2023_s86"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My in-laws took all my wedding jewellery and won't return it",
+    "on": "2026-12-01",
+    "expected": [
+      "dowry_1961_s6"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My sister died in a fire two years after her marriage and they were demanding dowry",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s80"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "A man from my college follows me home every day even after I told him to stop",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s78"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My ex is threatening to post my private photos online",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s77",
+      "bns_2023_s351"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "A stranger groped me on the bus",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s74",
+      "bns_2023_s75"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My manager keeps sending me dirty messages and says I will lose my job if I refuse him",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s2",
+      "posh_2013_s3",
+      "bns_2023_s75"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "How long do I have to complain about harassment at my office?",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s9"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Our shop has only five workers and the owner himself harasses me, where do I complain?",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s6"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Can I get leave or a transfer while the office is looking into my complaint?",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s12"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "The police refused to write my complaint",
+    "on": "2026-12-01",
+    "expected": [
+      "bnss_2023_s173",
+      "lalita_kumari_2013_fir_mandatory"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "I cannot afford a lawyer",
+    "on": "2026-12-01",
+    "expected": [
+      "legal_aid_1987_s12",
+      "legal_aid_1987_s13"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Can a private hospital refuse to treat me after an assault?",
+    "on": "2026-12-01",
+    "expected": [
+      "bnss_2023_s397"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "A neighbour is touching a 12 year old girl, do I have to report it?",
+    "on": "2026-12-01",
+    "expected": [
+      "pocso_2012_s19",
+      "pocso_2012_s21"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "He threw acid on my face",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s124"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Can I file a domestic violence case against my mother-in-law?",
+    "on": "2026-12-01",
+    "expected": [
+      "hiral_harsora_2016_women_respondents",
+      "dv_2005_s2"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "498A",
+    "on": "2023-05-10",
+    "expected": [
+      "ipc_1860_s498A"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "In 2023 a man kept following me and messaging me after I said no",
+    "on": "2023-03-01",
+    "expected": [
+      "ipc_1860_s354D"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "In 2022 my husband and his family tortured me for money",
+    "on": "2022-08-15",
+    "expected": [
+      "ipc_1860_s498A"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "The newspaper printed the name of a rape victim",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s72"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "BNS 78",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s78"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "What is the punishment under section 85 BNS?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s85"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "Section 354D IPC",
+    "on": "2023-05-10",
+    "expected": [
+      "ipc_1860_s354D"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "section 19 POSH Act",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s19"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "BNSS 397",
+    "on": "2026-12-01",
+    "expected": [
+      "bnss_2023_s397"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "section 2(q) Domestic Violence Act respondent",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s2",
+      "hiral_harsora_2016_women_respondents"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "Dowry Prohibition Act section 8A",
+    "on": "2026-12-01",
+    "expected": [
+      "dowry_1961_s8A"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "IPC 509",
+    "on": "2023-05-10",
+    "expected": [
+      "ipc_1860_s509"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "section 23 DV Act",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s23"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "BNS 351",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s351"
+    ],
+    "kind": "section"
+  },
+  {
+    "question": "POCSO 21",
+    "on": "2026-12-01",
+    "expected": [
+      "pocso_2012_s21"
+    ],
+    "kind": "section"
+  }
+]
