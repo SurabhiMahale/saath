@@ -1,0 +1,110 @@
+[
+  {
+    "doc_id": "sc_mact_sarla_verma_2009",
+    "title": "Sarla Verma & Ors. v. Delhi Transport Corporation & Anr.",
+    "court": "Supreme Court of India",
+    "citation": "(2009) 6 SCC 121",
+    "year": 2009,
+    "text": "The Supreme Court formulated standard guidelines for calculating compensation under Section 166 of the Motor Vehicles Act, 1988 in fatal accident claims. Standardized the deduction for personal expenses of the deceased (1/3rd for 2-3 dependents, 1/4th for 4-6 dependents) and fixed age-multiplier tables (18 for age 15-25, 17 for age 26-30, 16 for age 31-35, down to 5 for age above 65). Established that future prospects must be factored into income assessment.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/837924/",
+    "domain": "motor_vehicle_accident",
+    "disposition": "Allowed in part"
+  },
+  {
+    "doc_id": "sc_mact_pranay_sethi_2017",
+    "title": "National Insurance Co. Ltd. v. Pranay Sethi & Ors.",
+    "court": "Supreme Court of India",
+    "citation": "(2017) 16 SCC 680",
+    "year": 2017,
+    "text": "A Constitution Bench settled the law on future prospects and conventional heads in motor accident claims under Section 166: Add 50% for permanent salaried individuals below 40 years, 30% for age 40-50, 15% for age 50-60; for self-employed/fixed wage: add 40% below 40 years, 25% for 40-50 years, 10% for 50-60 years. Conventional heads fixed at: Loss of Estate (Rs. 15,000), Loss of Consortium (Rs. 40,000), and Funeral Expenses (Rs. 15,000), subject to 10% enhancement every 3 years.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/139996215/",
+    "domain": "motor_vehicle_accident",
+    "disposition": "Settled"
+  },
+  {
+    "doc_id": "sc_prop_suraj_lamp_2012",
+    "title": "Suraj Lamp & Industries Pvt. Ltd. v. State of Haryana & Anr.",
+    "court": "Supreme Court of India",
+    "citation": "(2012) 1 SCC 656",
+    "year": 2012,
+    "text": "The Supreme Court held that immovable property can be lawfully transferred only by a registered deed of conveyance. Transactions entered into through General Power of Attorney (GPA) sales, Sale Agreements (SA), and Wills do not confer ownership or legal title under Section 54 of the Transfer of Property Act, 1882, nor do they satisfy registration requirements under the Registration Act, 1908. A buyer under GPA/SA only acquires possessory or contractual protection under Section 53A of TPA if conditions are strictly satisfied.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/1565619/",
+    "domain": "property_conflict",
+    "disposition": "Clarified"
+  },
+  {
+    "doc_id": "sc_prop_poona_ram_2019",
+    "title": "Poona Ram v. Moti Ram (D) Th. Lrs. & Ors.",
+    "court": "Supreme Court of India",
+    "citation": "(2019) 11 SCC 309",
+    "year": 2019,
+    "text": "The Supreme Court ruled that in a suit for recovery of possession under Section 5 and 6 of the Specific Relief Act, 1963, a person who claims possessory title over immovable property must establish settled and continuous legal possession. Casual, sporadic acts of possession or trespass do not amount to settled possession. A true owner can only be dispossessed by due process of law, but a trespasser cannot seek an injunction against the rightful title holder.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/56103097/",
+    "domain": "property_conflict",
+    "disposition": "Allowed"
+  },
+  {
+    "doc_id": "sc_cpa_patel_roadways_2000",
+    "title": "Patel Roadways Ltd. v. Birla Yamaha Ltd.",
+    "court": "Supreme Court of India",
+    "citation": "(2000) 4 SCC 91",
+    "year": 2000,
+    "text": "The Supreme Court held that the liability of a common carrier in India, as in England, is that of an insurer: it is absolute, subject only to two exceptions, an act of God and a special contract which the carrier may choose to enter into with the customer. Under section 9 of the Carriers Act, 1865, a plaintiff claiming for loss of or damage to goods entrusted to a carrier need not establish negligence; the loss or non-delivery of the goods is prima facie evidence of negligence. Rejecting the argument that section 9 applies only to suits in civil courts, the Court held that the consumer dispute redressal agencies have jurisdiction over such complaints and that a proceeding before the National Commission comes within the term 'suit' in section 9, so the complainant need not prove negligence in consumer-forum proceedings either. The carrier's appeal was dismissed.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/1907957/",
+    "domain": "consumer_rights",
+    "disposition": "Carrier's appeal dismissed"
+  },
+  {
+    "doc_id": "sc_cpa_bharathi_knitting_1996",
+    "title": "Bharathi Knitting Company v. DHL Worldwide Express Courier Division",
+    "court": "Supreme Court of India",
+    "citation": "(1996) 4 SCC 704",
+    "year": 1996,
+    "text": "The Supreme Court upheld the National Commission's order limiting a courier's liability for a lost consignment to US $100, the limit stated in the consignment note (receipt) that the sender had signed, and awarding compensation for deficiency in service only to that extent. A person who signs a document containing contractual terms is normally bound by them even if he has not read them; a party who disputes the binding nature of the signed terms must establish the exception in a suit. Any claim beyond the contractual limit was left to the remedy available at law. The sender's appeal was dismissed.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/126678/",
+    "domain": "consumer_rights",
+    "disposition": "Sender's appeal dismissed"
+  },
+  {
+    "doc_id": "sc_cpa_lucknow_dev_auth_1994",
+    "title": "Lucknow Development Authority v. M.K. Gupta",
+    "court": "Supreme Court of India",
+    "citation": "(1994) 1 SCC 243",
+    "year": 1993,
+    "text": "The Supreme Court held that the Consumer Protection Act, 1986 applies to services rendered by statutory and public authorities, and that housing construction and the allotment of flats or plots by a development authority is a 'service' under the Act, even before 'housing construction' was expressly added to the definition in 1993. The consumer fora can award compensation not only for the value of the deficiency in service but also for harassment and mental agony caused to the consumer by the oppressive or capricious conduct of public officers. Where such compensation is paid from public funds, the authority should recover it from the officers found responsible.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/1375046/",
+    "domain": "consumer_rights",
+    "disposition": "Appeals dismissed"
+  },
+  {
+    "doc_id": "sc_cpa_experion_developers_2022",
+    "title": "Experion Developers Pvt. Ltd. v. Sushma Ashok Shiroor",
+    "court": "Supreme Court of India",
+    "citation": "(2022) SCC OnLine SC 478",
+    "year": 2022,
+    "text": "The Supreme Court held that under the Consumer Protection Act, flat purchasers are entitled to full refund with interest if the developer fails to deliver possession within the committed contract period. The consumer is not bound to accept an offer of delayed possession after substantial default. Terms in builder-buyer agreements that penalize consumers at 18% for payment delay while compensating consumers at only Rs. 5/sq.ft for construction delays constitute an unfair trade practice under Section 2(47) of the Consumer Protection Act, 2019.",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/71246029/",
+    "domain": "consumer_rights",
+    "disposition": "Affirmed with interest"
+  },
+  {
+    "doc_id": "sc_gen_awbi_nagaraja_2014",
+    "title": "Animal Welfare Board of India v. A. Nagaraja & Ors.",
+    "court": "Supreme Court of India",
+    "citation": "(2014) 7 SCC 547",
+    "year": 2014,
+    "text": "The Supreme Court held that Sections 3 and 11 of the Prevention of Cruelty to Animals Act, 1960, read with Article 51A(g) of the Constitution, guarantee animals a right to live in a healthy and clean atmosphere, a right to protection from human beings against the infliction of unnecessary pain or suffering, and a right not to be beaten, kicked, over-ridden or over-loaded; domesticated animals also have a right to food and shelter. Section 3 casts a duty on persons having the care or charge of animals to ensure their well-being and to prevent the infliction of unnecessary pain or suffering. Relying on the expanded meaning of 'life' under Article 21, the Court observed that every species has a right to life and security, subject to the law of the land (which includes depriving its life out of human necessity), and that for animals 'life' means more than mere survival: a life with some intrinsic worth, honour and dignity. It declared that the 'five freedoms' (freedom from hunger, thirst and malnutrition; from fear and distress; from physical and thermal discomfort; from pain, injury and disease; and to express normal patterns of behaviour) are to be read into Sections 3 and 11 of the Act. Holding that jallikattu, bullock-cart races and such events per se violate Sections 3, 11(1)(a) and 11(1)(m)(ii) of the Act, it upheld the Central Government's notification of 11 July 2011 barring bulls from being exhibited or trained as performing animals, declared the Tamil Nadu Regulation of Jallikattu Act, 2009 repugnant to the Act and void, and urged Parliament to provide adequate penalties for violations of Section 11. Later development (not part of this judgment): Tamil Nadu, Maharashtra and Karnataka then amended the Act in its application to those States to permit such events subject to conditions, and a Constitution Bench upheld those amendments in Animal Welfare Board of India v. Union of India (18 May 2023).",
+    "text_kind": "summary",
+    "source_url": "https://indiankanoon.org/doc/39696860/",
+    "domain": "general_dispute",
+    "disposition": "Disposed of; Madras High Court judgment set aside"
+  }
+]

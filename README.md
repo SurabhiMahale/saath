@@ -1,6 +1,6 @@
 # SolveMyCase
 
-A full rebuild and extension of the SolveMyCase capstone: step-by-step guidance on Indian legal disputes, grounded in retrieved laws and judgments.
+Legal information for women in India facing abuse or harassment: which laws apply, what to do next and where to go, with checked sources. Work in progress: a rebuild of the SolveMyCase team capstone with a new focus.
 
 ## Setup (Windows, VS Code terminal)
 
@@ -16,23 +16,26 @@ Then open `.env` and add your Gemini API key (from Google AI Studio) after `GEMI
 ## Run
 
 ```powershell
-python -m app.llm
+python -m app.llm      # test the API key
+python -m app.ingest   # check the legal corpus
+pytest                 # run the tests
 ```
 
 ## Progress
 
-See [plan.md](plan.md) for what each phase covers.
+See [plan.md](plan.md) for what each phase covers and [docs/system-design.md](docs/system-design.md) for the design.
 
-- [x] Phase 1: project setup and config
-- [ ] Phase 2: data models and legal corpus
-- [ ] Phase 3: embeddings and vector index
+- [x] Phase 1: setup and config
+- [ ] Phase 2: legal corpus (in progress)
+- [ ] Phase 3: embeddings and vector database
 - [ ] Phase 4: hybrid search
-- [ ] Phase 5: baseline RAG answer
-- [ ] Phase 6: guardrail and query rewriting
-- [ ] Phase 7: reranking and applicability check
-- [ ] Phase 8: planner and citation check
-- [ ] Phase 9: LangGraph pipeline
+- [ ] Phase 5: baseline RAG and first test set
+- [ ] Phase 6: input guardrails, intake and query rewriting
+- [ ] Phase 7: reranking and applicability
+- [ ] Phase 8: answer and output guardrails
+- [ ] Phase 9: LangGraph workflow
 - [ ] Phase 10: evaluation
-- [ ] Phase 11: API, UI and deployment
-- [ ] Phase 12: follow-up agent and MCP server
-- [ ] Phase 13: document upload and multilingual input
+- [ ] Phase 11: API, website and hosting
+- [ ] Phase 12: agent and MCP server
+
+Later features, including Hindi and document upload, are in the [future roadmap](plan.md#future-roadmap).
