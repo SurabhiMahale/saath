@@ -25,33 +25,34 @@ A woman facing abuse or harassment describes what happened in her own words. The
 ```
 User message
     |
-[1] Input checks (code)       length, rate limit, language
+[1] Danger (code)          phrases in 3 languages --> 112 / 181 shown, then continue
     |
-[2] Danger check (code) ----- danger ---> show 112 / 181 now, then continue
+[2] Privacy (code)         names, phones, IDs -> [name], [phone]. If this fails, nothing is sent
     |
-[3] Hide personal details     names, phones, addresses -> [PERSON_1], [PHONE_1]
+[3] Understand (AI)        language, intent, danger, date, under 18?, missing facts, 1-3 searches
+    |        \
+    |         +-- harmful, sexual or off topic --> fixed reply
     |
-[4] Classify (fast model)     topic, intent, danger, incident date, under 18?
-    |        |        |
-    |        |        +-- harmful request --> refuse, offer safe help
-    |        +----------- off topic --------> polite redirect
+[4] Search                 her words + each problem, only laws in force on that date
     |
-[5] Rewrite and search        dense + keyword, filtered by incident date
+[5] Fit check (AI)         yes / maybe / no for each law
+    |        \
+    |         +-- nothing fits --> search wider once --> "not covered" + legal aid
     |
-[6] Rerank, check it applies  nothing applies --> "not covered" + legal aid
+[6] Write (AI)             steps, only from laws that fit
     |
-[7] Write the answer          primary model, sources only, fixed JSON shape
+[7] Check (code, then AI)  ids, sections, phone numbers, tone, support in the law's text
+    |        \
+    |         +-- summary wrong --> rewrite once --> fixed safe summary
     |
-[8] Output checks (code + fast model)
-    |     citations exist | claims supported | tone | no leaked details
-    |     fail --> one repair attempt --> safe fallback
+[8] Show                   citations and time limits added by code
     |
-[9] Restore details, show answer
-    |
-[10] Agent tools on request   deadline, authority, draft --> user approves
+[9] Follow-up agent        search, deadline, authority, checklist, letter --> she confirms
 ```
 
-Steps 1-9 are a **fixed workflow**, because safety steps must never be skipped. Only step 10 is an **agent**, where the model chooses which tool to use.
+Steps 1-8 are a **fixed LangGraph workflow** (`app/assistant.py`), because safety steps must never be skipped. Only step 9 (`app/agent.py`) is an **agent**, where the model chooses which tool to use.
+
+A normal answer takes four AI calls: understand, fit, write and check.
 
 ## 3. Guardrails
 
@@ -136,7 +137,7 @@ Official source -> extract -> clean -> validate -> human check -> version -> ind
 | Data | Stored? |
 | --- | --- |
 | Story and chat | Only in the browser tab; sent with each message, never saved on the server |
-| Personal details | Hidden before the model call; the lookup table lasts for one request |
+| Personal details | Hidden before the model call; they are not kept or restored |
 | Drafts | Downloaded by the user, not kept |
 | Logs | Step names, time, tokens, cost, error type. Never message text |
 | Cache | Corpus vectors only. Never stories or answers |
@@ -148,8 +149,8 @@ Official source -> extract -> clean -> validate -> human check -> version -> ind
 
 ### 4.3 Evaluation data
 
-- 30-40 invented scenarios at first, growing to 100+, with expected laws, authority and danger label, in English, Hindi and Hinglish.
-- Split into a set for tuning and a locked set for final scores.
+- 30 invented scenarios at first, growing to 100+, with expected laws, authority and danger label, in English, Hindi and Hinglish.
+- Separate search questions: 35 for tuning, 36 locked.
 - A separate attack set: injections, harmful requests, NSFW and genuine reports that must **not** be blocked.
 - Later, ask a lawyer or legal-aid volunteer to review 20-30 answers.
 
@@ -169,24 +170,25 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 
 | Part | Choice | Why |
 | --- | --- | --- |
-| Main model | Gemini 3.8 Flash | Stable, has a free tier |
-| Fast model | Gemini 3.5 Flash-Lite | Cheap checks and classification |
-| Embeddings, reranking | Gemini | Local models are too large for free hosting |
+| Model | Gemini 3.5 Flash-Lite, with two backups | Free tier, quick. Gemini 3.8 Flash was overloaded in our tests |
+| Embeddings, fit check | Gemini | Local models are too large for free hosting |
 | Vector database | Qdrant | Filters and hybrid search together |
-| Workflow | LangGraph | Branches, pausing for approval |
+| Workflow | LangGraph | Fixed order with branches, each path testable |
 | API and website | FastAPI and Next.js on Vercel | One free host for both; works well on phones |
-| Tracing | Langfuse or OpenTelemetry | With message text turned off |
+| Tracing | Not yet (roadmap) | Must keep message text out |
 | Tests | pytest in GitHub Actions | Blocks changes that lower scores |
 
 ## 7. When things fail
 
 | Failure | Response |
 | --- | --- |
-| Gemini slow or down | Time limit and one retry, then helplines plus matching law sections without an AI summary |
+| Gemini slow, down or no key | Backup models, then **offline mode**: a ready-made plan by topic, linked to checked laws, with helplines |
+| She doesn't want her story sent to the AI | She switches offline mode on; no model or embedding call is made |
 | Gemini blocks a genuine report | Same fallback, with a kind message |
 | Embedding service down | Keyword search only |
 | Nothing relevant found | "Not covered" plus free legal aid |
-| Output fails its checks twice | Safe fallback, never the unchecked answer |
+| Output fails its checks twice | Bad parts removed, fixed safe summary |
+| The second AI check can't run | Code checks still apply; the answer carries a warning |
 
 ## 8. Scaling
 

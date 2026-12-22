@@ -1,0 +1,290 @@
+[
+  {
+    "question": "my husband shouts at me everyday and breaks my things and sometimes hits me badly when i ask for grocery money, why is he doing this to me i am so scared",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s3"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Mujhe aur mere bachhe ko ससुराल se nikalne ki dhamki de rahe hain, jabki ye mera bhi ghar hai. Hum kaha jayenge?",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s17"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "I am worried about my sister because her husband keeps threatening her and showing up at her office to create a scene. Can we get a legal paper to stop him from coming near her or calling her?",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s18"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My aunt who lives in a joint family with three cousins and a golden retriever named Simba is facing terrible treatment from her husband, and we need to know how she can get an official order so that he has to leave the master bedroom on the second floor or else pay the rent for a three bedroom flat in the same neighborhood while the court decides things.",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s19"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "he threw me out and now i have no money for my medicines or my son's school fees, can the court make him pay for our daily expenses?",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s20"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Mera husband mere chhote bachhe ko zabardasti apne paas rakhna chahta hai aur mujhe milne nahi de raha. Kya court se mujhe bachhe ki temporary custody mil sakti hai?",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s21"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "A judge already told my friend's husband not to contact her, but he broke the rule and came to her house anyway yesterday. What happens to him now for breaking the court order?",
+    "on": "2026-12-01",
+    "expected": [
+      "dv_2005_s31"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My neighbor told me that last Tuesday, while wearing a blue cotton shirt and drinking tea from a chipped mug, he attended a marriage ceremony where both families exchanged heavy gold chains and cash envelopes even though the uncles were arguing about catering bills, and he wants to know if handing over those expensive gifts right before the Pandit ji started the final mantras counts as an illegal transaction under the anti-gift regulations.",
+    "on": "2026-12-01",
+    "expected": [
+      "dowry_1961_s3"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "my in laws are continously asking for cash and a motorcycle for the wedding, they wont stop demanding things everyday and my parents are stressed",
+    "on": "2026-12-01",
+    "expected": [
+      "dowry_1961_s4"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Meri shadi ko do mahine ho gaye hain aur mere in-laws ne mera sara gold jewellery aur gifts apne paas lock karke rakh liye hain. Jab main maangti hoon toh dete nahi hain. Kya woh mera stridhan apne paas rakh sakte hain?",
+    "on": "2026-12-01",
+    "expected": [
+      "dowry_1961_s6"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My niece passed away under very suspicious circumstances at her husband's house just four years after her wedding, and her in-laws had been constantly torturing her over dowry demands before this happened. What legal action can be taken against them?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s80"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My cousin sister, who loves gardening and works as a senior accountant at a software firm near the central market, has been suffering mental torture and constant humiliation from her husband and mother-in-law regarding household chores and insufficient gifts brought during the wedding season, which has been going on for over fourteen months despite several family meetings and tea-time discussions.",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s85"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "He forced himselve on me last night even after I said no many times and I was crying and begging him to stop. What can I do, Im so scard and traumatized.",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s63"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Ek ladke ne mujhe shadi ka jhootha vada karke mere sath physical relation banaya aur ab wo mujhse shadi karne se mana kar raha hai aur bol raha hai ki usne kabhi promise nahi kiya tha. Kya main is dhokhe ke liye police complaint kar sakti hoon?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s69"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My younger sister was a victim of a serious crime recently, and now some local newspapers have printed her full name and where she lives. This is causing our family so much distress and safety concerns. Is there any way to hold these people accountable for revealing her identity?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s72"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "I was walking home from the market at around 7:30 PM, it was just getting dark and I had bought some fresh vegetables and a new umbrella because the weather forecast mentioned rain, when a man on a motorbike suddenly stopped right next to me and grabbed my arm very hard while saying something disgusting and making me feel extremely unsafe, and I dropped my bags in the process, but I want to know if his actions towards me can be legally challenged because it was so humiliating.",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s74"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My boss keeps sending me bad messages and shows me dirty videos on his phone at the office. I told him to stop but he just laughs. I am very upset and feel unsafe.",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s75"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Ek man ne mujhe raste mein pakad kar mere kapde faadne ki koshish ki aur bahut gandi harkat ki. Main bahut dari hui hoon, kya police usse arrest kar sakti hai?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s76"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My cousin discovered that a man in her building had hidden a small camera in the bathroom and was recording her without her knowledge. She is understandably devastated and embarrassed. Can we take legal action against him for filming her in such a private space?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s77"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "There is a person who has been following me to work every single day for the past three weeks, even though I have clearly told him I am not interested and blocked his number on my phone, and he also keeps sending me friend requests from different accounts and liking all my old photos from years ago while I am just trying to go about my daily life and get groceries or visit my aunt, and this constant monitoring is making me feel like I am always being watched, so is this considered a legal offense that the authorities can intervene in?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s78"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Some guy on the street kept making very bad gestures at me and calling out names to insult me while I was walking alone. I feel so insulted and unsafe, help me.",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s79"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Mere upar kisi ne acid phenk diya jisse mera chehra aur hath buri tarah jal gaye hain. Wo insaan mujhe hamesha ke liye disable karna chahta tha. Kya usko saza mil sakti hai aur kya mujhe medical kharche ke liye madad milegi?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s124"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My sister's husband has locked her inside a room for the past four days and refuses to let her out or even talk to anyone in the family. We are extremely worried about her safety and well-being. How can we get the authorities to force him to open the door and release her?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s127"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Someone has been calling me from a hidden number and telling me that if I do not withdraw the property dispute case I filed against my neighbor, he will make sure that something very bad happens to my children at their school, and he even described exactly what they wear, which makes me think he is watching us constantly while I am trying to run my business and attend these court hearings, so what steps can I take to stop this person from terrifying me and my family?",
+    "on": "2026-12-01",
+    "expected": [
+      "bns_2023_s351"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "my boss has been behaving very badly with me for weeks. i am so scared to go to office. can i still make a complain if its been a while since the last thing he did?",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s9"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "mere office mein koi internal committee nahi hai aur boss ne hi haramkhori ki hai. toh main complaint kahan file karun? koi district officer ya local committee ka contact bataiye please.",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s6"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My sister is currently facing an inquiry at her office regarding sexual harassment, but the situation there is becoming unbearable because she has to see the respondent daily. Can she request the committee to transfer her to a different branch or maybe grant her some leave while the investigation is still ongoing?",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s12"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "I am writing this on a rainy Tuesday while sitting in my office cubicle, which has a broken chair that I have been meaning to replace for months, but anyway, I filed a formal complaint recently. I am extremely worried about my privacy because my office is a small place and everyone gossips constantly. If the committee finishes their inquiry and makes a decision, are they allowed to tell everyone at the company or post it on the notice board? I really don't want my name or the details of what happened to be discussed in public or by the local press.",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s16"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "my office is so unsafe and i havent seen any notice about these rules or who to talk to. i need help reporting this, is it the employer's duty to tell us about these things?",
+    "on": "2026-12-01",
+    "expected": [
+      "posh_2013_s19"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Mujhe police station jaake ek serious matter report karna hai. Kya police mere ghar aa sakti hai record karne ke liye ya mujhe khud jana padega? Aur kya mujhe report ki copy free mein milegi?",
+    "on": "2026-12-01",
+    "expected": [
+      "bnss_2023_s173"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My friend was a victim of a terrible crime recently, and the police are talking about a medical examination. Who is allowed to conduct this examination, and is it mandatory to have her consent? We want to make sure the report is handled correctly and reaches the Magistrate in time.",
+    "on": "2026-12-01",
+    "expected": [
+      "bnss_2023_s184"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "I was walking home from the local market yesterday evening, passing by the grocery store that sells those imported biscuits, when I was attacked. I managed to reach a nearby private hospital for emergency treatment. Do I have to pay for the initial medical care if the injuries were caused by such a serious crime, and is the hospital required to call the police themselves?",
+    "on": "2026-12-01",
+    "expected": [
+      "bnss_2023_s397"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "i dont have any money to hire a lawyer for my case and i am very worried. am i allowed to get free legal help because i am a woman and my income is very low?",
+    "on": "2026-12-01",
+    "expected": [
+      "legal_aid_1987_s12"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Mujhe ek bachhe ke saath hue galat kaam ka pata chala hai. Mujhe kahan report karna chahiye aur kya police ko record karte waqt bachhe ki bhasha ka dhyan rakhna hoga?",
+    "on": "2026-12-01",
+    "expected": [
+      "pocso_2012_s19"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "My cousin has been suffering terribly at her in-laws' house since March 2023. They have been constantly harassing her for dowry and making her life miserable to the point where her mental health is severely affected. How can we take legal action against her husband and his relatives for this cruelty?",
+    "on": "2023-03-15",
+    "expected": [
+      "ipc_1860_s498A"
+    ],
+    "kind": "story"
+  },
+  {
+    "question": "Since March 2023, I have been dealing with a man who keeps following me everywhere I go, even though I have clearly told him I am not interested and to leave me alone. He also keeps sending me unwanted messages on my phone and checking my social media profiles constantly. I usually walk home through the park around 6 PM after picking up some groceries, and he shows up there too. Is this considered a crime, and what can I do to stop him from tracking my online activity and bothering me in person?",
+    "on": "2023-03-15",
+    "expected": [
+      "ipc_1860_s354D"
+    ],
+    "kind": "story"
+  }
+]

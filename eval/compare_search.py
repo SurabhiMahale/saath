@@ -1,4 +1,4 @@
-"""Compare ways of searching on the test questions. Run: python -m eval.compare_search [embedding models]
+"""Compare ways of searching on the test questions. Run: python -m eval.compare_search [--locked] [embedding models]
 
 Recall@5: how often a right law is in the first five. MRR: how near the top the first right one is.
 """
@@ -38,13 +38,15 @@ def question_vectors(texts: list[str], model: str) -> dict:
 
 
 def main() -> None:
-    questions = json.loads((Path(__file__).parent / "search_questions.json").read_text(encoding="utf-8"))
+    names = [a for a in sys.argv[1:] if a != "--locked"]
+    name = "locked_questions.json" if "--locked" in sys.argv else "search_questions.json"
+    questions = json.loads((Path(__file__).parent / name).read_text(encoding="utf-8"))
     corpus = load_corpus()
     known = {r.doc_id for r in [*corpus.provisions, *corpus.precedents]}
     assert all(set(q["expected"]) <= known for q in questions), "a question expects a law we don't have"
-    kinds = {k: [q for q in questions if q["kind"] == k] for k in ("story", "section")}
+    kinds = {k: [q for q in questions if q["kind"] == k] for k in sorted({q["kind"] for q in questions}, reverse=True)}
     print(f"{'recall@5 / MRR':<34}" + "".join(f"{f'{k} ({len(v)})':>16}" for k, v in kinds.items()))
-    for model in sys.argv[1:] or [get_settings().model_embedding]:
+    for model in names or [get_settings().model_embedding]:
         update_vectors(corpus, model)
         ready = question_vectors([q["question"] for q in questions], model)
         engine = LawSearch(corpus, load_vectors(corpus, model), embed_query=lambda texts: [ready[t] for t in texts])

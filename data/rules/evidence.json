@@ -1,0 +1,29 @@
+[
+  {"id": "any", "title": "For any case", "items": [
+    "Write down what happened: date, time, place, what was said or done, and who saw it",
+    "Keep originals. Don't edit, crop or delete messages or photos",
+    "Keep a second copy somewhere the other person can't open, such as with someone you trust",
+    "If saving something could put you in danger, stay safe first. You can report without proof in hand"]},
+  {"id": "domestic_violence", "title": "Violence at home", "items": [
+    "Medical papers and prescriptions. You can ask the doctor to note how the injury happened",
+    "Photos of injuries or damage, with the date",
+    "Threatening messages, call logs or voice notes",
+    "Names of neighbours or relatives who saw or heard it",
+    "Papers about the home, income and children, if you may ask for money or residence orders"]},
+  {"id": "dowry", "title": "Dowry", "items": [
+    "Messages or recordings of demands",
+    "Bank transfers, bills and receipts for gifts and wedding costs",
+    "A list of jewellery and gifts, with photos, and who has them now",
+    "Wedding photos or invitation, and names of people present when demands were made"]},
+  {"id": "sexual_offences", "title": "Sexual offences and stalking", "items": [
+    "If it just happened: medical care comes first. Any hospital must give first aid free",
+    "If you can, keep the clothes worn, unwashed, in a paper bag. If you have already washed, you can still report",
+    "Screenshots that show the sender, date and time",
+    "Links and account names of fake profiles or posts, saved before you report or block them",
+    "Dates and places where he followed or contacted you"]},
+  {"id": "workplace_harassment", "title": "Harassment at work", "items": [
+    "Emails, messages and call logs that show the sender and date",
+    "Names of colleagues who saw it",
+    "Copies of any complaint you already made, and the reply",
+    "Your appointment letter and any change in work, pay or rating after you objected"]}
+]

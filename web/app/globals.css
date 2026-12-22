@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #f8f4f5; --card: #ffffff; --muted: #f2ebed; --line: #e6dbde; --ink: #2f292c; --soft: #6d6267;
+  --rose: #ad4766; --rose-strong: #923853; --on-rose: #ffffff; --blush: #fae3e9; --on-blush: #7c2c45; --glow: #f8d3dd;
+  --urgent: #a31818; --urgent-bg: #fdecea; --urgent-line: #e7a9a3; --note: #5d4a14; --note-bg: #fbf2d8; --good: #2f6b4f;
+}
+.dark {
+  color-scheme: dark;
+  --page: #1a1719; --card: #242023; --muted: #2f2a2d; --line: #423a3f; --ink: #f4edf0; --soft: #bcafb5;
+  --rose: #f1a5b9; --rose-strong: #f7bccb; --on-rose: #3b1422; --blush: #46303a; --on-blush: #fbd5df; --glow: #4a2a36;
+  --urgent: #ffb1a9; --urgent-bg: #411c1b; --urgent-line: #8a3f3b; --note: #f3dda0; --note-bg: #3a311a; --good: #93d3b3;
+}
+@theme inline {
+  --color-page: var(--page); --color-card: var(--card); --color-muted: var(--muted); --color-line: var(--line);
+  --color-ink: var(--ink); --color-soft: var(--soft); --color-rose: var(--rose); --color-rose-strong: var(--rose-strong);
+  --color-on-rose: var(--on-rose); --color-blush: var(--blush); --color-on-blush: var(--on-blush); --color-glow: var(--glow);
+  --color-urgent: var(--urgent); --color-urgent-bg: var(--urgent-bg); --color-urgent-line: var(--urgent-line);
+  --color-note: var(--note); --color-note-bg: var(--note-bg); --color-good: var(--good);
+  --font-sans: "Plus Jakarta Sans Variable", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-padding-top: 5rem; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; overflow-wrap: anywhere; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.25; }
+  button, summary, [role="tab"], label[for] { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+  ::selection { background: var(--blush); color: var(--on-blush); }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

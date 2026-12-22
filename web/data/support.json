@@ -1,0 +1,73 @@
+{
+  "helplines": [
+    {
+      "number": "112",
+      "name": "Emergency",
+      "use_for": "Immediate danger: police, ambulance, fire"
+    },
+    {
+      "number": "181",
+      "name": "Women Helpline",
+      "use_for": "Support, shelter and police help for women"
+    },
+    {
+      "number": "14490",
+      "name": "National Commission for Women helpline",
+      "use_for": "Support for women, 24 hours"
+    },
+    {
+      "number": "1098",
+      "name": "Child Helpline",
+      "use_for": "Anyone under 18"
+    },
+    {
+      "number": "1930",
+      "name": "Cyber Crime Helpline",
+      "use_for": "Online abuse and fraud"
+    },
+    {
+      "number": "15100",
+      "name": "NALSA legal aid",
+      "use_for": "Free legal help"
+    },
+    {
+      "number": "14416",
+      "name": "Tele-MANAS",
+      "use_for": "Mental health support, 24 hours"
+    }
+  ],
+  "authorities": [
+    {
+      "title": "Any police station",
+      "when": "To report a serious offence. It can be any station, not only the local one."
+    },
+    {
+      "title": "Protection Officer",
+      "when": "For help with a domestic violence complaint. Someone else can also inform them."
+    },
+    {
+      "title": "Magistrate",
+      "when": "To ask for protection, residence, money or custody orders."
+    },
+    {
+      "title": "Dowry Prohibition Officer",
+      "when": "To report a dowry demand."
+    },
+    {
+      "title": "Internal Committee at the workplace",
+      "when": "When the workplace has one."
+    },
+    {
+      "title": "Local Committee of the district",
+      "when": "When the workplace has fewer than ten workers, or the complaint is against the employer."
+    },
+    {
+      "title": "Any hospital, public or private",
+      "when": "For free treatment after rape or an acid attack."
+    },
+    {
+      "title": "Legal Services Authority",
+      "when": "For a free lawyer. Women qualify whatever their income."
+    }
+  ]
+}

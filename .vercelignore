@@ -1,0 +1,17 @@
+.env
+.env.*
+.venv
+.git
+.vscode
+__pycache__
+.pytest_cache
+node_modules
+.next
+data/raw
+data/archive
+eval
+tests
+docs
+scripts
+plan.md
+requirements-dev.txt

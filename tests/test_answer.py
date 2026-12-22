@@ -1,0 +1,92 @@
+"""Answer tests with a fake model, so they need no API key."""
+
+from types import SimpleNamespace
+
+import httpx
+import pytest
+from openai import AuthenticationError, InternalServerError, RateLimitError
+from pydantic import BaseModel
+
+from app import llm
+from app.ingest import load_corpus
+from app.rag_baseline import Result, show
+from app.schema import ActionStep, Citation, Domain, FinalAnswer, Phase, ReplyLanguage, RetrievedContext
+
+
+class Reply(BaseModel):
+    text: str
+
+
+def http_error(kind, status):
+    return kind("x", response=httpx.Response(status, request=httpx.Request("POST", "https://x")), body=None)
+
+
+@pytest.fixture
+def fake_models(monkeypatch):
+    """Give each model a result or an error. Returns the list of models that were called."""
+
+    def setup(behaviour):
+        called = []
+
+        def parse(model, **_):
+            called.append(model)
+            if isinstance(behaviour[model], Exception):
+                raise behaviour[model]
+            message = SimpleNamespace(parsed=behaviour[model])
+            return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+        client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
+        monkeypatch.setattr(llm, "build_client", lambda **_: client)
+        monkeypatch.setattr(llm, "_resting", {})
+        settings = SimpleNamespace(model_primary="main", model_backups=["b1", "b2"], llm_rest_seconds=60, llm_total_seconds=30, llm_pause_seconds=0)
+        monkeypatch.setattr(llm, "get_settings", lambda: settings)
+        return called
+
+    return setup
+
+
+def test_model_over_its_limit_is_replaced_then_skipped(fake_models):
+    called = fake_models({"main": http_error(RateLimitError, 429), "b1": Reply(text="hi")})
+    assert llm.ask(Reply, "s", "u") == (Reply(text="hi"), "b1")
+    llm.ask(Reply, "s", "u")
+    assert called == ["main", "b1", "b1"]
+
+
+def test_short_busy_errors_are_tried_again(fake_models):
+    busy = http_error(InternalServerError, 503)
+    behaviour = {"main": busy, "b1": busy, "b2": busy}
+    called = fake_models(behaviour)
+    llm.time.sleep, sleep = (lambda _: behaviour.update(main=Reply(text="hi"))), llm.time.sleep
+    try:
+        assert llm.ask(Reply, "s", "u")[1] == "main"
+    finally:
+        llm.time.sleep = sleep
+    assert called == ["main", "b1", "b2", "main"]
+
+
+def test_wrong_key_stops_at_once(fake_models):
+    called = fake_models({"main": http_error(AuthenticationError, 401)})
+    with pytest.raises(llm.LLMError):
+        llm.ask(Reply, "s", "u")
+    assert called == ["main"]
+
+
+def test_all_models_failing_gives_one_clear_error(fake_models):
+    busy = http_error(InternalServerError, 503)
+    fake_models({"main": busy, "b1": busy, "b2": busy})
+    with pytest.raises(llm.LLMError):
+        llm.ask(Reply, "s", "u")
+
+
+def test_invented_citations_are_spotted():
+    law = next(p for p in load_corpus().provisions if p.doc_id == "bns_2023_s78")
+    step = ActionStep(
+        step_number=1, phase=Phase.POLICE, title="t", description="d", authority="a", source_ids=["made_up_step"]
+    )
+    cites = [Citation(source_id="bns_2023_s78", why_it_applies="x"), Citation(source_id="made_up", why_it_applies="x")]
+    reply = FinalAnswer(
+        reply_language=ReplyLanguage.ENGLISH, summary="s", domain=Domain.GENERAL, action_plan=[step], citations=cites
+    )
+    result = Result(reply, [RetrievedContext(source=law)], "m")
+    assert result.unknown_ids == {"made_up", "made_up_step"}
+    assert "UNKNOWN LAW: made_up" in show(result)

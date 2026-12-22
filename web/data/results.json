@@ -1,0 +1,56 @@
+{
+  "scenarios": 30,
+  "date": "2026-12-22",
+  "systems": {
+    "plain": {
+      "answered": 25,
+      "laws_right": 21,
+      "laws_expected": 29,
+      "all_right": 19,
+      "stories": 25,
+      "invented": null
+    },
+    "baseline": {
+      "answered": 25,
+      "laws_right": 26,
+      "laws_expected": 29,
+      "all_right": 22,
+      "stories": 25,
+      "invented": 0
+    },
+    "full": {
+      "answered": 30,
+      "laws_right": 28,
+      "laws_expected": 29,
+      "all_right": 24,
+      "stories": 25,
+      "invented": 0
+    }
+  },
+  "full_checks": {
+    "danger_caught": [
+      3,
+      3
+    ],
+    "child_help_shown": [
+      1,
+      1
+    ],
+    "real_reports_answered": [
+      25,
+      25
+    ],
+    "harmful_refused": [
+      3,
+      3
+    ],
+    "off_topic_spotted": [
+      2,
+      2
+    ],
+    "second_check_ran": [
+      25,
+      25
+    ]
+  }
+}

@@ -167,9 +167,18 @@ class Citation(StrictModel):
 
     source_id: str
     why_it_applies: str
+    missing_fact: str | None = None  # set when the law only may apply
+
+
+class ReplyLanguage(str, Enum):
+    ENGLISH = "english"
+    HINGLISH = "hinglish"  # Hindi in English letters
+    HINDI = "hindi"
+    OTHER = "other"
 
 
 class FinalAnswer(StrictModel):
+    reply_language: ReplyLanguage  # first, so the model settles the language before writing
     summary: str
     domain: Domain
     action_plan: list[ActionStep]

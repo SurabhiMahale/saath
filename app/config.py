@@ -13,11 +13,15 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None  # hidden when printed
     # Gemini's OpenAI-compatible address, so the openai library works unchanged.
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
-    model_primary: str = "gemini-3.8-flash"
+    model_primary: str = "gemini-3.5-flash-lite"  # gemini-3.8-flash was overloaded in every test
     model_fast: str = "gemini-3.5-flash-lite"
+    model_backups: list[str] = ["gemini-3.1-flash-lite", "gemini-3.8-flash"]  # tried in order
     model_embedding: str = "gemini-embedding-001"
     embedding_size: int = 768
-    llm_timeout_seconds: float = 30.0
+    llm_timeout_seconds: float = 15.0  # for each model tried
+    llm_rest_seconds: float = 120.0  # how long to skip a model that was busy
+    llm_pause_seconds: float = 1.0  # before going round the models again
+    llm_total_seconds: float = 30.0  # don't start another try after this long
     llm_max_retries: int = 2
 
 

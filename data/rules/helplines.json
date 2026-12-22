@@ -46,5 +46,13 @@
     "use_for": "Free legal help",
     "source_url": "https://nalsa.gov.in/",
     "last_checked": "2026-12-22"
+  },
+  {
+    "id": "mental_health",
+    "number": "14416",
+    "name": "Tele-MANAS",
+    "use_for": "Mental health support, 24 hours",
+    "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2100593",
+    "last_checked": "2026-12-22"
   }
 ]

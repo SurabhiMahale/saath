@@ -3,3 +3,9 @@
 __pycache__/
 *.pyc
 data/raw/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+eval/run.log
