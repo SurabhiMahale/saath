@@ -45,7 +45,8 @@ os.environ["LANGSMITH_TRACING"] = "false"  # LangGraph can send traces, with mes
 log = logging.getLogger(__name__)
 MAX_LETTERS = 6000
 MAX_QUESTIONS = 3
-MAX_LAWS = 9
+MAX_LAWS = 9  # found for her story. 7 missed laws that 9 found, and 15 found no more: see eval/compare_methods.py
+HELP_LAWS = 2  # and about how to report it
 WIDE_SEARCH = ["protection and relief for women facing violence or harassment", "offences against women"]
 
 
@@ -96,14 +97,14 @@ def find_laws(engine: LawSearch, message: str, about: Understanding, on: date | 
         queries.append("sexual offence against a child, duty to report, POCSO")
     with ThreadPoolExecutor(len(queries) + 1) as pool:
         # How to report follows today's law, even when the offence is judged by the law of its day.
-        help_laws = pool.submit(copy_context().run, engine.search, message, None, 2, [Domain.PROCEDURE])
+        help_laws = pool.submit(copy_context().run, engine.search, message, None, HELP_LAWS, [Domain.PROCEDURE])
         # copy_context lets the trace see the embedding calls made in these threads.
-        searches = [pool.submit(copy_context().run, engine.search, q, on, 5) for q in queries]
+        searches = [pool.submit(copy_context().run, engine.search, q, on, MAX_LAWS) for q in queries]
         lists = [s.result() for s in searches]
     best: dict[str, RetrievedContext] = {}
-    for rank in range(5):
+    for rank in range(MAX_LAWS):
         for found in lists:
-            if rank < len(found) and len(best) < MAX_LAWS - 2 and not old_procedure(found[rank]):
+            if rank < len(found) and len(best) < MAX_LAWS and not old_procedure(found[rank]):
                 best.setdefault(found[rank].source.doc_id, found[rank])
     for c in help_laws.result():
         best.setdefault(c.source.doc_id, c)

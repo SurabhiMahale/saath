@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-23",
+  "cases": 85,
+  "methods": {
+    "Keywords only": {
+      "found": 43,
+      "found_top_3": 34,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          8,
+          43
+        ],
+        "stories": [
+          15,
+          29
+        ],
+        "single law": [
+          20,
+          36
+        ]
+      },
+      "extra_seconds": 0,
+      "dollars_per_1000": 0.0,
+      "difference_points_95": [
+        -65.5,
+        -46.2
+      ]
+    },
+    "Her message only": {
+      "found": 103,
+      "found_top_3": 89,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          39,
+          43
+        ],
+        "stories": [
+          28,
+          29
+        ],
+        "single law": [
+          36,
+          36
+        ]
+      },
+      "extra_seconds": 0,
+      "dollars_per_1000": 0.0,
+      "difference_points_95": [
+        -5.9,
+        3.6
+      ]
+    },
+    "Rewriting (ours)": {
+      "found": 104,
+      "found_top_3": 95,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          42,
+          43
+        ],
+        "stories": [
+          27,
+          29
+        ],
+        "single law": [
+          35,
+          36
+        ]
+      },
+      "extra_seconds": 1.7,
+      "dollars_per_1000": 0.43,
+      "difference_points_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "HyDE only": {
+      "found": 104,
+      "found_top_3": 96,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          42,
+          43
+        ],
+        "stories": [
+          26,
+          29
+        ],
+        "single law": [
+          36,
+          36
+        ]
+      },
+      "extra_seconds": 1.7,
+      "dollars_per_1000": 0.23,
+      "difference_points_95": [
+        -4.5,
+        4.5
+      ]
+    },
+    "Her message + HyDE": {
+      "found": 105,
+      "found_top_3": 98,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          41,
+          43
+        ],
+        "stories": [
+          28,
+          29
+        ],
+        "single law": [
+          36,
+          36
+        ]
+      },
+      "extra_seconds": 1.7,
+      "dollars_per_1000": 0.23,
+      "difference_points_95": [
+        -2.8,
+        5.0
+      ]
+    },
+    "Rewriting + Gemini reranker": {
+      "found": 107,
+      "found_top_3": 99,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          42,
+          43
+        ],
+        "stories": [
+          29,
+          29
+        ],
+        "single law": [
+          36,
+          36
+        ]
+      },
+      "extra_seconds": 4.0,
+      "dollars_per_1000": 1.65,
+      "difference_points_95": [
+        0.0,
+        6.3
+      ]
+    },
+    "Rewriting + small reranker": {
+      "found": 95,
+      "found_top_3": 76,
+      "expected": 108,
+      "sets": {
+        "hard": [
+          35,
+          43
+        ],
+        "stories": [
+          27,
+          29
+        ],
+        "single law": [
+          33,
+          36
+        ]
+      },
+      "extra_seconds": 5.6,
+      "dollars_per_1000": 0.43,
+      "difference_points_95": [
+        -15.3,
+        -1.9
+      ]
+    }
+  }
+}

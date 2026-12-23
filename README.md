@@ -100,9 +100,30 @@ pytest                 # run the tests
 
 AI answers vary between runs: a second full run of SAATH, on 22 December 2026 after a speed change, scored 27 of 29 and 23 of 25. On 23 December it scored 29 of 29 and 25 of 25, but only after a fix made for the two stories it had missed, so expect less on new stories. Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
 
+## Search experiment
+
+Does HyDE or a reranker beat our query rewriting? Seven methods, the same 85 cases and 108 expected laws, each method returning seven laws (23 December 2026):
+
+| Method | Expected laws found | Extra time | Extra cost per 1,000 |
+| --- | --- | --- | --- |
+| Keywords only (BM25) | 43 | none | none |
+| Her message only | 103 | none | none |
+| **Rewriting (ours)** | **104** | 1.7 s | $0.43 |
+| HyDE only | 104 | 1.7 s | $0.23 |
+| Her message + HyDE | 105 | 1.7 s | $0.23 |
+| Rewriting + Gemini reranker | 107 | 4.0 s | $1.65 |
+| Rewriting + small local reranker (MiniLM) | 95 | 5.4 s | $0.43 |
+
+- Search by meaning matters most. The differences between rewriting, HyDE and the Gemini reranker are too small to be sure of with this many cases.
+- We keep rewriting: the app already makes that AI call to check danger and intent, so it adds almost nothing. HyDE would be a separate call.
+- The Gemini reranker gained by choosing from 15 laws. Passing 9 laws to our existing fit check instead of 7 also finds 107, with no extra call, so the app now does that. On the 25 legal stories the full answers scored the same as before (29 of 29) and show slightly more laws: 5.4 on average, up from 4.6.
+- The small reranker made results worse. It was trained on English web searches, not Indian law. Its time was measured with eight cases running at once, so it would be quicker alone.
+
+An AI assistant wrote the 24 hard stories and their expected laws. Repeat it with `python -m eval.compare_methods`; the small reranker needs `pip install fastembed`.
+
 ## Roadmap
 
-- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 10-25 seconds on Gemini's free tier, target under 10), a comparison with HyDE and a reranker, a daily AI spending limit
+- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 10-25 seconds on Gemini's free tier, target under 10), a daily AI spending limit
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

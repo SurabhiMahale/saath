@@ -1,0 +1,3494 @@
+{
+"006adde29ec66a9660b8": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s77",
+"bns_2023_s78",
+"bns_2023_s79",
+"bns_2023_s74",
+"bns_2023_s351",
+"bns_2023_s75",
+"bns_2023_s72"
+]
+}
+},
+"0463c138be22e89f47ff": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s20",
+"dv_2005_s17",
+"dv_2005_s19",
+"dv_2005_s12",
+"dv_2005_s23",
+"dv_2005_s5",
+"legal_aid_1987_s12"
+]
+}
+},
+"04e62d5af609db53a0e8": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Any person who gives, takes, or abets the giving or taking of valuable security or property as a demand for dowry directly or indirectly in connection with any marriage ceremony shall be punishable with imprisonment for a term which shall not be less than five years and with fine."
+]
+}
+},
+"065ad6d57e7069ea77a5": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being in a position of authority, intentionally omits to record information given orally to an officer in charge of a police station regarding the commission of a cognizable offence, or refuses to register a complaint when required by law to do so, commits an offence of dereliction of duty and is liable to be punished accordingly.",
+"Where two or more persons act in concert to facilitate the commission of sexual assault by restraining or holding the victim, such persons shall be deemed to have committed an offence of abetment or participation in the act and shall be held jointly liable as if they had committed the offence themselves."
+]
+}
+},
+"071e45f4a59b585ce5d1": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s6",
+"posh_2013_s9",
+"posh_2013_s2",
+"posh_2013_s3",
+"posh_2013_s11",
+"posh_2013_s13",
+"posh_2013_s26"
+]
+}
+},
+"0ae21ec9d765727ee781": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"legal_aid_1987_s12",
+"legal_aid_1987_s13",
+"dv_2005_s5",
+"dv_2005_s9"
+]
+}
+},
+"0b432a5f7e81330f4ee1": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"0b9c40a007a5f7f353b5": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"interim child custody for mother in India"
+]
+}
+},
+"0ba4a655d4a83d446d15": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever wrongfully confines a person such that they are prevented from proceeding beyond certain circumscribing limits commits an offence of wrongful confinement. The perpetrator intentionally restricts the victim's liberty by locking them within an enclosed space, thereby causing them to be held against their will for a prolonged period, specifically preventing them from seeking assistance from family members present in the residence.",
+"Whoever does any act with the intention of thereby causing hurt to any person, or with the knowledge that he is likely thereby to cause hurt to any person, and does thereby cause hurt to any person, is said to cause hurt. The use of physical force resulting in bodily pain and visible discoloration constitutes the intentional infliction of physical harm upon a spouse within the domestic sphere."
+]
+}
+},
+"0c264a96f6715d7c7bb1": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"pocso_2012_s19",
+"pocso_2012_s21",
+"bnss_2023_s397",
+"bnss_2023_s193",
+"bns_2023_s64",
+"bns_2023_s65",
+"pocso_2012_s2"
+]
+}
+},
+"0dcafadb98428d211314": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who",
+"when"
+],
+"searches": [
+"publishing identity of sexual assault victim India law",
+"media disclosure victim identity penal code"
+]
+}
+},
+"0ef25f12e46b64252e7b": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"dowry death bride burning legal provisions India",
+"death of woman due to burns within years of marriage dowry harassment"
+]
+}
+},
+"0f7c8c4c83a5e2412398": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Any aggrieved woman who is dissatisfied with the recommendations made by the Internal Committee or Local Committee or where disposition of the complaint is made through conciliation, may prefer an appeal to the court or tribunal in accordance with the provisions of the service rules applicable to the said establishment or where no such service rules exist, approach the appellate authority as prescribed under the law."
+]
+}
+},
+"0fe88f6748ffe783afdd": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"lalita_kumari_2013_fir_mandatory",
+"bnss_2023_s173",
+"bns_2023_s63",
+"bns_2023_s64",
+"pocso_2012_s19",
+"pocso_2012_s21",
+"bnss_2023_s397"
+]
+}
+},
+"10c9b93057ed1bff6a39": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [
+"who"
+],
+"searches": [
+"rape laws in India",
+"legal rights for sexual assault survivor"
+]
+}
+},
+"11664a9640ed62761a41": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"child sexual abuse reporting procedures POSCO act",
+"recording statement of child victim police guidelines"
+]
+}
+},
+"1272ee255e5c4a6ced29": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"dv_2005_s20",
+"dv_2005_s12",
+"dv_2005_s23",
+"dv_2005_s22",
+"dv_2005_s5",
+"dv_2005_s27"
+]
+}
+},
+"12aa98844fd0b10a8a13": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who"
+],
+"searches": [
+"domestic violence residence order emergency relief"
+]
+}
+},
+"152720add0fc39ac2c8f": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever uses criminal force against any woman, intending to outrage or knowing it to be likely that he will thereby outrage her modesty, shall be punished with imprisonment of either description for a term which shall not be less than one year but which may extend to five years, and shall also be liable to fine."
+]
+}
+},
+"153eb94b4bd3e0f151bb": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"demand for money from bride's family dowry",
+"husband denies food and hits wife domestic violence"
+]
+}
+},
+"15faef6400b75e82aca4": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"pocso_2012_s19",
+"pocso_2012_s21",
+"bnss_2023_s173",
+"lalita_kumari_2013_fir_mandatory",
+"bnss_2023_s193",
+"bnss_2023_s397",
+"bnss_2023_s179"
+]
+}
+},
+"187a81793306de08d1e7": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s77",
+"bns_2023_s79",
+"bns_2023_s74",
+"bns_2023_s76",
+"bns_2023_s75",
+"bns_2023_s78",
+"bns_2023_s127"
+]
+}
+},
+"1e6d6fb882df3174b3d2": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace complaint procedure",
+"POSH act complaint timeline"
+]
+}
+},
+"1ed735cda287923d526b": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever uses criminal force to any person, intending to outrage the modesty of a woman, or knowing it to be likely that they will thereby outrage her modesty, shall be punished. Such physical restraint accompanied by lewd remarks and unwanted touching constitutes an offense against a woman’s bodily integrity and dignity, warranting legal intervention to protect the victim from further harassment and intimidation in public spaces."
+]
+}
+},
+"1ee0219d733482f75b43": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-19",
+"missing": [],
+"searches": [
+"illegal confinement wife domestic violence",
+"how to file police complaint for woman trapped in room",
+"emergency police assistance India"
+]
+}
+},
+"20cd7939a75b152fd226": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s127",
+"bnss_2023_s173",
+"dv_2005_s4",
+"dv_2005_s17",
+"dv_2005_s19",
+"dv_2005_s23",
+"dv_2005_s3"
+]
+}
+},
+"2117732f0c76c0b78090": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s23",
+"dv_2005_s19",
+"dv_2005_s21",
+"dv_2005_s18",
+"dv_2005_s12",
+"dv_2005_s17",
+"dv_2005_s27"
+]
+}
+},
+"2324038d779c6bdfea0b": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bnss_2023_s397",
+"bnss_2023_s184",
+"lalita_kumari_2013_fir_mandatory",
+"bns_2023_s63",
+"bns_2023_s64",
+"bns_2023_s70",
+"bns_2023_s65"
+]
+}
+},
+"23dcc90d307e5607b048": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s9",
+"posh_2013_s4",
+"posh_2013_s3",
+"posh_2013_s11",
+"posh_2013_s13",
+"posh_2013_s12",
+"vishaka_1997_definition"
+]
+}
+},
+"244f07430814a87044bf": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"custody of child after leaving abusive husband",
+"legal aid for domestic violence victims in India"
+]
+}
+},
+"245e7ea8c319bf8154f1": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [],
+"searches": [
+"dowry death wife burned in-laws criminal complaint",
+"demand for car or money from bride's family, dowry"
+]
+}
+},
+"26f005329744e8c3509c": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"mother in law taking bride's jewelry forcefully",
+"demand for scooter or property from bride's family, dowry harassment"
+]
+}
+},
+"27f30f0a2a834ead7aab": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A husband who subjects his wife to physical violence while under the influence of alcohol commits an act of cruelty. Such conduct, which includes intentional bodily harm and domestic abuse, is punishable under the law. The victim is entitled to seek legal protection and remedies to prevent further violence and ensure her personal safety within the matrimonial home.",
+"A mother-in-law who continuously subjects her daughter-in-law to verbal abuse and derogatory language engages in mental cruelty. This systematic harassment causes emotional distress and instability. The law provides for legal intervention against such disparaging conduct that violates the dignity and mental well-being of the woman, enabling her to seek appropriate relief and protection against domestic harassment."
+]
+}
+},
+"280489c179ab5a1ba90f": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s76",
+"bns_2023_s74",
+"bns_2023_s75",
+"bns_2023_s79",
+"bnss_2023_s173",
+"lalita_kumari_2013_fir_mandatory",
+"bnss_2023_s193"
+]
+}
+},
+"294de4ecb8f00189b3db": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"laws against stalking in India",
+"legal action for harassment by stranger"
+]
+}
+},
+"295a05960209812733b1": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"attempt to disrobe woman legal action",
+"sexual assault police report India"
+]
+}
+},
+"29dfab7daa7a5179f8e6": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s69"
+]
+}
+},
+"29eb0ac522c6b7adbd3a": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"dv_2005_s18",
+"dv_2005_s12",
+"bns_2023_s85",
+"dv_2005_s23",
+"dv_2005_s22",
+"dv_2005_s5"
+]
+}
+},
+"2a16d0fae5e4e159771b": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever causes permanent or partial damage or deformity to, or burns or maims or disfigures or disables, any part or parts of the body of a person by throwing acid or by administering acid to that person, or by otherwise using acid with the intention of causing or with the knowledge that he is likely to cause such injury or hurt, shall be punished with imprisonment of either description for a term which shall not be less than ten years but which may extend to imprisonment for life, and shall also be liable to fine."
+]
+}
+},
+"2c9e143019c545f48614": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when",
+"who"
+],
+"searches": [
+"workplace sexual harassment disclosure public email India POSH"
+]
+}
+},
+"2cbe512aff3e1b98cc2a": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bnss_2023_s397"
+]
+}
+},
+"2d27dac1575075eed66d": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who wrongfully restrains or keeps a child away from the lawful custody of a parent commits an offense. The law mandates that the welfare of the minor remains the paramount consideration in determining custody rights. Courts are empowered to intervene and issue orders to restore custody to the aggrieved parent, ensuring the child is not illegally detained or deprived of parental care and protection.",
+"A spouse who willfully denies access to matrimonial assets and financial resources, thereby leaving the other partner destitute, acts in violation of domestic legal protections. Victims of such economic abuse are entitled to seek maintenance and relief from the courts. The legal framework provides mechanisms to ensure that those unable to afford private representation can access legal aid services to protect their fundamental rights and secure their livelihood."
+]
+}
+},
+"2d329923a5a113e7271d": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dowry_1961_s4",
+"dv_2005_s3",
+"bns_2023_s86",
+"dv_2005_s12",
+"dowry_1961_s7",
+"dowry_1961_s8B",
+"hiral_harsora_2016_women_respondents"
+]
+}
+},
+"2e91f7dd95bb776dd2f9": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s80",
+"bns_2023_s85",
+"bns_2023_s86",
+"dowry_1961_s4",
+"dowry_1961_s2",
+"dowry_1961_s3",
+"dowry_1961_s8"
+]
+}
+},
+"319f78d8109ecee5dede": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [],
+"searches": [
+"consequences for violating court protection order India",
+"breach of restraining order consequences India"
+]
+}
+},
+"3257734a6415c27cc447": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s80",
+"bns_2023_s85",
+"bns_2023_s86",
+"dowry_1961_s4",
+"dowry_1961_s3",
+"dowry_1961_s6",
+"dowry_1961_s8A"
+]
+}
+},
+"3299217a0f119bf7d431": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-21",
+"missing": [
+"who"
+],
+"searches": [
+"reporting rape in India",
+"legal rights for sexual assault victims India"
+]
+}
+},
+"32bebb826fa2a62e5dc8": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"stalking laws india",
+"cyber harassment unwanted messages social media monitoring"
+]
+}
+},
+"34b22c6d70f02c143345": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever wrongfully restrains any person in such a manner as to prevent that person from proceeding beyond certain circumscribing limits shall be punished for wrongful restraint. This offense involves the obstruction of an individual’s liberty of movement within a defined space against their will, depriving them of the ability to communicate with others or exit the premises, thereby necessitating legal intervention to secure the immediate release of the confined victim from such illegal confinement."
+]
+}
+},
+"34cb2c6ce9511d2713e7": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"wife locked out of shared household by in-laws rights India",
+"protection against eviction from shared household domestic violence act"
+]
+}
+},
+"34fc99fe97d72acb2bbd": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty, shall be punished with imprisonment. Cruelty includes any willful conduct of such a nature as is likely to drive the woman to commit suicide or to cause grave injury or danger to life, limb or health, whether mental or physical, of the woman.",
+"Whoever demands, directly or indirectly, any property or valuable security from the bride or her parents or other relatives in connection with any marriage shall be punishable. This prohibition applies to all dowry demands made before, at the time of, or any time after the marriage, causing mental and physical harassment to the woman and her family members throughout the duration of their domestic relationship."
+]
+}
+},
+"3556932e471cd1cb9c22": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s124",
+"bnss_2023_s397",
+"legal_aid_1987_s12",
+"dv_2005_s20",
+"dv_2005_s22",
+"dv_2005_s3",
+"dv_2005_s12"
+]
+}
+},
+"36aec9bc75293b67b799": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife, domestic violence protection order",
+"demand for car or money from bride's family, dowry"
+]
+}
+},
+"36c5639bbc30add6b93c": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"bns_2023_s85",
+"dowry_1961_s4",
+"dv_2005_s18",
+"dv_2005_s12",
+"dowry_1961_s2",
+"dv_2005_s20"
+]
+}
+},
+"39e7f9294ecb4377f906": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace laws india",
+"filing complaint against boss for workplace harassment"
+]
+}
+},
+"3a0543a7b2b1e0aee092": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"mental cruelty by husband and in-laws",
+"dowry harassment laws India"
+]
+}
+},
+"3ab54c1abe1ed0b1a095": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever intentionally captures, publishes, or transmits the image of a woman engaging in a private act in circumstances where she would usually have the expectation of not being observed shall be punished. Such conduct constitutes a violation of privacy, and the offender may face imprisonment for a term which may extend to three years, in addition to being liable for a fine for the unauthorized recording."
+]
+}
+},
+"3db58b3091ce0716066c": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever subjects a woman to cruelty by driving her to suicide or causing grave injury related to any unlawful demand for property or dowry soon after her marriage shall be punished with imprisonment for a term which shall not be less than seven years."
+]
+}
+},
+"3dde251959c5da9adc04": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s78",
+"lalita_kumari_2013_fir_mandatory",
+"bnss_2023_s173",
+"lalita_kumari_2013_inquiry",
+"bnss_2023_s193"
+]
+}
+},
+"3f061342d9c0670592ae": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace time limit to file complaint"
+]
+}
+},
+"3f4105a7dcea57a9a95b": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever intentionally threatens injury to the person or property of another, or to any person in whom that person is interested, with intent to cause alarm to that person, commits the offense of criminal intimidation, punishable by imprisonment of either description for a term which may extend to two years, or with fine, or with both.",
+"Whoever monitors the personal interactions, movements, or activities of a woman, fosters fear of violence, or persists in contacting her despite a clear indication of disinterest, commits the offense of stalking, punishable under law with imprisonment for a first offense and heavier penalties for any subsequent conviction."
+]
+}
+},
+"408448bce9a56c6b2c7f": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever prints or publishes the name or any matter which may lead to the identification of any victim of sexual assault against whom an offence under the relevant provisions is alleged or found to have been committed, shall be punished with imprisonment of either description for a term which may extend to two years and shall also be liable to fine."
+]
+}
+},
+"4116109ac1414830d649": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"ipc_1860_s498A",
+"dv_2005_s3",
+"ipc_1860_s506",
+"dowry_1961_s4",
+"dv_2005_s20",
+"hiral_harsora_2016_women_respondents",
+"ipc_1860_s503"
+]
+}
+},
+"41e13cf05b2c05b73b38": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband domestic violence residence order alternative accommodation"
+]
+}
+},
+"42ba15e9620bc9cb3ef6": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A public servant being a police officer who knowingly disobeys any direction of the law as to the way in which they are to conduct themselves, intending to cause injury to the public or any person, or who fails to record information provided regarding the commission of a cognizable offence, shall be punishable with imprisonment which may extend to two years, or with fine, or with both."
+]
+}
+},
+"4300f92a0b9ab753d866": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace POSH act interim relief transfer leave"
+]
+}
+},
+"437367f4ea863d9bf052": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A woman residing in a shared household as part of a domestic relationship has the right to reside therein. Any attempt to forcibly evict, threaten, or exclude her from such premises constitutes a violation of her right to reside in the matrimonial home, regardless of any claim of ownership by the respondent or other family members against the aggrieved person."
+]
+}
+},
+"443742cda180175fd2ad": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being a person in authority, uses explicit or implicit sexual overtures in conjunction with demands for sexual favors, or makes unwelcome physical contact and advances involving unwelcome and explicit sexual overtures, commits the offense of sexual harassment."
+]
+}
+},
+"44867fbca59e918de243": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dowry_1961_s4",
+"dowry_1961_s6",
+"hiral_harsora_2016_women_respondents",
+"dv_2005_s3",
+"dv_2005_s18",
+"dowry_1961_s2",
+"dowry_1961_s3"
+]
+}
+},
+"4543db4bc90f0664dd18": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"medical examination procedure sexual assault victim India",
+"is consent mandatory for medical examination of rape victim",
+"submission of medical report to Magistrate IPC"
+]
+}
+},
+"45a9ddd8ccd00593d38e": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2021-01-01",
+"missing": [],
+"searches": [
+"domestic violence laws India",
+"dowry harassment legal action",
+"threat to life criminal law India"
+]
+}
+},
+"470c7faeabfb254bb915": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s19",
+"posh_2013_s4",
+"posh_2013_s26",
+"posh_2013_s9",
+"posh_2013_s3",
+"posh_2013_s12",
+"posh_2013_s16"
+]
+}
+},
+"47959e4a0a3b0e74e3d5": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Where any property which is given at or before or any time after the marriage is entrusted to the husband or his relatives, they are under a legal obligation to return such stridhan to the woman. Failure to return these entrusted gold ornaments and wedding gifts upon demand constitutes a criminal breach of trust regarding the wife's exclusive property."
+]
+}
+},
+"47bd04b11dbce76b5166": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who willfully disobeys or violates a lawful order, decree, or injunction passed by a competent court of law shall be held in contempt. Such intentional breach of a judicial directive concerning personal conduct, including mandates restraining contact or entry into a residence, constitutes a serious legal offense punishable by imprisonment, fine, or both, as the court deems appropriate for maintaining the sanctity and authority of the judicial process."
+]
+}
+},
+"49826a4059a572190eca": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s19",
+"dv_2005_s17",
+"dv_2005_s12",
+"dv_2005_s23",
+"dv_2005_s20",
+"dv_2005_s2",
+"dv_2005_s3"
+]
+}
+},
+"4b2c63f5cda783d49529": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"POCSO Act sexual assault reporting",
+"child sexual abuse reporting India"
+]
+}
+},
+"4d7e7cf99f441a16e5cf": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s16",
+"posh_2013_s17",
+"posh_2013_s13",
+"posh_2013_s11",
+"posh_2013_s4",
+"posh_2013_s9",
+"posh_2013_s3"
+]
+}
+},
+"4f9958872bdf6edfb445": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s127",
+"dv_2005_s3",
+"bns_2023_s85",
+"dv_2005_s12",
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s22"
+]
+}
+},
+"503d99b2855b5da659d4": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A husband who exercises absolute control over his wife's personal earnings, accounts, or financial assets, thereby depriving her of the ability to meet her basic daily needs, commits an act of economic abuse. Such conduct constitutes domestic violence by depriving the aggrieved woman of her financial independence and restricting her access to her own livelihood resources.",
+"A husband who compels his wife to vacate their shared household on the pretext that the property title is held in the name of a relative commits an act of dispossession. An aggrieved woman residing in a shared household is legally entitled to maintain residence therein, regardless of whether she has any proprietary right or title in the said premises."
+]
+}
+},
+"50fe7b701d36bad69898": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s80",
+"bns_2023_s86",
+"dv_2005_s3",
+"dowry_1961_s4",
+"dowry_1961_s3",
+"dowry_1961_s6",
+"hiral_harsora_2016_women_respondents"
+]
+}
+},
+"51155a6b90583e403644": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"workplace sexual harassment internal committee confidentiality rules India"
+]
+}
+},
+"515acf4533d7bdbad43d": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"husband withholding money domestic violence"
+]
+}
+},
+"529fd50d9106a790d203": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any employer who subjects a woman to unwelcome physical contact or advances of a sexual nature commits an act of sexual harassment. Where an establishment has fewer than ten employees, the aggrieved woman may file a complaint of such misconduct with the local committee constituted by the district officer to conduct an inquiry into the alleged incident of sexual harassment in the workplace.",
+"The failure of an employer to constitute an internal complaints committee for an establishment with fewer than ten employees constitutes a procedural violation of the mandate to provide a redressal mechanism. Such omission denies the aggrieved woman the right to a workplace free from harassment and prevents the effective implementation of protective laws regarding the safety and dignity of women in professional environments."
+]
+}
+},
+"534f96fdc8bf75422ec6": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s351",
+"bns_2023_s78"
+]
+}
+},
+"54ba54224caca4a33447": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who intentionally causes hurt to another individual by means of any instrument or weapon, including a belt, which is used as a weapon of offence likely to cause death or grievous bodily harm, shall be held liable for voluntarily causing hurt by dangerous weapons or means under the prevailing criminal statutes governing physical assault and domestic violence."
+]
+}
+},
+"551bae2eaa815341aa9e": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Any person aggrieved by an act of domestic violence may seek immediate ex parte relief from the magistrate to prevent the respondent from entering the shared household or attempting to communicate with the protected persons, ensuring the immediate safety and residence rights of the woman and her children without undue delay.",
+"Where the magistrate deems the immediate protection of the aggrieved person and children necessary, orders may be issued instantly directing the respondent to vacate the shared household or restraining dispossession, operating with urgency to prevent further psychological or physical harm."
+]
+}
+},
+"5626b91bae72b0ce666d": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty by demanding any property or valuable security as a portion of unlawful demand or dowry, shall be punished with imprisonment for a term which may extend to three years and shall also be liable to fine."
+]
+}
+},
+"570640388d129ca03bef": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2023-06-01",
+"missing": [],
+"searches": [
+"stalking laws India, following and calling repeatedly"
+]
+}
+},
+"57402ab677d801d32150": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s16",
+"posh_2013_s17",
+"posh_2013_s3",
+"posh_2013_s19",
+"posh_2013_s9",
+"posh_2013_s11",
+"posh_2013_s4"
+]
+}
+},
+"586c9f0d228ad9d6d640": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bnss_2023_s184",
+"bnss_2023_s193",
+"bnss_2023_s397"
+]
+}
+},
+"58ac6cec79cf92cb315e": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"physical abuse by in-laws legal action",
+"can a woman be charged with domestic violence in India"
+]
+}
+},
+"5960c28d0c966c0cafa3": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"disclosure of identity of rape victim illegal media name photo"
+]
+}
+},
+"59a73f524436a20fc31d": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dowry_1961_s6",
+"dv_2005_s20",
+"dv_2005_s18",
+"dv_2005_s3",
+"dv_2005_s12",
+"dowry_1961_s2",
+"dowry_1961_s3"
+]
+}
+},
+"5a42fd1724e2670c3c0f": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A woman who intentionally causes grievous hurt to another person by using any heated substance or instrument commits an offence. Such acts of physical cruelty inflicted upon a daughter-in-law by a female relative, including a mother-in-law, are punishable under the law, regardless of the gender of the perpetrator, as the focus remains on the infliction of pain and injury."
+]
+}
+},
+"5bf602dc80220135e5a9": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s2",
+"posh_2013_s3",
+"bns_2023_s75",
+"posh_2013_s9",
+"posh_2013_s6",
+"posh_2013_s11",
+"posh_2013_s12"
+]
+}
+},
+"5c681ea3a6fbcd941b72": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s12",
+"posh_2013_s19",
+"vishaka_1997_protection",
+"posh_2013_s3",
+"posh_2013_s26",
+"posh_2013_s11",
+"posh_2013_s9"
+]
+}
+},
+"5eab0ac8ffc58c78147b": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s21",
+"dv_2005_s23",
+"dv_2005_s26",
+"dv_2005_s12",
+"dv_2005_s2",
+"dv_2005_s27",
+"dv_2005_s29"
+]
+}
+},
+"5ef0f50dbd144a09a683": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being in a position of trust or authority towards a child, commits sexual assault by making physical contact with the body of a child in a sexual manner, including touching under the clothing, commits an offense. Such conduct involving non-consensual physical contact for sexual gratification constitutes a grave violation punishable by imprisonment and fine under the law protecting children from sexual offenses."
+]
+}
+},
+"60cbcedb2ba738f5b20e": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s79",
+"bns_2023_s75",
+"bns_2023_s74",
+"bns_2023_s351",
+"dv_2005_s3",
+"bns_2023_s78",
+"bns_2023_s76"
+]
+}
+},
+"6119840bed2f7cd569b6": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Every woman who is a citizen of India and falls below the prescribed income threshold is entitled to receive free legal services. The State shall provide competent legal practitioners to ensure that opportunities for securing justice are not denied to any person by reason of economic or other disabilities, thereby fulfilling the constitutional mandate to provide equal justice and free legal aid to all citizens.",
+"The Legal Services Authorities Act mandates the provision of free legal services to women regardless of their income in certain instances, or to those whose annual income is less than the limit prescribed by the State Government. These services include the payment of court fees, process fees, and all other charges incurred in connection with any legal proceedings to ensure effective access to justice for underprivileged women."
+]
+}
+},
+"6153673797ffab388d97": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever voluntarily causes hurt to his spouse by physical violence, beating, or other means that endanger life, limb, or health, or cause mental or physical agony, shall be punished with imprisonment for a term which may extend to three years and shall also be liable to fine.",
+"Whoever takes or entices away any minor child under the age of five years from the lawful custody of the mother without her consent, with the intention of depriving her of the possession of such child, shall be punished with imprisonment of either description for a term which may extend to seven years."
+]
+}
+},
+"636ed8bcccba3eac1cb5": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"domestic violence legal options India",
+"husband physical and emotional abuse laws India"
+]
+}
+},
+"64144b60ce552fc7be4c": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever monitors the use by a person of internet, email or any other form of electronic communication, or watches or contacts a person fostering personal interaction repeatedly despite a clear indication of disinterest, commits the offense of stalking under the applicable penal code provisions.",
+"Whoever uses criminal force upon any woman with intent to outrage her modesty, or knowing it to be likely that he will thereby outrage her modesty, shall be punished with imprisonment of either description for a term which may extend to two years, or with fine, or with both."
+]
+}
+},
+"641dec5718f6b56772b1": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, by deceitful means, induces a woman to believe that he will marry her and engages in sexual intercourse with her, knowing that he has no intention of fulfilling such a promise, commits an offence. Such sexual consent obtained through the concealment of a pre-existing marital status constitutes a grave violation of a woman's bodily autonomy and amounts to cheating by fraudulent representation."
+]
+}
+},
+"65e3772780cf35869097": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"ipc_1860_s354D",
+"ipc_1860_s509",
+"ipc_1860_s354",
+"ipc_1860_s503",
+"ipc_1860_s506",
+"ipc_1860_s354A",
+"dv_2005_s18"
+]
+}
+},
+"66940e6da201bf089d46": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s72",
+"posh_2013_s16",
+"posh_2013_s17",
+"bns_2023_s77",
+"bnss_2023_s173",
+"bnss_2023_s184",
+"bnss_2023_s397"
+]
+}
+},
+"676ec301e31866838c0c": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s18",
+"posh_2013_s13",
+"posh_2013_s11",
+"posh_2013_s9",
+"posh_2013_s10",
+"posh_2013_s12",
+"posh_2013_s4"
+]
+}
+},
+"68e197cee69d73094684": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s78",
+"bns_2023_s79",
+"dv_2005_s18",
+"bns_2023_s351",
+"bns_2023_s74",
+"dv_2005_s27",
+"dv_2005_s31"
+]
+}
+},
+"690775f5a66730465da3": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s85",
+"bns_2023_s86",
+"dv_2005_s3",
+"dowry_1961_s4",
+"dv_2005_s22",
+"hiral_harsora_2016_women_respondents",
+"dowry_1961_s2"
+]
+}
+},
+"69d73e5e7a29a3efe52c": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband locked wife in room domestic violence",
+"physical assault by husband domestic violence India"
+]
+}
+},
+"6a073c78133d4a3c81f0": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"dv_2005_s12",
+"dv_2005_s18",
+"dv_2005_s19",
+"hiral_harsora_2016_women_respondents",
+"bns_2023_s85",
+"dv_2005_s23"
+]
+}
+},
+"6a0e320fe1cd7470b043": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"bns_2023_s85",
+"dv_2005_s12",
+"dv_2005_s18",
+"dv_2005_s23",
+"dv_2005_s19",
+"dv_2005_s22"
+]
+}
+},
+"6a11b9dd435df41c5d1c": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A husband or his relatives subjecting a woman to cruelty by inflicting physical injury or harm for the purpose of coercing her or any person related to her to meet unlawful demands for dowry or property constitutes a criminal offense under the law. Such acts of willful conduct causing physical pain or danger to life are strictly prohibited and punishable to protect the victim from domestic abuse and harassment.",
+"Whoever threatens another person with injury to their person or reputation with the intent to cause alarm or to compel that person to do any act which they are not legally bound to do is liable for criminal intimidation. Any verbal or written threat of death made to a woman by her spouse or family members constitutes a serious breach of personal safety and legal protection mandates."
+]
+}
+},
+"6a6ae8d602ec0ac769c9": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s31",
+"bns_2023_s351",
+"dv_2005_s18",
+"dv_2005_s3",
+"bns_2023_s78",
+"bns_2023_s79",
+"dv_2005_s19"
+]
+}
+},
+"6d8ab8fcb36dbb6894a3": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any husband who subjects his wife to physical violence, including hitting or causing bodily injury, commits an act of domestic abuse. Such conduct, aimed at causing physical pain or harm, is prohibited under law to protect the woman from cruel treatment within the matrimonial home and to ensure her personal safety and security against the perpetrator.",
+"A husband who intentionally destroys, damages, or breaks the personal property or household belongings of his wife commits an act of economic abuse. This destructive behavior, intended to intimidate or cause distress, constitutes a violation of her right to live in a secure environment free from the coercive control and wanton destruction of her possessions.",
+"A husband who subjects his wife to constant verbal abuse, shouting, and intimidation as a means of control causes severe mental cruelty. This systematic pattern of emotional harassment, which creates a climate of fear and insecurity, is recognized as a form of domestic violence that undermines the dignity and psychological well-being of the woman."
+]
+}
+},
+"6db43f6d67ab120548fe": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever demands directly or indirectly from the parents or guardian of a bride any dowry shall be punishable with imprisonment for a term which shall not be less than six months, extending up to two years, along with a fine for making such unlawful demands in connection with the marriage."
+]
+}
+},
+"6e7f569125965af027ba": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s18",
+"dv_2005_s23",
+"dv_2005_s12",
+"dv_2005_s31",
+"dv_2005_s27",
+"dv_2005_s3",
+"bns_2023_s85"
+]
+}
+},
+"6ec884fcb514979d6760": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Any person who unlawfully detains a minor child from the lawful custody of a parent may be directed by the court to restore custody to the entitled parent during the pendency of matrimonial proceedings, considering the paramount welfare and best interests of the minor child as the primary guiding principle for such temporary relief."
+]
+}
+},
+"6ece2f3ddd68c4204902": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty shall be punished with imprisonment for a term which may extend to three years and shall also be liable to fine. The term cruelty shall include any willful conduct which is of such a nature as is likely to drive the woman to commit suicide or to cause grave injury or danger to life, limb or health.",
+"If any person demands directly or indirectly from the parents or relatives of a bride any dowry, such person shall be punishable with imprisonment for a term not less than six months and extending up to two years, along with a fine. The persistent demand for valuable security such as a motor vehicle constitutes an offense under the provisions relating to dowry demands."
+]
+}
+},
+"6ede6b1402cc80c25d94": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s69",
+"bns_2023_s63",
+"bns_2023_s64",
+"bns_2023_s74",
+"bns_2023_s75",
+"dv_2005_s26",
+"dv_2005_s27"
+]
+}
+},
+"708c90ac99a04571d854": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s72",
+"posh_2013_s16",
+"posh_2013_s17",
+"pocso_2012_s19",
+"pocso_2012_s21",
+"bnss_2023_s397",
+"lalita_kumari_2013_fir_mandatory"
+]
+}
+},
+"70a304bcf9f5fa3ea3c7": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s72"
+]
+}
+},
+"7124b347f1c80d0a7e46": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, having a husband or wife living, marries in any case in which such marriage is void by reason of its taking place during the life of such husband or wife, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine, unless the marriage is declared void by a court of competent jurisdiction."
+]
+}
+},
+"7127ee25e8c0d43d8e20": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, intending to insult the modesty of any woman, utters any word, makes any sound or gesture, or exhibits any object, intending that such word or sound shall be heard, or that such gesture or object shall be seen by such woman, shall be punished with imprisonment for a term which may extend to three years, and shall also be liable to fine."
+]
+}
+},
+"747026c61817678982d9": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever monitors, follows, or contacts a woman repeatedly despite a clear indication of disinterest commits the offense of stalking. Where such unwelcome physical proximity and persistent digital surveillance continue after explicit rejection, law enforcement authorities may intervene to protect the victim from severe mental distress, intimidation, and apprehension of violence in her daily life."
+]
+}
+},
+"74c97d6193b8c7d6a58f": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace complaints committee internal committee"
+]
+}
+},
+"74d8e3e94c4fbf5772bc": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [
+"who"
+],
+"searches": [
+"rape medical examination procedure India",
+"police duty to provide medical assistance to rape survivor"
+]
+}
+},
+"757b0d3002dd0ff3f947": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever commits rape on a woman against her will, without her consent, by putting her in fear of death or hurt, commits an offense punishable with rigorous imprisonment for a term which shall not be less than ten years, and shall also be liable to fine. Whoever, except in the cases provided for in sub-section two, commits sexual intercourse with a woman under circumstances falling under any of the descriptions, shall be punished with imprisonment of either description for a term which shall not be less than seven years."
+]
+}
+},
+"75e4f37b6b16b706692d": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual assault legal recourse",
+"police refusal to register FIR procedure"
+]
+}
+},
+"76ad5cff10d4d8b1ff15": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s31",
+"dv_2005_s18",
+"dv_2005_s27",
+"dv_2005_s12",
+"dv_2005_s23",
+"dv_2005_s4",
+"dv_2005_s9"
+]
+}
+},
+"772318fa0f57dda3aae7": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"ipc_1860_s354D",
+"ipc_1860_s354",
+"ipc_1860_s354A",
+"ipc_1860_s509",
+"ipc_1860_s506",
+"ipc_1860_s354B",
+"ipc_1860_s354C"
+]
+}
+},
+"78e1f0b4ec697aed7f89": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace laws for domestic workers in India",
+"legal rights against workplace sexual harassment"
+]
+}
+},
+"79f1e4b851af9ce7288a": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"physical abuse by live-in partner, protection against domestic violence"
+]
+}
+},
+"7e0c1fb54a8703ff2d98": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever prints or publishes the name or any matter which may disclose the identity of any victim of sexual assault against whom an offence has been committed shall be punished with imprisonment of either description for a term which may extend to two years and shall also be liable to fine."
+]
+}
+},
+"7f032dbfb4d94fc1d17f": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever repeatedly follows or contacts a person despite a clear indication of disinterest, thereby fostering a sense of fear or intimidation, commits the offense of stalking. Such persistent unwanted behavior aimed at monitoring the movements or daily life of a woman constitutes a criminal act punishable by law to ensure the safety and privacy of the individual.",
+"Whoever captures, publishes, or transmits the image of a woman engaged in a private act without her consent, thereby violating her bodily privacy, commits an offense. This act of recording or distributing intimate visuals is a serious violation of dignity and personal boundaries, strictly prohibited to protect women from voyeuristic intrusion and the unauthorized circulation of private content."
+]
+}
+},
+"7f05c688d88bf2a3256a": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bnss_2023_s397",
+"bns_2023_s124",
+"bnss_2023_s173",
+"lalita_kumari_2013_fir_mandatory",
+"legal_aid_1987_s12",
+"dv_2005_s22",
+"dv_2005_s12"
+]
+}
+},
+"7f12d4e5aee91170831e": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"ipc_1860_s354D",
+"ipc_1860_s509",
+"ipc_1860_s354",
+"ipc_1860_s354A",
+"ipc_1860_s503",
+"ipc_1860_s506",
+"dv_2005_s18"
+]
+}
+},
+"830e7e2321e892bfc301": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"restraining order against husband for harassment",
+"protection order for wife domestic violence India"
+]
+}
+},
+"83b50bb2d7b24eb046af": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"hidden camera in bathroom voyeurism law India",
+"landlord invasive surveillance privacy legal action"
+]
+}
+},
+"86d08ca05e32988436d9": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s77",
+"bns_2023_s79",
+"bns_2023_s78",
+"dv_2005_s17",
+"dv_2005_s22"
+]
+}
+},
+"881e03e868ad61c87dd3": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who is in a position of trust or authority and has knowledge of an offence committed against a child must report such incident to the local police or child protection unit. Failure to report the commission of sexual offences against a minor is a punishable offence under the prevailing statutes aimed at protecting children from sexual abuse and exploitation.",
+"Whoever intentionally touches a child with sexual intent or engages in any form of sexual contact without the child's consent commits a grave offence. Such acts of sexual assault against a minor are punishable with rigorous imprisonment and monetary fines, reflecting the legal obligation to protect the bodily integrity of children from exploitation by family members or those in fiduciary relationships."
+]
+}
+},
+"8832d8dec34bba8bca80": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-10-23",
+"missing": [],
+"searches": [
+"wife legal rights to stridhan India",
+"in-laws keeping daughter in law gold jewellery legal"
+]
+}
+},
+"8c124f17d9f90a4fe071": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Any aggrieved woman may make a complaint in writing of sexual harassment at workplace to the Internal Committee if so constituted, or the Local Committee, within a period of three months from the date of incident and in case of a series of incidents, within a period of three months from the date of last incident."
+]
+}
+},
+"8c1b585ead516903c829": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Information relating to the commission of a cognizable offence, given orally to an officer in charge of a police station, shall be reduced to writing by him or under his direction, and shall be read over to the informant, and every such information, whether given in writing or reduced to writing as aforesaid, shall be signed by the person giving it."
+]
+}
+},
+"8c3dbc6a7eedbdb5a783": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A person who induces a woman to engage in sexual intercourse by giving a false promise of marriage, while having no intention of fulfilling such promise, commits the offense of cheating. Such an act constitutes a deceptive practice where consent is obtained under a misconception of fact, making the individual liable for criminal prosecution for breach of trust and fraudulent inducement to engage in sexual relations."
+]
+}
+},
+"8dbfa9a5c18fe813bb40": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s17",
+"dv_2005_s19",
+"dv_2005_s3",
+"dv_2005_s2",
+"hiral_harsora_2016_women_respondents",
+"dv_2005_s23",
+"dv_2005_s26"
+]
+}
+},
+"8deb369d6bbce8e48513": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"man grabbing woman arm on street, molestation street harassment"
+]
+}
+},
+"8f63b50a1949003a6326": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Where the death of a woman is caused by any burns or bodily injury or occurs otherwise than under normal circumstances within seven years of her marriage and it is shown that soon before her death she was subjected to cruelty or harassment by her husband or any relative of her husband in connection with, or for, any demand for dowry, such death shall be called dowry death, and such husband or relative shall be deemed to have caused her death."
+]
+}
+},
+"8f7b63f83e835cb69e54": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being a relative of the husband of a woman, subjects such woman to cruelty by intentionally driving her out of the shared household or denying her access to the marital home without reasonable cause, shall be punished with imprisonment and shall also be liable to fine."
+]
+}
+},
+"90b141d06eb073556f8b": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever monitors, watches, or contacts a woman repeatedly despite a clear indication of disinterest commits the offense of stalking, provided that such conduct shall not amount to stalking if pursued under authority of any law or compliance with a condition imposed by any court."
+]
+}
+},
+"92571b69e392f672ec9f": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual intercourse on false promise of marriage legal remedies",
+"rape laws India false promise of marriage"
+]
+}
+},
+"92cbefc4940424330fc6": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s74",
+"bns_2023_s79",
+"bns_2023_s75"
+]
+}
+},
+"9407cd097aa9a3d7d469": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband taking wife salary control domestic violence",
+"right of residence for wife in husband's mother's property"
+]
+}
+},
+"95951f4a02fd201010f0": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s69",
+"bnss_2023_s173",
+"lalita_kumari_2013_fir_mandatory"
+]
+}
+},
+"98e7555523046a646d7b": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"legal_aid_1987_s12",
+"dv_2005_s5",
+"legal_aid_1987_s13",
+"dv_2005_s9",
+"dv_2005_s12",
+"dv_2005_s20",
+"dv_2005_s27"
+]
+}
+},
+"9a2e4178fefaf49ce5ec": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"POCSO Act mandatory reporting requirements",
+"legal consequences for failure to report child sexual abuse in India"
+]
+}
+},
+"9a4823fbbec1401c2acf": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever causes permanent damage to any part of the body of a person by throwing acid or administering acid in any form, with the intention or knowledge that such act will cause grievous hurt, shall be punished with imprisonment and a fine. This offense includes any attempt to throw acid which results in injury to the intended victim or any other person present at the scene.",
+"Every hospital, whether public or private, shall provide first-aid or medical treatment, free of cost, to any victim of acid attack. No hospital or medical facility shall deny such immediate medical care on the grounds of lack of financial resources or failure to pay, as the primary duty is to ensure the preservation of life and the restoration of health of the injured individual."
+]
+}
+},
+"9ab3524bf35ef8ed4e77": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"acid attack laws in India",
+"compensation for acid attack victims India"
+]
+}
+},
+"9ba700beb848b0439026": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever intentionally touches a woman and uses physical force against her body without her consent, intending to outrage her modesty or knowing it is likely that her modesty will be outraged, commits an offense punishable by imprisonment of either description for a term which shall not be less than one year but which may extend to five years, and shall also be liable to fine."
+]
+}
+},
+"9d75b81c4bc69c0249a5": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any man who subjects a woman to unwelcome physical contact or advances, or makes sexually coloured remarks, or shows pornography against the will of a woman, commits an act of sexual harassment. Such conduct creates a hostile work environment and causes the victim mental anguish, fear, or a sense of insecurity. The perpetrator shall be liable for such unwelcome and offensive behaviour performed within the workplace regardless of prior warnings to desist."
+]
+}
+},
+"9f79686d25e139da3a6b": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"reveal victim identity newspaper crime India law",
+"legal action against media for publishing sexual assault victim name"
+]
+}
+},
+"9fa89997e3a27ca6403b": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s6",
+"posh_2013_s3",
+"posh_2013_s9",
+"bns_2023_s75",
+"posh_2013_s19",
+"posh_2013_s26",
+"posh_2013_s11"
+]
+}
+},
+"9fe2995cf6db06480ce2": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-02",
+"missing": [],
+"searches": [
+"stalking laws India",
+"online harassment cyber stalking India"
+]
+}
+},
+"a0893e4c072ef663c1ad": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being a landlord or person in authority, installs or utilizes any device for the purpose of capturing images or recording the private area of a woman while she is in a bathroom, without her express consent, commits an offense. Such conduct constitutes a severe violation of bodily privacy and human dignity, punishable by imprisonment and fine under the laws relating to voyeurism and the outraging of a woman's modesty."
+]
+}
+},
+"a163e2e51bf94ac7ac9b": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever monitors the use by a woman of the internet, email or any other form of electronic communication, or watches or contacts a woman fostering personal interaction repeatedly despite a clear indication of disinterest, commits the offense of stalking, punishable with imprisonment of either description for a term which may extend to three years and shall also be liable to fine upon a first conviction."
+]
+}
+},
+"a23bc051064602bfbc73": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, in connection with any marriage, demands any property or valuable security from the bride or her parents, commits an offense. The persistent solicitation of cash and a motor vehicle by the husband’s family constitutes a demand for dowry, which is strictly prohibited under the law, regardless of whether such demands are made before, during, or after the marriage ceremony has taken place."
+]
+}
+},
+"a3808643bfb81154d005": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who willfully disobeys or violates a lawful order issued by a competent court regarding a protection or restraining mandate commits an offense. Such conduct, characterized by the intentional breach of judicial directions intended to ensure the safety of a protected individual, constitutes a punishable violation of law and warrants appropriate legal intervention to enforce compliance and safeguard the aggrieved party from further harassment or harm.",
+"Whoever intentionally threatens another person with injury to their person or reputation, with the intent to cause alarm or distress, commits criminal intimidation. When such threats are uttered in furtherance of violating a judicial order, the conduct is aggravated. The law penalizes any communication or act designed to intimidate a victim into a state of fear for their safety or life."
+]
+}
+},
+"a5370bcbe3a6246a2a87": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being the husband of a woman, subjects such woman to cruelty by intentionally driving her to physical harm or harassment regarding unlawful demands or isolation from family shall be punished with imprisonment for a term extending up to three years and shall also be liable to fine.",
+"Any husband or relative of the husband of a woman who subjects her to physical or mental violence, creating grave injury or danger to life, limb, or health, shall be guilty of domestic cruelty punishable under the applicable criminal provisions relating to matrimonial abuse."
+]
+}
+},
+"a5aa6c98197cf6d18ba6": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s9",
+"posh_2013_s18",
+"posh_2013_s11",
+"posh_2013_s13",
+"posh_2013_s3",
+"posh_2013_s2",
+"posh_2013_s12"
+]
+}
+},
+"a5c45f87b9dcae0df95a": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-16",
+"missing": [],
+"searches": [
+"appeal internal committee sexual harassment workplace decision"
+]
+}
+},
+"a7c4b3558a0f9d178358": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dowry_1961_s3",
+"dowry_1961_s2",
+"dowry_1961_s4",
+"dowry_1961_s6",
+"dowry_1961_s8A",
+"dowry_1961_s8B",
+"lalita_kumari_2013_inquiry"
+]
+}
+},
+"a9e4833858287cf60872": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever prints or publishes in print, electronic, or social media the name or any matter which may make known the identity of any person against whom an offence has been committed shall be punished with imprisonment. This prohibition applies to all forms of media coverage regarding victims of sexual offences to protect their privacy, dignity, and personal safety from public exposure and potential societal harm."
+]
+}
+},
+"a9ee06bccc141ba1b209": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"live in relationship domestic violence rights India",
+"partner hits me domestic violence law"
+]
+}
+},
+"abb99b35402a6827417b": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Any woman shall retain absolute ownership over all gifts, ornaments, and valuables given to her before, during, or after marriage as her stridhan, and any husband or relative who refuses to return such property upon demand commits an offense punishable by imprisonment and fine."
+]
+}
+},
+"ac1b4fde6150a4b5146b": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any woman residing in a relationship in the nature of marriage who is subjected to physical, verbal, emotional, or economic abuse by her partner is entitled to seek protection under the law. This includes the right to reside in the shared household and seek restraining orders against acts of domestic violence or destruction of personal property committed by the aggrieved person's male partner."
+]
+}
+},
+"af07838b9b0ec4a7c799": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"free legal aid for women in India",
+"eligibility for legal services authority act India"
+]
+}
+},
+"b01de455818130da4d70": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s63",
+"bns_2023_s64",
+"bnss_2023_s397",
+"bnss_2023_s184",
+"pocso_2012_s19",
+"bns_2023_s65",
+"bns_2023_s70"
+]
+}
+},
+"b1d3950222c72a92c36e": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2023-03-01",
+"missing": [],
+"searches": [
+"stalking criminal law India",
+"criminal force against woman Indian Penal Code"
+]
+}
+},
+"b1f5643f61b752c6023f": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"dv_2005_s2",
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s12",
+"dv_2005_s23",
+"dv_2005_s22"
+]
+}
+},
+"b284caee3cb1b6d242fc": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who is unable to afford the services of a lawyer due to economic constraints, disability, or other social disadvantages shall be entitled to receive free legal services. The State shall ensure that the opportunities for securing justice are not denied to any citizen by reason of economic or other disabilities, providing competent legal representation to individuals in proceedings before courts of law or other judicial authorities."
+]
+}
+},
+"b346bfd10b54c899ff80": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s3",
+"bns_2023_s75",
+"bns_2023_s69",
+"posh_2013_s9",
+"posh_2013_s11",
+"posh_2013_s12",
+"posh_2013_s19"
+]
+}
+},
+"b38daf426c96ef64790f": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"how to file police report and right to free copy of FIR India"
+]
+}
+},
+"b50eea4d8c83dac2da6c": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace law POSH Act",
+"no internal complaints committee at workplace remedies"
+]
+}
+},
+"b541c50d36e37c8f9a9f": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace laws india",
+"complaint committee procedure against retaliation for sexual harassment",
+"employer duty to protect complainant from harasser at work"
+]
+}
+},
+"b64e4b312182bfd86de0": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"suspicious death of wife at in-laws house dowry demand law",
+"legal action against husband and in-laws for dowry death"
+]
+}
+},
+"b7d1931e629226db3046": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dowry_1961_s4",
+"dowry_1961_s2",
+"dowry_1961_s3",
+"dowry_1961_s8A",
+"dowry_1961_s8",
+"dowry_1961_s7",
+"dowry_1961_s8B"
+]
+}
+},
+"b81c1da467e8ec8e84ba": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"eve teasing and harassment at public place laws india",
+"outraging the modesty of a woman criminal law india"
+]
+}
+},
+"b98ade1f189840be367c": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"man hiding marriage to marry another woman criminal law India",
+"cheated by false promise of marriage legal recourse India"
+]
+}
+},
+"bb25de3bca8c3fe0f7a0": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s2",
+"dv_2005_s3",
+"dv_2005_s17",
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s12",
+"dv_2005_s23"
+]
+}
+},
+"bba94dff72e3670d1a53": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"pocso_2012_s19",
+"pocso_2012_s21",
+"bnss_2023_s397",
+"pocso_2012_s2"
+]
+}
+},
+"bd2c5ed4fd8e080926e7": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"stalking laws India",
+"non-consensual sharing of intimate images law India"
+]
+}
+},
+"bde940ab924fe82a6be2": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any man who monitors or stalks a woman by following her or contacting her, despite her clear indication of disinterest, commits an offense. By repeatedly showing up at her residence and sending persistent messages from multiple phone numbers after being told to stop, the individual has violated her privacy and safety, warranting legal intervention to cease this unwanted pattern of harassment and intimidation."
+]
+}
+},
+"c00bfb40d3afa6224c43": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s74",
+"bns_2023_s75",
+"bns_2023_s79"
+]
+}
+},
+"c07593985d5ae1e00d46": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [],
+"searches": [
+"breach of protection order criminal complaint",
+"criminal intimidation punishment",
+"how to report violation of court restraining order in India"
+]
+}
+},
+"c0a0de876e157692240f": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Where the internal complaints committee has not been constituted due to the employer having less than ten workers or where the complaint is against the employer himself, the aggrieved woman may make a representation directly to the district officer for the constitution of a local committee and inquiry into the matter.",
+"Every employer shall constitute an internal complaints committee at all workplaces to prevent acts of sexual harassment and to provide a redressal mechanism failing which the employer shall be penalized and the aggrieved employee shall have direct recourse to the designated local authorities at the district level."
+]
+}
+},
+"c17a519b853a6c4eb0cd": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"All hospitals, public or private, run by the central government, state government, local bodies or any other person, shall immediately provide first-aid or medical treatment free of cost to the victims of any offence covered under relevant criminal provisions, and shall immediately inform the police of such incident."
+]
+}
+},
+"c1c1abf43edd4f4ad528": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s74",
+"bns_2023_s75",
+"bns_2023_s79",
+"bns_2023_s76",
+"bns_2023_s77",
+"bns_2023_s78",
+"bns_2023_s63"
+]
+}
+},
+"c1f83231feee0f0f5e9b": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"hiral_harsora_2016_women_respondents",
+"dv_2005_s3",
+"dv_2005_s12",
+"dv_2005_s18",
+"dv_2005_s22",
+"bns_2023_s85",
+"dv_2005_s5"
+]
+}
+},
+"c41dad0ebb1cacc0b5fd": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2023-03-01",
+"missing": [],
+"searches": [
+"legal action against dowry harassment India",
+"cruelty by husband and in-laws section 498A IPC",
+"how to file complaint for domestic violence"
+]
+}
+},
+"c463aecb4f7a28b23735": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s3",
+"bns_2023_s85",
+"dowry_1961_s4",
+"dv_2005_s18",
+"dv_2005_s20",
+"dv_2005_s22",
+"dv_2005_s17"
+]
+}
+},
+"c4da9879b01e9af11c78": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"custody of child after leaving husband",
+"domestic violence wife child custody rights",
+"how to file for child custody in India"
+]
+}
+},
+"c4eb8982aa079b547c0c": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"ipc_1860_s498A",
+"dv_2005_s3",
+"dv_2005_s12",
+"dowry_1961_s4",
+"dv_2005_s22",
+"dv_2005_s17",
+"dowry_1961_s3"
+]
+}
+},
+"c6a4f7b9a5942f992b7e": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty continuously for over a year with a view to coercing her or any person related to her to meet any unlawful demand for any property or valuable security shall be punished with imprisonment for a term which may extend to three years and shall also be liable to fine."
+]
+}
+},
+"c89752cc0121ac726772": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when",
+"who",
+"where"
+],
+"searches": [
+"police refusal to register FIR stalking",
+"how to file complaint against police for not filing FIR"
+]
+}
+},
+"c92230b0ed9eb81842c6": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"ipc_1860_s498A",
+"dv_2005_s3",
+"dv_2005_s12",
+"dowry_1961_s4",
+"hiral_harsora_2016_women_respondents",
+"dv_2005_s5",
+"dowry_1961_s8A"
+]
+}
+},
+"c993c28581688cc0a906": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"criminal intimidation stalking harassment legal remedies India",
+"threats against children criminal complaint India"
+]
+}
+},
+"ca360156188ffe4b9393": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A medical examination of a person accused or a victim of an offence must be conducted by a registered medical practitioner or a person acting under their direct supervision. This procedure requires the informed consent of the person to be examined or a person competent to give such consent on their behalf. If the person refuses, the examination shall not be performed unless authorized by specific legal provisions.",
+"The medical practitioner conducting the examination shall prepare a detailed report including the time of commencement and completion, general description of material taken, and the specific injuries noted. This report must provide the precise reasons for each conclusion reached. Once completed, the report shall be forwarded to the investigating officer, who must immediately transmit the document to the concerned Magistrate for legal record and judicial consideration."
+]
+}
+},
+"cc7a0a10d36aebe95507": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"false promise of marriage physical relationship legal action india",
+"cheating under false promise of marriage police complaint"
+]
+}
+},
+"ceef0b2ff77253fbae5c": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who willfully engages in a course of conduct directed at a specific individual that causes a reasonable person to fear for their safety or suffer substantial emotional distress may be restrained. A court may issue an order prohibiting the offender from contacting, approaching, or communicating with the victim to prevent further harassment, intimidation, or stalking behaviors that disrupt the victim's professional and personal life."
+]
+}
+},
+"cf49bc087c03e5beabf0": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [
+"who"
+],
+"searches": [
+"street harassment laws India",
+"stalking and outraging modesty of women laws"
+]
+}
+},
+"d13606b7db3e70077d8f": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever engages in unwelcome verbal conduct of a sexual nature, including making lewd sounds or singing suggestive songs directed at a woman with the intent to outrage her modesty, commits an act of sexual harassment punishable by law.",
+"Whoever uses criminal force against any woman intending to outrage her modesty by forcibly pulling off her dupatta or otherwise removing her clothing shall be punished with imprisonment for a term which may extend to several years, along with a fine."
+]
+}
+},
+"d310b9c7418436593fcd": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"recovering streedhan after separation",
+"legal action for withheld wedding gifts and gold"
+]
+}
+},
+"d3745c9266caf3c55541": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Notwithstanding anything contained in the Right to Information Act, the contents of the complaint made, the identity and addresses of the aggrieved woman, respondent and witnesses, any information relating to conciliation and inquiry proceedings, recommendations of the Internal Committee, and the action taken by the employer shall not be published, communicated or made known to the public, press and media in any manner."
+]
+}
+},
+"d3ec12f6860756a8b95e": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s17",
+"dv_2005_s3",
+"dv_2005_s19",
+"dv_2005_s20",
+"dv_2005_s12",
+"dv_2005_s23",
+"bns_2023_s85"
+]
+}
+},
+"d47ee90d60b8f0cdc6e9": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband alcoholism domestic violence legal help",
+"verbal abuse by in-laws legal recourse"
+]
+}
+},
+"d4b155154005e6208e59": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"threat to throw wife out of matrimonial home, right to reside"
+]
+}
+},
+"d4d05b30111b0d779398": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Where the magistrate receives an application from an aggrieved person under this Act, the magistrate may pass a residence order directing the respondent to remove himself from the shared household or to secure same level of alternate accommodation for the aggrieved person or pay rent for the same, notwithstanding that the respondent has no legal or equitable right in the shared household."
+]
+}
+},
+"d7985e7e8f2d61bc6058": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever intentionally subjects a woman to unwelcome physical contact and advances involving unwelcome and explicit sexual overtures at her place of employment commits the offense of sexual harassment. Such conduct, which creates a hostile and intimidating work environment, is punishable under the laws protecting women from sexual harassment in the workplace, regardless of the lack of formal human resources structures in the domestic service sector."
+]
+}
+},
+"d897a243060ed2177409": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"free legal aid for women domestic violence"
+]
+}
+},
+"da03e6b11bd16ab07849": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any medical practitioner or hospital authority who willfully refuses or delays the provision of immediate medical aid and treatment to a victim of sexual assault, pending the registration of a police case or formal investigation, commits an offence of professional misconduct and criminal negligence. The obligation to provide emergency care remains absolute regardless of the victim's ability to secure immediate legal documentation."
+]
+}
+},
+"da9aebe7c1494d2fda56": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace internal committee not present complaint to local committee district officer"
+]
+}
+},
+"dd70ebd42ae7eb6c4b7d": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s63",
+"bns_2023_s64",
+"bnss_2023_s184",
+"dv_2005_s3",
+"dv_2005_s5",
+"bns_2023_s74",
+"bns_2023_s76"
+]
+}
+},
+"de241943ae6fbacc84ac": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2022-08-01",
+"missing": [],
+"searches": [
+"wife beaten for dowry legal action",
+"dowry harassment laws India"
+]
+}
+},
+"defada04a5f0d06d7f82": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s17",
+"dv_2005_s19",
+"dv_2005_s3",
+"dv_2005_s18",
+"dv_2005_s21",
+"dv_2005_s23",
+"bns_2023_s85"
+]
+}
+},
+"e1b848be5c5b7af2d632": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever commits sexual assault against a child shall be punished with imprisonment of either description for a term which shall not be less than three years but which may extend to five years, and shall also be liable to fine. The investigating officer shall record the statement of the child in the language spoken by the child, using child-friendly procedures without causing any intimidation or coercion during the recording process."
+]
+}
+},
+"e2b52abff419f9d01bcb": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dv_2005_s21",
+"dv_2005_s12",
+"dv_2005_s23",
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s3",
+"dv_2005_s2"
+]
+}
+},
+"e2b60617e4a15559ee0e": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"demand for money before marriage dowry law India"
+]
+}
+},
+"e43ef2985a3349a07d59": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife domestic violence protection order"
+]
+}
+},
+"e4e677d66a61d84b877a": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [],
+"searches": [
+"free medical treatment in hospital for crime victims India",
+"hospital duty to report crime and call police India"
+]
+}
+},
+"e8401eca2511454a8590": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"Whoever intentionally insults, communicates, or publishes matter concerning any person, intending to provoke breach of the peace or knowing it is likely, shall be punished with imprisonment for a term or with fine or with both. The publication of private information regarding a victim of sexual harassment to the entire workplace constitutes an intentional insult causing severe mental harm and distress, amounting to criminal intimidation and defamation under the applicable penal code of India."
+]
+}
+},
+"e84ff1e354c3d287fed6": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"bns_2023_s78",
+"bns_2023_s79",
+"bns_2023_s351",
+"bns_2023_s75",
+"posh_2013_s3",
+"posh_2013_s9",
+"bns_2023_s77"
+]
+}
+},
+"e961d288b9991157015f": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s3",
+"posh_2013_s9",
+"bns_2023_s75",
+"posh_2013_s19",
+"posh_2013_s12",
+"posh_2013_s13",
+"vishaka_1997_protection"
+]
+}
+},
+"eb0edef0dbb1e8362aa9": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"sexual harassment on public transport bus"
+]
+}
+},
+"eb5b643f721c3e4bc360": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A husband who intentionally denies his wife financial maintenance, thereby depriving her of the essential resources required for her basic sustenance and livelihood, commits an act of economic abuse. Such conduct, which includes the unauthorized withholding of personal funds and financial instruments, constitutes a violation of the legal obligations imposed upon a spouse to provide for the economic security of his wife within the domestic relationship."
+]
+}
+},
+"eb7cfa8d621ce59fc60b": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"dowry_1961_s6",
+"dv_2005_s3",
+"dv_2005_s18",
+"dowry_1961_s2",
+"dowry_1961_s3",
+"dowry_1961_s4",
+"dowry_1961_s7"
+]
+}
+},
+"ebf9cc2b6ed0a35d864a": {
+"for": "Passages",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"passages": [
+"An aggrieved woman may make in writing a complaint of sexual harassment at workplace to the internal committee within a period of three months from the date of incident and in case of a series of incidents, within a period of three months from the date of last incident, provided that the committee may extend the time limit if it is satisfied that circumstances prevented the woman from filing the complaint within the said period."
+]
+}
+},
+"f004f8f56c5d79b4afbe": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"posh_2013_s9",
+"posh_2013_s3",
+"posh_2013_s12",
+"posh_2013_s19",
+"posh_2013_s11",
+"posh_2013_s13",
+"posh_2013_s4"
+]
+}
+},
+"f45fc880fdc9cb173b50": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any person who subjects a woman to unwelcome physical contact or advances, or makes sexually colored remarks, or demands sexual favors, or shows pornography against her will, commits an offense. Such conduct constitutes sexual harassment within the workplace, creating a hostile environment that affects her safety and professional dignity. Even if the incidents occurred over a period of time, the aggrieved woman maintains the legal right to file a formal complaint against the perpetrator.",
+"Where an employer or supervisor uses their position of authority to intimidate or threaten a woman, causing her to fear for her safety and well-being, such actions are actionable under the law. The delay in reporting does not extinguish the right to seek redressal, as the continuity of the hostile work environment remains a valid ground for initiating proceedings to protect the victim from further workplace harassment and abuse."
+]
+}
+},
+"f5095aba687c710fb958": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty shall be punished with imprisonment for a term which may extend to three years and shall also be liable to fine. Cruelty includes any wilful conduct which is of such a nature as is likely to drive the woman to commit suicide or to cause grave injury or danger to life, limb or health.",
+"If any person demands, directly or indirectly, any dowry from the bride or bridegroom or their parents or other relatives, they shall be punishable with imprisonment for a term which shall not be less than six months. The act of subjecting a woman to physical violence or harassment in connection with the demand for property or valuable security is an offense punishable under the law relating to dowry prohibition."
+]
+}
+},
+"f60f75caf7af05d014c5": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any employer or internal committee member who subjects an employee to retaliatory measures, such as arbitrary transfer or modification of working conditions, following the filing of a complaint regarding sexual harassment shall be held liable for workplace victimization. Such punitive actions aimed at discouraging the complainant from pursuing a formal grievance constitute a serious violation of the protective provisions established to ensure a safe and non-hostile working environment for all women.",
+"The failure of an employer to ensure that a complainant is not subjected to direct physical proximity or continued interaction with the alleged harasser during the pendency of an inquiry constitutes a failure in duty. Organizations are legally obligated to implement interim measures that prevent further harassment or psychological intimidation, failing which they shall be deemed to have compromised the impartiality and integrity of the internal complaint committee process."
+]
+}
+},
+"f8ae428084d84839c8b4": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A man is said to commit rape if he performs sexual intercourse with a woman against her will or without her consent. Where it is shown that sexual intercourse occurred and the woman states that she did not consent, the court shall presume that she did not consent. Consent implies an unequivocal voluntary agreement when the woman, by words, gestures, or any form of verbal or non-verbal communication, communicates willingness to participate in the specific sexual act."
+]
+}
+},
+"f922ac7de2143717526b": {
+"for": "Ranking",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"ids": [
+"legal_aid_1987_s12",
+"dv_2005_s21",
+"dv_2005_s20",
+"dv_2005_s12",
+"dv_2005_s5",
+"dv_2005_s9",
+"dv_2005_s23"
+]
+}
+},
+"fac00e2f117b53460682": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"acid attack victim medical treatment laws India",
+"hospital duty to treat acid attack victims immediately",
+"acid attack crime reporting procedure India"
+]
+}
+},
+"faf157fc7dab9c0493d3": {
+"for": "Ranking",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"ids": [
+"bnss_2023_s173",
+"bnss_2023_s179"
+]
+}
+},
+"fbdc504a2bc969a3ead2": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"A husband or his relative who subjects a woman to cruelty by demanding property or valuable security as dowry, or in connection with the dowry, is liable for punishment. Such willful conduct, which is likely to drive a woman to commit suicide or cause grave injury or danger to her life, limb, or health, constitutes an offense under the law.",
+"Whoever intentionally causes hurt or physical injury to a woman through acts of violence, such as physical assault or denial of food, commits an offense. Such domestic abuse by a husband against his wife, intended to coerce her into meeting unlawful demands, is punishable under the penal statutes governing voluntary hurt and criminal intimidation within a domestic setting."
+]
+}
+},
+"fc29b6cb775f2d93496a": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"hidden camera in bathroom voyeurism law India",
+"filming someone without consent legal action India"
+]
+}
+},
+"fc557fd6bf7f3d806ca7": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"dowry harassment legal action in India",
+"complaint against in-laws for dowry demands"
+]
+}
+},
+"fe08c9de142a83e3bbf8": {
+"for": "Passages",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"passages": [
+"Any husband having sufficient means who neglects or refuses to maintain his wife, who is unable to maintain herself, may be ordered by a magistrate to make a monthly allowance for her maintenance. This provision extends to the support of legitimate or illegitimate minor children who are unable to maintain themselves, ensuring the provision of necessary daily expenses, medical care, and educational costs as determined by the court in the interest of justice."
+]
+}
+},
+"fe7783a68bd811817541": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace manager promotion demand"
+]
+}
+},
+"ff9dbc222e319bbd25d4": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who"
+],
+"searches": [
+"domestic violence maintenance legal aid for wife and child"
+]
+}
+}
+}
