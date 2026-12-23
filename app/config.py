@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     model_embedding: str = "gemini-embedding-001"
     embedding_size: int = 768
     llm_timeout_seconds: float = 15.0  # for each model tried
+    llm_slow_seconds: float = 3.0  # if there is no answer by now, ask the next model as well
     llm_rest_seconds: float = 120.0  # how long to skip a model that was busy
     llm_pause_seconds: float = 1.0  # before going round the models again
     llm_total_seconds: float = 30.0  # don't start another try after this long

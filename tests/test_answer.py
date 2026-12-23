@@ -1,5 +1,7 @@
 """Answer tests with a fake model, so they need no API key."""
 
+import time
+from threading import Event
 from types import SimpleNamespace
 
 import httpx
@@ -30,6 +32,9 @@ def fake_models(monkeypatch):
 
         def parse(model, **_):
             called.append(model)
+            if callable(behaviour[model]):
+                behaviour[model]()
+                raise http_error(InternalServerError, 503)
             if isinstance(behaviour[model], Exception):
                 raise behaviour[model]
             message = SimpleNamespace(parsed=behaviour[model])
@@ -38,7 +43,7 @@ def fake_models(monkeypatch):
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
         monkeypatch.setattr(llm, "build_client", lambda **_: client)
         monkeypatch.setattr(llm, "_resting", {})
-        settings = SimpleNamespace(model_primary="main", model_backups=["b1", "b2"], llm_rest_seconds=60, llm_total_seconds=30, llm_pause_seconds=0)
+        settings = SimpleNamespace(model_primary="main", model_backups=["b1", "b2"], llm_rest_seconds=60, llm_total_seconds=30, llm_pause_seconds=0, llm_slow_seconds=0.05)
         monkeypatch.setattr(llm, "get_settings", lambda: settings)
         return called
 
@@ -62,6 +67,26 @@ def test_short_busy_errors_are_tried_again(fake_models):
     finally:
         llm.time.sleep = sleep
     assert called == ["main", "b1", "b2", "main"]
+
+
+def test_slow_model_is_overtaken_by_the_next(fake_models):
+    release = Event()
+    called = fake_models({"main": lambda: release.wait(5), "b1": Reply(text="hi")})
+    start = time.monotonic()
+    assert llm.ask(Reply, "s", "u")[1] == "b1" and time.monotonic() - start < 2
+    assert llm.ask(Reply, "s", "u")[1] == "b1"  # the slow model is not tried first again
+    assert called == ["main", "b1", "b1"]
+    release.set()
+
+
+def test_resting_model_is_used_when_the_others_hang_or_fail(fake_models):
+    release = Event()
+    limit = http_error(RateLimitError, 429)
+    fake_models({"main": Reply(text="hi"), "b1": lambda: release.wait(5), "b2": limit})
+    llm._resting["main"] = time.monotonic() + 60
+    start = time.monotonic()
+    assert llm.ask(Reply, "s", "u")[1] == "main" and time.monotonic() - start < 2
+    release.set()
 
 
 def test_wrong_key_stops_at_once(fake_models):

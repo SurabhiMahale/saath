@@ -25,6 +25,7 @@ from app import deadlines, offline
 from app.applicability import check_fit
 from app.guardrails.danger import danger_phrase, self_harm_phrase
 from app.guardrails.privacy import hide
+from app.guardrails.risky import risky_plan
 from app.ingest import Corpus, load_corpus
 from app.llm import LLMError
 from app.messages import numbers, question, say
@@ -50,6 +51,7 @@ class Reply:
     language: ReplyLanguage = ReplyLanguage.ENGLISH
     danger: bool = False
     self_harm: bool = False
+    safety: bool = False  # show the fixed safety note above the answer
     helplines: list[Helpline] = field(default_factory=list)  # shown first when danger or self_harm is true
     message: str = ""  # a fixed message, when there is no answer
     contacts: list[Helpline] = field(default_factory=list)  # who to call instead, shown with the message
@@ -65,6 +67,17 @@ class Reply:
 def guess_language(message: str) -> ReplyLanguage:
     """Used before, or instead of, the model. Devanagari letters mean Hindi."""
     return ReplyLanguage.HINDI if re.search(r"[\u0900-\u097F]", message) else ReplyLanguage.ENGLISH
+
+
+def help_ids(danger: bool, self_harm: bool, under_18: bool = False) -> list[str]:
+    """Which helplines to show, most useful first. Someone who may hurt herself sees the mental health line first."""
+    ids = ["mental_health", "emergency"] if self_harm else ["emergency"] if danger else []
+    return ids + (["women"] if danger else []) + (["child"] if under_18 else [])
+
+
+def urgent_key(danger: bool, self_harm: bool) -> str | None:
+    """The message above the helplines. The self-harm one also covers danger from someone else."""
+    return "self_harm" if self_harm else "danger" if danger else None
 
 
 def old_procedure(c: RetrievedContext) -> bool:
@@ -143,7 +156,7 @@ class Assistant:
     def _danger(self, s: State) -> State:
         """By code, before anything that can fail."""
         message = s["message"]
-        reply = Reply(guess_language(message), danger_phrase(message), self_harm_phrase(message))
+        reply = Reply(guess_language(message), danger_phrase(message), self_harm_phrase(message), risky_plan(message))
         self._set_helplines(reply)
         if len(message) > MAX_LETTERS:
             reply.message = say("too_long", reply.language)
@@ -160,7 +173,8 @@ class Assistant:
         if reply.language is not ReplyLanguage.HINDI:
             reply.language = about.language
         reply.danger = reply.danger or about.in_danger
-        reply.self_harm = reply.self_harm or about.self_harm
+        reply.self_harm = reply.self_harm or about.self_harm or about.intent is Intent.SUPPORT
+        reply.safety = reply.safety or about.risky_plan
         self._set_helplines(reply, about.under_18)
         on = s.get("on") or about.day(s["today"])
         reply.incident_date = on
@@ -172,6 +186,9 @@ class Assistant:
     def _refuse(self, s: State) -> State:
         """Help for danger is still shown with a refusal."""
         reply, intent = s["reply"], s["about"].intent
+        if reply.self_harm:  # never answer pain with "off topic" or a legal message
+            reply.message = say("support", reply.language)
+            return {"reply": reply}
         reply.message = say(intent.value, reply.language)
         if intent is Intent.OFF_TOPIC:
             reply.contacts = self._lines("legal_aid")
@@ -206,6 +223,7 @@ class Assistant:
             s["reply"].double_checked = True
         except LLMError:
             s["reply"].double_checked = False  # the code checks have still run; the website says so
+            s["reply"].safety = True  # nobody checked the steps for risk, so show the fixed note
         summary_wrong = 0 in bad or any(p.startswith("The summary") for p in problems)
         problems += [f"{'The summary' if n == 0 else f'Step {n}'}: {why}" for n, why in bad.items()]
         plan = Plan(summary=plan.summary, steps=[x for n, x in enumerate(plan.steps, 1) if n not in bad])
@@ -217,6 +235,9 @@ class Assistant:
 
     def _done(self, s: State) -> State:
         reply, plan, kept = s["reply"], s.get("plan"), s["kept"]
+        if (not kept or plan is None) and reply.self_harm:
+            reply.message = say("support", reply.language)
+            return {"reply": reply}
         if not kept or plan is None:
             reply.message, reply.contacts = say("not_covered", reply.language), self._lines("legal_aid")
             return {"reply": reply}
@@ -251,12 +272,14 @@ class Assistant:
             reply.danger = reply.danger or bool(offline.topics_of(message))
             self._set_helplines(reply, offline.about_child(message))
         reply.offline = True
-        if offline.is_harmful(message):
+        if offline.is_harmful(message) and not reply.self_harm:
             reply.message = say("harmful", reply.language)
             return reply
         reply.result = self.offline.plan(message, s.get("on"), reply.language)
         reply.incident_date = s.get("on")
-        if reply.result is None:
+        if reply.result is None and reply.self_harm:
+            reply.message = say("support", reply.language)
+        elif reply.result is None:
             reply.message = say("offline_unclear" if chosen else "failed", reply.language)
             reply.contacts = self._lines("legal_aid") if reply.danger else self._lines("women", "legal_aid")
             if s.get("kept"):
@@ -271,10 +294,7 @@ class Assistant:
         return [self.rules.helplines[i] for i in ids]
 
     def _set_helplines(self, reply: Reply, under_18: bool = False) -> None:
-        ids = ["emergency", "women"] if reply.danger else []
-        ids += ["mental_health"] if reply.self_harm else []
-        ids += ["child"] if under_18 else []
-        reply.helplines = self._lines(*ids)
+        reply.helplines = self._lines(*help_ids(reply.danger, reply.self_harm, under_18))
 
     def respond(
         self,
@@ -283,10 +303,13 @@ class Assistant:
         today: date | None = None,
         progress: Callable[[str], None] = lambda step: None,
         use_ai: bool = True,
+        on_help: Callable[[Reply], None] = lambda reply: None,
     ) -> Reply:
-        """Never raises: if any step fails, she gets the offline plan or who to call. `progress` gets the name of each finished step."""
+        """Never raises: if any step fails, she gets the offline plan or who to call. `progress` gets the name of each finished step,
+        and `on_help` the reply as soon as there are helplines to show, so she never waits for them."""
         state: State = {"message": message, "on": on, "today": today or date.today()}
         done: set[str] = set()
+        shown = 0
         if not use_ai:
             state |= self._danger(state)
             progress("danger")
@@ -297,6 +320,9 @@ class Assistant:
                     state.update(change or {})
                     done.add(name)
                     progress(name)
+                    if len(state["reply"].helplines) > shown:
+                        shown = len(state["reply"].helplines)
+                        on_help(state["reply"])
             return state["reply"]
         except Exception as e:
             if not isinstance(e, LLMError):
@@ -304,11 +330,14 @@ class Assistant:
             state.setdefault("reply", Reply(guess_language(message)))
             reply = state["reply"]
             if "understand" not in done:  # we couldn't tell whether she is in danger, so show help
-                reply.danger = True
+                reply.danger = reply.safety = True
                 self._set_helplines(reply)
             reply.result, reply.questions = None, []
             if isinstance(e, LLMError):
                 return self._offline(state, chosen=False)
+            if reply.self_harm:
+                reply.message = say("support", reply.language)
+                return reply
             reply.message = say("failed", reply.language)
             reply.contacts = self._lines(*(["legal_aid"] if reply.danger else ["women", "legal_aid"]))
             return reply
@@ -317,10 +346,10 @@ class Assistant:
 def as_text(r: Reply) -> str:
     parts = []
     if r.helplines:
-        key = "self_harm" if r.self_harm and not r.danger else "danger"
+        key = urgent_key(r.danger, r.self_harm) or "danger"
         parts.append(f"{say(key, r.language)}\n{numbers(r.helplines)}")
-        if r.self_harm and r.danger:
-            parts.append(say("self_harm", r.language).rstrip(":") + f" ({next(h.number for h in r.helplines if h.id == 'mental_health')})")
+    if r.safety and not r.message:
+        parts.append(say("safety", r.language))
     if r.message:
         parts.append(r.message + (f"\n{numbers(r.contacts)}" if r.contacts else ""))
     if r.related:

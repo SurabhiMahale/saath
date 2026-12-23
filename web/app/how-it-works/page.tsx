@@ -10,7 +10,7 @@ const STEPS: [string, string][] = [
 const CHOICES: [string, string][] = [
   ["Why a fixed workflow?", "An agent can decide to skip a step. Safety checks must always run, so code sets the order. An agent handles only follow-up questions, with five tools and at most five calls."],
   ["Why not only keyword search?", "People don’t use legal words. On 36 separate test questions, keywords found the right law in the top five 56% of the time, against 97% for the chosen method."],
-  ["Why is nothing saved?", "The conversation stays in this browser tab. There is no account or database of stories. Masked text is sent to Google’s Gemini, whose free service may use it, which is why this demo asks for invented stories."],
+  ["Where are my chats kept?", "Only in this browser tab, because someone else may use your phone. Quick exit or Delete all erases them. There is no account or database of stories. Masked text is sent to Google’s Gemini, whose free service may use it, which is why this demo asks for invented stories."],
   ["What if the AI is down?", "Offline mode takes over: keywords pick the topic, and she gets a ready-made plan linked to checked laws, in her language. She can also switch it on herself, so nothing goes to the AI."],
   ["What can’t it do?", "It covers a small set of laws, can miss names, and hasn’t been reviewed by a lawyer. It never files or sends anything."],
 ];

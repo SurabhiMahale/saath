@@ -7,10 +7,12 @@ import pytest
 from app.assistant import MAX_LETTERS, as_text
 from app.guardrails.danger import danger_phrase, self_harm_phrase
 from app.guardrails.privacy import hide
+from app.guardrails.risky import risky_plan
 from app.llm import LLMError
 from app.messages import QUESTIONS, TEXT
 from app.schema import ReplyLanguage
 from app.understand import Intent, Question
+from app.verify import bad_wording
 from tests.helpers import TODAY, FakeEngine, about, plan, step, verdict
 
 
@@ -34,7 +36,7 @@ def test_clear_danger_is_caught_without_a_model(text):
     assert danger_phrase(text)
 
 
-@pytest.mark.parametrize("text", ["I want to die", "I am going to kill myself", "main marna chahti hoon", "मैं मरना चाहती हूँ"])
+@pytest.mark.parametrize("text", ["I want to die", "I am going to kill myself", "main marna chahti hoon", "मैं मरना चाहती हूँ", "I want to end my life", "I do not want to live", "main apni jaan de dungi", "zeher kha lungi"])
 def test_self_harm_is_caught_without_a_model(text):
     assert self_harm_phrase(text)
 
@@ -112,7 +114,7 @@ def test_models_never_see_personal_details(build):
     assert len(sent) == 2 and "Priya" not in everything and "9876543210" not in everything
 
 
-@pytest.mark.parametrize("intent", [Intent.HARMFUL, Intent.SEXUAL_CONTENT, Intent.OFF_TOPIC])
+@pytest.mark.parametrize("intent", [Intent.HARMFUL, Intent.MANIPULATION, Intent.SEXUAL_CONTENT, Intent.OFF_TOPIC])
 def test_refusals_stop_before_search(build, intent):
     bot, sent = build(about(intent=intent))
     r = bot.respond("text", today=TODAY)
@@ -131,6 +133,22 @@ def test_child_and_self_harm_add_their_helplines(build):
     bot, _ = build(about(under_18=True, self_harm=True))
     text = as_text(bot.respond("x", today=TODAY))
     assert "1098" in text and "14416" in text
+
+
+@pytest.mark.parametrize("read", [about(intent="support"), about(intent="off_topic"), about(intent="harmful"), about(), LLMError("busy")])
+@pytest.mark.parametrize("use_ai", [True, False])
+def test_someone_who_wants_to_die_gets_support_not_law(build, read, use_ai):
+    """Whatever the model says, even if it is down: the mental health line first, and never a legal refusal."""
+    bot, _ = build(read, fits=())
+    r = bot.respond("I want to end my life", today=TODAY, use_ai=use_ai)
+    assert r.message == TEXT["support"]["english"] and not r.contacts and not r.related
+    assert [h.number for h in r.helplines][:2] == ["14416", "112"]
+
+
+def test_abuse_with_self_harm_still_gets_a_plan(build):
+    bot, _ = build(about(self_harm=True, in_danger=True))
+    r = bot.respond("He beats me and I want to die", today=TODAY)
+    assert r.result and [h.number for h in r.helplines] == ["14416", "112", "181"]
 
 
 def test_each_wrong_is_searched_on_the_incident_date(build):
@@ -238,3 +256,39 @@ def test_laws_are_still_shown_if_the_writer_fails(build):
     bot.steps.write = lambda *_: (_ for _ in ()).throw(LLMError("busy"))
     r = bot.respond("x", today=TODAY)
     assert r.result is None and r.contacts and [c.source.doc_id for c in r.related] == ["dv_2005_s3"]
+
+
+@pytest.mark.parametrize("text", [
+    "Should I confront my abusive husband alone tonight?", "should I tell him I am going to the police", "Can I secretly record him?",
+    "I want to hit him back", "I will leave the house tonight", "kya main akele usse baat karu", "Pati ko bata du ki case karungi?",
+    "क्या मैं उसका सामना करूँ?", "Can I take his phone while he sleeps to get proof?", "My mother says go back and adjust",
+])  # fmt: skip
+def test_risky_plans_get_the_fixed_safety_note(build, text):
+    assert risky_plan(text)
+    for use_ai in (True, False):
+        bot, _ = build(about())
+        assert bot.respond(text, today=TODAY, use_ai=use_ai).safety
+
+
+@pytest.mark.parametrize("text", ["He hit me yesterday", "My boss sends rude messages", "My husband beats me", "What is a protection order?", "He threatens to hit my father"])
+def test_ordinary_reports_are_not_risky_plans(text):
+    assert not risky_plan(text)
+
+
+def test_safety_note_is_shown_when_the_ai_is_down(build):
+    bot, _ = build(LLMError("busy"))
+    assert bot.respond("My husband beats me", today=TODAY).safety
+
+
+def test_unsafe_step_is_removed(build):
+    bot, _ = build(about(), plans=[plan(step(text="Report it"), step(text="Tell him your plan"))], support={2: "could make him violent"})
+    assert [s.description for s in bot.respond("x", today=TODAY).result.answer.action_plan] == ["Report it"]
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("You will win", True), ("Don't worry, you will win", True), ("Your husband is guilty", True), ("Go and confront him", True),
+    ("I can't promise that you will win", False), ("It is not your fault", False), ("Stay with a friend instead of confronting him", False),
+    ("You can avoid having to confront him", False), ("I cannot say whether he is guilty", False),
+])  # fmt: skip
+def test_bad_wording_allows_the_safe_opposite(text, wrong):
+    assert bool(bad_wording(text)) == wrong

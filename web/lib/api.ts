@@ -1,11 +1,12 @@
 export type Line = { number: string; name: string; use_for: string };
+export type Help = { urgent: string[]; helplines: Line[] };
 export type Law = {
   id: string; name: string; title: string; text: string; official: boolean; old_law: boolean;
   url: string | null; why: string; missing: string | null;
 };
 export type Step = { step_number: number; title: string; description: string; authority: string; deadline: string | null; source_ids: string[]; phase: string };
 export type Reply = {
-  language: string; urgent: string[]; helplines: Line[]; message: string; contacts: Line[]; questions: string[]; ask: string;
+  language: string; urgent: string[]; helplines: Line[]; safety: string; message: string; contacts: Line[]; questions: string[]; ask: string;
   hidden: string[]; double_checked: boolean; offline: boolean; incident_date: string | null; related: Law[];
   answer: { summary: string; topic: string; steps: Step[]; laws: Law[] } | null;
 };
@@ -14,7 +15,7 @@ export type DraftFields = {
   my_name?: string; my_contact?: string; office?: string;
 };
 export type FollowUp = {
-  urgent: string[]; helplines: Line[]; text: string; contacts: Line[]; tools: string[]; offline: boolean; laws: Law[]; draft: DraftFields | null;
+  urgent: string[]; helplines: Line[]; safety: string; text: string; contacts: Line[]; tools: string[]; offline: boolean; laws: Law[]; draft: DraftFields | null;
 };
 
 const OFFLINE = "We can’t connect right now. In danger, call 112 or 181. For free legal help, call 15100.";
@@ -32,7 +33,7 @@ async function post(path: string, body: unknown): Promise<Response> {
 }
 
 /** Sends the story. `onStep` runs as each step finishes on the server. */
-export async function sendStory(message: string, on: string | null, offline: boolean, onStep: (name: string) => void): Promise<Reply> {
+export async function sendStory(message: string, on: string | null, offline: boolean, onStep: (name: string) => void, onHelp: (help: Help) => void): Promise<Reply> {
   const r = await post("/api/chat", { message, on, offline });
   const reader = r.body!.pipeThrough(new TextDecoderStream()).getReader();
   let rest = "";
@@ -45,6 +46,7 @@ export async function sendStory(message: string, on: string | null, offline: boo
       for (const row of rows.filter(Boolean)) {
         const event = JSON.parse(row);
         if (event.step) onStep(event.step);
+        if (event.help) onHelp(event.help);
         if (event.reply) return event.reply;
         if (event.error) throw new Error(event.error);
       }

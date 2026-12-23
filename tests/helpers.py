@@ -11,7 +11,7 @@ TODAY = date(2026, 12, 22)
 
 def about(**changes) -> Understanding:
     base = dict(
-        language="english", intent="legal_help", in_danger=False, self_harm=False, under_18=False,
+        language="english", intent="legal_help", in_danger=False, self_harm=False, risky_plan=False, under_18=False,
         incident_date=None, missing=[], searches=[],
     )  # fmt: skip
     return Understanding(**(base | changes))

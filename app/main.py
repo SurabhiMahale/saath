@@ -18,7 +18,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agent import Agent, FollowUp
-from app.assistant import MAX_LETTERS, Assistant, Reply
+from app.assistant import MAX_LETTERS, Assistant, Reply, urgent_key
 from app.config import get_settings
 from app.ingest import load_corpus
 from app.messages import say
@@ -120,7 +120,8 @@ def lines(helplines) -> list[dict]:
 
 
 def urgent_text(r: Reply | FollowUp) -> list[str]:
-    return [say(k, r.language) for k, on in (("danger", r.danger), ("self_harm", r.self_harm)) if on]
+    key = urgent_key(r.danger, r.self_harm)
+    return [say(key, r.language)] if key else []
 
 
 def reply_json(r: Reply) -> dict:
@@ -128,6 +129,7 @@ def reply_json(r: Reply) -> dict:
         "language": r.language.value,
         "urgent": urgent_text(r),
         "helplines": lines(r.helplines),
+        "safety": say("safety", r.language) if r.safety and not r.message else "",
         "message": r.message,
         "contacts": lines(r.contacts),
         "questions": r.questions,
@@ -170,7 +172,13 @@ def chat(body: ChatIn, request: Request) -> StreamingResponse:
 
     def work() -> None:
         try:
-            reply = services()[0].respond(body.message, body.on, progress=lambda name: events.put({"step": name}), use_ai=not body.offline)
+            reply = services()[0].respond(
+                body.message,
+                body.on,
+                progress=lambda name: events.put({"step": name}),
+                use_ai=not body.offline,
+                on_help=lambda r: events.put({"help": {"urgent": urgent_text(r), "helplines": lines(r.helplines)}}),
+            )
             events.put({"reply": reply_json(reply)})
         except Exception as e:  # respond() never raises; this covers loading and formatting
             log.error("Chat failed (%s)", type(e).__name__)
@@ -192,6 +200,7 @@ def followup(body: FollowUpIn, request: Request) -> dict:
     return {
         "urgent": urgent_text(r),
         "helplines": lines(r.helplines),
+        "safety": say("safety", r.language) if r.safety and not r.self_harm else "",
         "text": r.text,
         "contacts": lines(r.contacts),
         "tools": r.tools_used,

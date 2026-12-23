@@ -41,6 +41,7 @@ Judge every separate wrong: violence and a dowry demand are two wrongs, and both
 A definition or a duty of an official is "no" unless it helps her decide what to do.
 
 reason: one short, plain sentence to her ("you"), in {language}, saying why it fits. Don't promise a result.
+Leave reason empty when fit is no.
 If a source mainly protects the accused, such as limits on arrest, say so plainly.
 missing_fact: in {language}; null unless fit is maybe."""
 

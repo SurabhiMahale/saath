@@ -36,7 +36,7 @@ def uses(name, **inputs):
     return ChatCompletionMessage(role="assistant", content=None, tool_calls=[call])
 
 
-def agent(engine, *turns, read=None):
+def agent(engine, *turns, read=None, review=lambda question, answer: None):
     """An agent whose model gives these turns in order, repeating the last. Also returns the chats it was sent."""
     turns, chats = list(turns), []
 
@@ -49,7 +49,7 @@ def agent(engine, *turns, read=None):
             raise read
         return read or about(), "m"
 
-    return Agent(engine, RULES, reader, turn), chats
+    return Agent(engine, RULES, reader, turn, review), chats
 
 
 @pytest.mark.parametrize(
@@ -131,6 +131,7 @@ def client(engine, monkeypatch, build):
 def test_chat_streams_steps_then_the_reply(client):
     rows = [json.loads(x) for x in client.post("/api/chat", json={"message": "he will kill me"}).text.splitlines()]
     assert rows[0] == {"step": "danger"}
+    assert rows[1]["help"]["helplines"][0]["number"] == "112"  # sent at once, long before the answer
     reply = rows[-1]["reply"]
     assert reply["helplines"][0]["number"] == "112" and reply["answer"]["laws"][0]["id"] == "dv_2005_s3"
 
@@ -162,3 +163,36 @@ def test_mcp_shares_only_read_only_tools():
 
     names = {t.name for t in asyncio.run(server.list_tools())}
     assert names == {"search_law", "calculate_deadline", "find_authority", "evidence_checklist"}
+
+
+@pytest.mark.parametrize("read", [about(intent="support"), about(intent="off_topic"), LLMError("busy")])
+@pytest.mark.parametrize("use_ai", [True, False])
+def test_follow_up_about_wanting_to_die_gets_support(engine, read, use_ai):
+    bot, _ = agent(engine, says("x"), read=read)
+    r = bot.respond("He hits me", "I want to end my life", today=TODAY, use_ai=use_ai)
+    assert "talk to someone now" in r.text and not r.contacts and r.helplines[0].number == "14416"
+
+
+def test_unsafe_follow_up_is_rewritten_and_never_shown(engine):
+    checks = ["tells her to face him alone", None]
+    bot, chats = agent(engine, says("Go and talk to him tonight."), says("That could be risky. Call 181 first."), review=lambda q, a: checks.pop(0))
+    r = bot.respond("He hits me", "Should I confront him alone tonight?", today=TODAY)
+    assert r.text.startswith("That could be risky") and r.safety and "face him alone" in chats[-1][0]
+    bot, _ = agent(engine, says("Go and talk to him tonight."), review=lambda q, a: "risky")
+    r = bot.respond("He hits me", "What now?", today=TODAY)
+    assert "tonight" not in r.text and r.danger
+
+
+def test_safety_note_is_shown_if_the_risk_check_cannot_run(engine):
+    def down(question, answer):
+        raise LLMError("busy")
+
+    bot, _ = agent(engine, says("You can apply to a Magistrate."), review=down)
+    r = bot.respond("He hits me", "What can I do?", today=TODAY)
+    assert r.text and r.safety
+
+
+def test_follow_up_shows_the_safety_note_when_the_ai_is_down(engine):
+    bot, _ = agent(engine, says("x"), read=LLMError("busy"))
+    for question in ("What should I save as evidence?", "Is this a good idea?"):
+        assert bot.respond("He hits me", question, today=TODAY).safety

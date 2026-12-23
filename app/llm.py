@@ -1,8 +1,11 @@
 """One place that builds every LLM client (Gemini, through the OpenAI library), with a timeout and a retry limit."""
 
 import logging
+import queue
 import time
+from collections import deque
 from collections.abc import Callable
+from threading import Thread
 from typing import TypeVar
 
 from openai import APIConnectionError, InternalServerError, OpenAI, OpenAIError, RateLimitError
@@ -36,38 +39,65 @@ def build_client(timeout: float | None = None, max_retries: int | None = None) -
 def _first_working(call: Callable[[OpenAI, str], R | None], model: str | None, timeout: float | None) -> tuple[R, str]:
     """Run `call` on the first model that works. Returns its result and the model name.
 
-    If a model is busy, slow or over its limit, the next backup is tried. Other errors, such as a wrong key or
-    a blocked message, would fail on every model, so they stop at once.
+    A model that fails is replaced at once. A model that is only slow keeps running while the next one starts too,
+    and the first good answer wins. Other errors, such as a wrong key or a blocked message, would fail on every
+    model, so they stop at once.
     """
     s = get_settings()
     client = build_client(timeout=timeout, max_retries=0)  # moving to a backup is faster than retrying
     if client is None:
         raise LLMError("no API key")
     first = model or s.model_primary
-    reason, started = "", time.monotonic()
     names = [first, *(m for m in s.model_backups if m != first)]
     awake = [n for n in names if _resting.get(n, 0) <= time.monotonic()]
-    # Most "busy" errors last about a second, so go round again. Resting models get a turn only in the later rounds.
-    rounds = [*(awake or names), None, *names, None, *names]
-    for name in rounds:
-        if reason and time.monotonic() - started > s.llm_total_seconds:
-            break
-        if name is None:
-            time.sleep(s.llm_pause_seconds)
-            continue
+    # Most "busy" errors last about a second, so go round again. None means: pause before the next round.
+    # Resting models get a turn only in the later rounds.
+    waiting = deque([*(awake or names), None, *names, None, *names])
+    answers: queue.Queue = queue.Queue()
+    running: set[str] = set()
+    reason, started = "", time.monotonic()
+
+    def work(name: str) -> None:
         try:
-            result = call(client, name)
-            if result is not None:
-                return result, name
+            answers.put((name, call(client, name), None))
+        except Exception as e:
+            answers.put((name, None, e))
+
+    while True:
+        while waiting and (not reason or time.monotonic() - started < s.llm_total_seconds):
+            if waiting[0] is None and running:
+                break  # give this round a moment to finish first
+            name = waiting.popleft()
+            if name is None:
+                time.sleep(s.llm_pause_seconds)
+            elif name not in running:
+                running.add(name)
+                Thread(target=work, args=(name,), daemon=True).start()
+                break
+        if not running:
+            raise LLMError(reason)
+        try:
+            name, result, error = answers.get(timeout=s.llm_slow_seconds)
+        except queue.Empty:
+            if waiting and waiting[0] is None:
+                waiting.popleft()  # the others are slow, so start the next round without them
+            continue
+        running.discard(name)
+        if result is not None:
+            for slow in running:  # beaten by a model that started later, so don't begin with it for a while
+                _resting[slow] = time.monotonic() + s.llm_rest_seconds
+            return result, name
+        if error is None:
             reason = "empty or refused answer"
-        except (RateLimitError, InternalServerError, APIConnectionError, ValidationError) as e:
-            reason = type(e).__name__  # timeouts are a kind of APIConnectionError
-            if isinstance(e, (RateLimitError, APIConnectionError)):  # a "busy" error passes quickly, these don't
+        elif isinstance(error, (RateLimitError, InternalServerError, APIConnectionError, ValidationError)):
+            reason = type(error).__name__  # timeouts are a kind of APIConnectionError
+            if isinstance(error, (RateLimitError, APIConnectionError)):  # a "busy" error passes quickly, these don't
                 _resting[name] = time.monotonic() + s.llm_rest_seconds
-        except OpenAIError as e:
-            raise LLMError(type(e).__name__) from e
+        elif isinstance(error, OpenAIError):
+            raise LLMError(type(error).__name__) from error
+        else:
+            raise error
         log.warning("%s failed (%s)", name, reason)  # never log the message itself
-    raise LLMError(reason)
 
 
 def ask(shape: type[T], system: str, user: str, model: str | None = None, timeout: float | None = None) -> tuple[T, str]:

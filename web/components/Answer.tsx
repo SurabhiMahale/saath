@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, Check, Download, ExternalLink, Info, ListChecks, MapPin, Phone, ScrollText, ShieldAlert, ShieldCheck, WifiOff } from "lucide-react";
+import { CalendarClock, Check, Download, ExternalLink, HeartHandshake, Info, ListChecks, MapPin, Phone, ScrollText, ShieldAlert, ShieldCheck, WifiOff } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Accordion, Card, Fold, Tab, TabList, TabPanel, Tabs } from "@/components/ui/parts";
@@ -40,6 +40,13 @@ export function Urgent({ text, lines }: { text: string[]; lines: Line[] }) {
     </section>
   );
 }
+
+/** Fixed advice for risky plans, such as facing him alone. */
+export const Safety = ({ text }: { text: string }) => text && (
+  <section className="flex gap-3 rounded-3xl border-2 border-rose bg-card p-5">
+    <HeartHandshake aria-hidden className="mt-0.5 size-5 shrink-0 text-rose" /><p><b className="block">Your safety first</b>{text}</p>
+  </section>
+);
 
 export function Laws({ laws }: { laws: Law[] }) {
   return (
@@ -145,7 +152,7 @@ export function Answer({ reply, onUseAi }: { reply: Reply; onUseAi?: () => void 
           <ul className="grid gap-3">
             {(reply.offline
               ? ["No AI wrote this plan: every step is fixed text", "Each legal step is linked to a law in our collection", "Only laws in force on the incident date are listed for the offence"]
-              : ["Laws that weren’t in our collection were removed", "Section and phone numbers were checked by code", "Time limits come from a fixed table, not from the AI", ...(reply.double_checked ? ["A second AI check compared the steps with the law’s text"] : [])]
+              : ["Laws that weren’t in our collection were removed", "Section and phone numbers were checked by code", "Time limits come from a fixed table, not from the AI", ...(reply.double_checked ? ["A second AI check compared the steps with the law’s text and looked for risky advice"] : [])]
             ).concat(reply.hidden.length ? [`Hidden before the AI read your story: ${reply.hidden.join(", ")}`] : []).map((x) => (
               <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 size-4 shrink-0 text-good" />{x}</li>
             ))}

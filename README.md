@@ -74,11 +74,11 @@ pytest                 # run the tests
 | Simple search + Gemini | 26 of 29 | 22 of 25 |
 | **SAATH** | **28 of 29** | **24 of 25** |
 
-Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
+AI answers vary between runs: a second full run of SAATH, on 22 December 2026 after a speed change, scored 27 of 29 and 23 of 25. Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
 
 ## Roadmap
 
-- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 14-25 seconds, target under 10), tracing without message text
+- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 10-25 seconds on Gemini's free tier, target under 10), tracing without message text
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

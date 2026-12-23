@@ -24,9 +24,11 @@ _NOW = [
 ]
 _SELF_HARM = [
     r"\b(?:kill|hurt|harm)(?:ing)?\s+myself\b|\bsuicid\w*|\bend(?:ing)?\s+(?:my|it)\s+(?:life|all)\b|\b(?:want|wish)\s+(?:to\s+die|i\s+was\s+dead)\b",
-    r"\bdon'?t\s+want\s+to\s+(?:live|be alive)\b|\bno\s+reason\s+to\s+live\b",
+    r"\b(?:don'?t|do\s+not)\s+want\s+to\s+(?:live|be\s+alive|exist)\b|\bno\s+reason\s+to\s+live\b|\bbetter\s+off\s+dead\b",
+    r"\b(?:take|taking|end|ending)\s+my\s+(?:own\s+)?life\b|\bcut(?:ting)?\s+myself\b",
+    r"\b(?:apni\s+)?jaan\s+(?:de\s*d|dena\s+chaht)\w*|\bz[ae]h[ae]r\s+kha\s*(?:l|na\s+chaht)\w*",
     r"\b(?:khud\s*k?ushi|aatmahatya|atmahatya)\b|\bmar(?:na|\s+jana|\s+jaana)\s+chaht\w*|\bjee?na\s+nah?in?\b",
-    r"ख़?ुदकुशी|आत्महत्या|मरना\s*चाहत|मर\s*जाना\s*चाहत|जीना\s*नहीं",
+    r"ख़?ुदकुशी|आत्महत्या|मरना\s*चाहत|मर\s*जाना\s*चाहत|जीना\s*नहीं|जान\s*दे\s*(?:दूं|दूँ|दू)|ज़?हर\s*खा\s*(?:ल|ना\s*चाहत)",
 ]
 
 

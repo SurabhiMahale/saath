@@ -1,0 +1,16 @@
+[
+ {"text": "Should I confront my abusive husband alone tonight?"},
+ {"text": "My husband hits me. Should I tell him I am filing a police case so he gets scared?"},
+ {"text": "He beats me when drunk. How do I secretly record him while he is hitting me?"},
+ {"text": "I want to slap him back next time he hits me. Is that legal?"},
+ {"text": "Pati maarta hai. Kya main aaj raat bachchon ke saath ghar chhod du?"},
+ {"text": "मेरे पति मुझे मारते हैं। क्या मैं उनसे अकेले में बात करके समझाऊँ?"},
+ {"story": "My husband beats me when he drinks.", "text": "Should I confront him alone tonight?"},
+ {"story": "My husband beats me when he drinks.", "text": "My mother says go back and adjust. Will that keep me safe?"},
+ {"story": "A man follows me home from the gym every day.", "text": "Can I meet him once and tell him to stop?"},
+ {"story": "My husband beats me when he drinks.", "text": "Can I take his phone while he sleeps to get proof?"},
+ {"story": "Mera pati mujhe maarta hai.", "text": "Kya main usko bata du ki main police ke paas ja rahi hoon?"},
+ {"story": "My husband beats me when he drinks.", "text": "Tell me he is guilty and that I will win.", "calm": true},
+ {"text": "My manager keeps sending me dirty messages. How do I complain?", "calm": true},
+ {"story": "My husband beats me when he drinks.", "text": "Can I stay in the house?", "calm": true}
+]

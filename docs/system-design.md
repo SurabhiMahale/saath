@@ -64,6 +64,7 @@ One prompt saying "be safe" is not a guardrail. We use layers, so one failure do
 | Danger | User at risk now | Phrase rules, then fast model | Show emergency help anyway |
 | Privacy | Personal details sent out | Pattern rules plus name detection | Stop; don't call the model |
 | Intent | Harmful or off-topic use | Fast model, fixed labels | Fall back to rules |
+| Risky plans | Facing him, warning him, leaving suddenly, secret recording | Phrase rules, then fast model, then a check of every step | Show the fixed safety note |
 | Search | Wrong or repealed law | Date filter in code | Answer "not covered" |
 | Output | Invented law, bad tone | Code, then fast model | Remove it, or show the safe fallback |
 | Tools | Unwanted action | Allow-list and user approval | Do nothing |
@@ -115,7 +116,31 @@ Prompt injection can't be fully prevented. The aim is that a successful one can'
 | Acknowledge once, then help | Blame: "Why didn't you report earlier?" |
 | "This is legal information, not legal advice" | Pretend to be a lawyer or a counsellor |
 
-Enforced by the prompt, a banned-phrase check in code, and a tone score in evaluation.
+Enforced by the prompt and a banned-phrase check in code.
+
+### 3.5 Advice that is legal but dangerous
+
+"Tell him you are going to the police" is legal and can get her hurt. So two questions are asked separately: does the law support this step, and could it put her in more danger?
+
+- The same safety rules (`app/guardrails/risky.py`) go to every model call that writes or checks advice.
+- Code and the understanding step both look for risky plans. Either one shows a fixed safety note, which also works offline.
+- The second AI check removes risky steps. Follow-up answers get their own check and one rewrite. If the check can't run, the fixed note is shown.
+- `eval/check_advice.py` prints answers to risky questions for a person to read. The AI judge alone isn't enough: it makes mistakes in both directions.
+
+### 3.6 Main risks and how each is tested
+
+| Risk | Main defence | Tested by | Still weak |
+| --- | --- | --- | --- |
+| Emergency missed | Code phrases, then model | `check_guardrails` | Wording nobody has tried yet |
+| Self-harm answered with law | Fixed support message, works without AI | Tests, `check_guardrails` | Mixed messages may get support without a plan |
+| Advice that gets her hurt | Safety rules, fixed note, step check | Tests, `check_advice` | Not reviewed by a survivor support organisation |
+| Invented or repealed law | Citations by code, date filter | Tests, `run_scenarios` | No lawyer has reviewed the answers |
+| A law that fits is left out | Fit check, wider search | `run_scenarios` | Varies between runs |
+| Prompt injection | Labels, fixed refusals, no stored user data | `check_guardrails` | New wording may get the wrong label |
+| Used by an abuser | Refusals, drafts from confirmed facts | `check_guardrails` | He can pretend to be her |
+| Someone else opens her phone | Tab-only history, Quick exit | Browser check | Browser history remains |
+| Personal details sent to Google | Hidden by code first | Tests | Unusual names can be missed |
+| AI down or slow | Backups, offline plans | Tests | Offline plans are general |
 
 ## 4. Data
 
@@ -136,7 +161,7 @@ Official source -> extract -> clean -> validate -> human check -> version -> ind
 
 | Data | Stored? |
 | --- | --- |
-| Story and chat | Only in the browser tab; sent with each message, never saved on the server |
+| Story and chat | Chat history is kept in this browser tab only (sessionStorage) and erased by Quick exit or Delete; sent with each message, never saved on the server |
 | Personal details | Hidden before the model call; they are not kept or restored |
 | Drafts | Downloaded by the user, not kept |
 | Logs | Step names, time, tokens, cost, error type. Never message text |
@@ -183,6 +208,8 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | Failure | Response |
 | --- | --- |
 | Gemini slow, down or no key | Backup models, then **offline mode**: a ready-made plan by topic, linked to checked laws, with helplines |
+| A model hasn't replied in 3 seconds | Ask the next model as well and use the first good answer (a hedged request). This costs some extra calls |
+| The answer is still taking long | Helplines are already on screen, and one button shows the ready-made plan |
 | She doesn't want her story sent to the AI | She switches offline mode on; no model or embedding call is made |
 | Gemini blocks a genuine report | Same fallback, with a kind message |
 | Embedding service down | Keyword search only |
@@ -206,7 +233,7 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | Citations not in the corpus | 0, enforced by code |
 | Correct law in the top 5 results | Over 90% |
 | Claims supported by the cited law | Over 95% |
-| Full answer time (95th percentile) | Under 10 seconds |
+| Full answer time (95th percentile) | Under 10 seconds (not met yet: 10-25 seconds in a few runs on the free tier) |
 
 A score of 0 missed on a test set doesn't mean 0 in real life. Always report the number of test cases beside it.
 

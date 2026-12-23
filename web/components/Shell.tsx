@@ -1,12 +1,14 @@
 "use client";
 
-import { BarChart3, CloudOff, HeartHandshake, LogOut, MessageCircleHeart, Moon, Phone, Scale, Sparkles, Sun, Wifi, WifiOff } from "lucide-react";
+import { BarChart3, CloudOff, History, HeartHandshake, LogOut, MessageCircleHeart, Moon, Phone, Scale, Sparkles, Sun, Wifi, WifiOff } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import ChatList from "@/components/ChatList";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/parts";
+import { ChatProvider, eraseChats, useChats } from "@/lib/chats";
 import { cn } from "@/lib/utils";
 
 type Status = "checking" | "ai" | "no-key" | "down";
@@ -51,13 +53,14 @@ export default function Shell({ children }: { children: ReactNode }) {
     });
 
   return (
-    <ModeContext value={mode}>
+    <ModeContext value={mode}><ChatProvider>
       <MotionConfig reducedMotion="user">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-card focus:p-3">Skip to content</a>
         <div className="mx-auto flex max-w-6xl">
           <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r p-5 lg:flex">
             <Brand />
             <nav aria-label="Main" className="grid gap-1">{links(false)}</nav>
+            <ChatList />
             <div className="mt-auto grid gap-4"><StatusCard /><p className="text-xs text-soft">Legal information, not legal advice. Demo with invented stories only.</p></div>
           </aside>
           <div className="min-w-0 flex-1 overflow-x-clip pb-24 lg:pb-8">
@@ -73,16 +76,28 @@ export default function Shell({ children }: { children: ReactNode }) {
               </p>
               <div className="flex items-center gap-1 lg:ml-auto"><ThemeButton /><Leave /></div>
             </header>
-            <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">{children}</main>
+            <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">{path === "/" && <PhoneChats />}{children}</main>
             <footer className="mx-auto max-w-3xl px-4 text-xs text-soft sm:px-8">
               <div className="mb-6 lg:hidden"><StatusCard /></div>
-              <p>Free lawyer: call <a className="underline" href="tel:15100">15100</a> (NALSA legal aid). “Quick exit” hides this page and opens Google, but can’t clear your browser history. Use a private window, or a device only you can open.</p>
+              <p>Free lawyer: call <a className="underline" href="tel:15100">15100</a> (NALSA legal aid). “Quick exit” deletes your chats here and opens Google, but can’t clear your browser history. Use a private window, or a device only you can open.</p>
             </footer>
           </div>
         </div>
         <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 flex border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">{links(true)}</nav>
       </MotionConfig>
-    </ModeContext>
+    </ChatProvider></ModeContext>
+  );
+}
+
+function PhoneChats() {
+  const { chats } = useChats();
+  const [show, setShow] = useState(false);
+  if (!chats.length) return null;
+  return (
+    <div className="mb-5 lg:hidden">
+      <Button look="line" size="sm" aria-expanded={show} onClick={() => setShow(!show)}><History aria-hidden />Chats ({chats.length})</Button>
+      {show && <div className="mt-3 rounded-3xl border bg-card p-4"><ChatList onPick={() => setShow(false)} /></div>}
+    </div>
   );
 }
 
@@ -130,7 +145,7 @@ function ThemeButton() {
 
 function Leave() {
   return (
-    <Button size="sm" className="min-h-11 bg-ink px-3 text-page sm:px-4 hover:not-disabled:bg-ink/85" title="Hides this page and opens Google" aria-label="Quick exit: hides this page and opens Google" onClick={() => { document.body.style.display = "none"; window.location.replace("https://www.google.com/search?q=weather"); }}>
+    <Button size="sm" className="min-h-11 bg-ink px-3 text-page sm:px-4 hover:not-disabled:bg-ink/85" title="Deletes your chats, hides this page and opens Google" aria-label="Quick exit: deletes your chats, hides this page and opens Google" onClick={() => { document.body.style.display = "none"; eraseChats(); window.location.replace("https://www.google.com/search?q=weather"); }}>
       <LogOut aria-hidden /><span className="whitespace-nowrap">Quick exit</span>
     </Button>
   );
