@@ -1,0 +1,26 @@
+[
+  {
+    "id": "free_treatment",
+    "title": "Free hospital treatment after rape or an acid attack",
+    "source_id": "bnss_2023_s397",
+    "quote": "shall immediately, provide the first-aid or medical treatment, free of cost, to the victims of any offence covered under section 64, section 65, section 66, section 67, section 68, section 70, section 71 or sub-section (1) of section 124",
+    "when": ["bns_2023_s63", "bns_2023_s64", "bns_2023_s65", "bns_2023_s70", "bns_2023_s124"],
+    "reason": {
+      "english": "Every hospital, public or private, must give first aid or medical treatment free of cost to victims of this offence.",
+      "hinglish": "Har hospital, sarkari ya private, ko is apradh ki peedit ko first aid ya ilaaj muft dena hota hai.",
+      "hindi": "हर अस्पताल, सरकारी या निजी, को इस अपराध की पीड़ित को प्राथमिक उपचार या इलाज मुफ़्त देना होता है।"
+    }
+  },
+  {
+    "id": "workplace_complaint",
+    "title": "How to complain about workplace sexual harassment",
+    "source_id": "posh_2013_s9",
+    "quote": "may make, in writing, a complaint of sexual harassment at workplace to the Internal Committee if so constituted, or the Local Committee",
+    "when": ["posh_2013_s2", "posh_2013_s3"],
+    "reason": {
+      "english": "This is how you can complain in writing about harassment at work, to the Internal Committee or the Local Committee.",
+      "hinglish": "Workplace harassment ki likhit shikayat aap isi tarah Internal Committee ya Local Committee ko kar sakti hain.",
+      "hindi": "कार्यस्थल पर उत्पीड़न की लिखित शिकायत आप इसी तरह आंतरिक समिति या स्थानीय समिति को कर सकती हैं।"
+    }
+  }
+]

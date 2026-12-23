@@ -98,7 +98,7 @@ pytest                 # run the tests
 | Simple search + Gemini | 26 of 29 | 22 of 25 |
 | **SAATH** | **28 of 29** | **24 of 25** |
 
-AI answers vary between runs: a second full run of SAATH, on 22 December 2026 after a speed change, scored 27 of 29 and 23 of 25. Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
+AI answers vary between runs: a second full run of SAATH, on 22 December 2026 after a speed change, scored 27 of 29 and 23 of 25. On 23 December it scored 29 of 29 and 25 of 25, but only after a fix made for the two stories it had missed, so expect less on new stories. Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
 
 ## Roadmap
 

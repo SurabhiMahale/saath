@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from app.config import get_settings
 from app.llm import ask
 from app.rag_baseline import LANGUAGE_NAMES, format_source
-from app.schema import ReplyLanguage, RetrievedContext
+from app.schema import Companion, LegalProvision, ReplyLanguage, RetrievedContext
 
 
 class Fit(str, Enum):
@@ -64,3 +64,19 @@ def check_fit(
         if v.source_id in by_id and v.fit is not Fit.NO:  # an invented id is ignored here
             kept.setdefault(v.source_id, (by_id[v.source_id], v))
     return sorted(kept.values(), key=lambda pair: pair[1].fit is Fit.MAYBE)
+
+
+def add_companions(
+    kept: list[tuple[RetrievedContext, Verdict]], companions: dict[str, Companion], laws: dict[str, LegalProvision], language: ReplyLanguage
+) -> list[tuple[RetrievedContext, Verdict]]:
+    """Add laws that belong with one that fits, such as free treatment after an acid attack. Search and the AI sometimes miss them.
+    A companion is only as certain as the law it goes with."""
+    kept = list(kept)
+    for c in companions.values():
+        have = {v.source_id for _, v in kept}
+        parent = next((v for _, v in kept if v.source_id in c.when), None)  # "yes" comes before "maybe"
+        if parent and c.source_id not in have:
+            reason = c.reason.get(language.value, c.reason["english"])
+            verdict = Verdict(source_id=c.source_id, fit=parent.fit, reason=reason, missing_fact=parent.missing_fact)
+            kept.append((RetrievedContext(source=laws[c.source_id]), verdict))
+    return sorted(kept, key=lambda pair: pair[1].fit is Fit.MAYBE)

@@ -23,7 +23,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from app import deadlines, offline, trace
-from app.applicability import check_fit
+from app.applicability import add_companions, check_fit
 from app.guardrails.danger import danger_phrase, self_harm_phrase
 from app.guardrails.limits import dates
 from app.guardrails.privacy import hide
@@ -140,6 +140,7 @@ class Assistant:
     def __init__(self, engine: LawSearch, corpus: Corpus, rules: Rules, steps: Steps | None = None, release: str = "unknown"):
         self.release = release
         self.engine, self.rules, self.steps = engine, rules, steps or Steps()
+        self.laws = {p.doc_id: p for p in corpus.provisions}
         self.offline = offline.OfflinePlanner(corpus, rules)
         self.phones = {h.number for h in rules.helplines.values()}
         g = StateGraph(State)
@@ -212,6 +213,7 @@ class Assistant:
 
     def _fit(self, s: State) -> State:
         kept = self.steps.fit(s["safe"], s["on"], s["laws"], s["reply"].language)
+        kept = add_companions(kept, self.rules.companions, self.laws, s["reply"].language)
         trace.note(laws_kept=len(kept))
         return {"kept": kept}
 

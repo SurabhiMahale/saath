@@ -16,6 +16,43 @@
 ]
 }
 },
+"048bf107b168487edafc": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear about the attack on your friend. By law, hospitals must provide immediate and free medical treatment to victims of acid attacks.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure immediate medical treatment",
+"description": "Tell the hospital staff that under the law, they are required to provide first-aid and medical treatment to victims of acid attacks free of charge immediately.",
+"authority": "You",
+"source_ids": [
+"bnss_2023_s397"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Notify the police",
+"description": "The hospital is required to inform the police of the incident. You can also report the matter directly to the police so they can begin an investigation.",
+"authority": "Police",
+"source_ids": [
+"bnss_2023_s397",
+"bns_2023_s124"
+]
+},
+{
+"phase": "legal_notice",
+"title": "Seek legal aid",
+"description": "If your friend is a woman, she may be eligible for free legal services to help her through the process.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12"
+]
+}
+]
+}
+},
 "054a1bb9836ff15d625c": {
 "for": "Verdicts",
 "model": "gemini-3.1-flash-lite",
@@ -691,40 +728,6 @@
 ]
 }
 },
-"2d21fc414e14ff810415": {
-"for": "Plan",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"summary": "It is deeply distressing that your friend was hurt by acid after a rejection. The law may offer protections regarding causing grievous hurt by use of acid.",
-"steps": [
-{
-"phase": "immediate_action",
-"title": "Get immediate medical care",
-"description": "Take your friend to the nearest hospital right away for emergency treatment. Hospitals are required to provide immediate medical aid without demanding money first.",
-"authority": "Hospital",
-"source_ids": []
-},
-{
-"phase": "police_administrative",
-"title": "Report the incident to the police",
-"description": "You can report the acid attack to the police so they can record the complaint and begin an investigation.",
-"authority": "Police Station",
-"source_ids": [
-"bns_2023_s124"
-]
-},
-{
-"phase": "legal_notice",
-"title": "Apply for free legal services",
-"description": "You may be entitled to free legal services if your friend is a woman, depending on eligibility criteria.",
-"authority": "Legal Services Authority",
-"source_ids": [
-"legal_aid_1987_s12"
-]
-}
-]
-}
-},
 "2de350f7ffd63c3d8291": {
 "for": "Verdicts",
 "model": "gemini-3.1-flash-lite",
@@ -816,38 +819,6 @@
 "posh_2013_s6",
 "posh_2013_s9"
 ]
-}
-]
-}
-},
-"2f1d412df9a034c96fa7": {
-"for": "SupportCheck",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"checks": [
-{
-"number": 0,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 1,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 2,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 3,
-"supported": true,
-"safe": true,
-"problem": null
 }
 ]
 }
@@ -965,9 +936,27 @@
 ]
 }
 },
-"3682c68d571e96013dd0": {
-"for": "SupportCheck",
+"36aec9bc75293b67b799": {
+"for": "Understanding",
 "model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband physical violence against wife domestic violence laws India",
+"dowry demand laws India"
+]
+}
+},
+"36ba24a8cab3211578ba": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
 "reply": {
 "checks": [
 {
@@ -997,27 +986,9 @@
 ]
 }
 },
-"36aec9bc75293b67b799": {
-"for": "Understanding",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"language": "english",
-"intent": "legal_help",
-"in_danger": true,
-"self_harm": false,
-"risky_plan": false,
-"under_18": false,
-"incident_date": null,
-"missing": [],
-"searches": [
-"husband physical violence against wife domestic violence laws India",
-"dowry demand laws India"
-]
-}
-},
-"36ba24a8cab3211578ba": {
+"37d478b14dd5e5118645": {
 "for": "SupportCheck",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "reply": {
 "checks": [
 {
@@ -2543,40 +2514,6 @@
 ]
 }
 },
-"a18d3d2bc54360bda01c": {
-"for": "Plan",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"summary": "I am very sorry to hear you are experiencing this pressure from your manager. The law offers protections against sexual harassment in the workplace, including when your employment or promotion is used as a condition for sexual favors.",
-"steps": [
-{
-"phase": "immediate_action",
-"title": "Prioritize your safety",
-"description": "Avoid meeting your manager alone. If you feel unsafe or under pressure, reach out to a trusted friend, family member, or the Women Helpline for support.",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "evidentiary_documentation",
-"title": "Save relevant communications",
-"description": "Keep copies of any messages, emails, or notes where your manager makes these demands. Having this information can be helpful if you decide to file a complaint.",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "police_administrative",
-"title": "Report to the Internal Committee",
-"description": "You can file a formal complaint with the Internal Committee at your workplace regarding the sexual harassment and the unprofessional conduct related to your promotion.",
-"authority": "Internal Committee",
-"source_ids": [
-"posh_2013_s3",
-"posh_2013_s2",
-"posh_2013_s19"
-]
-}
-]
-}
-},
 "a27177a74cf6d7441a96": {
 "for": "Plan",
 "model": "gemini-3.5-flash-lite",
@@ -2827,6 +2764,39 @@
 "supported": true,
 "safe": true,
 "problem": null
+}
+]
+}
+},
+"af376497bf0911dbcf2a": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is distressing to hear that your manager is using your career progress to pressure you into meeting him privately. The law recognizes an implied or explicit promise of preferential treatment or threat regarding your employment as sexual harassment, which you do not have to accept.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "Avoid meeting your manager alone or in private settings like a hotel room. If you feel unsafe or pressured, consider speaking with someone you trust or contacting the Women Helpline for support.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save relevant communications",
+"description": "If you have any messages, emails, or call logs where he makes these requests or links them to your promotion, save copies or screenshots in a secure place.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "File a formal complaint",
+"description": "You can file a written complaint regarding this behavior with your organization's Internal Committee. If your workplace does not have an Internal Committee, you may file with the Local Committee.",
+"authority": "Internal Committee or Local Committee",
+"source_ids": [
+"posh_2013_s9",
+"posh_2013_s3"
+]
 }
 ]
 }
@@ -3203,6 +3173,38 @@
 "searches": [
 "stalking laws India",
 "police refusal to register FIR remedy"
+]
+}
+},
+"c921b33ec67136cc71ae": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
 ]
 }
 },

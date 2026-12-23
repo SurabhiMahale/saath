@@ -8,7 +8,7 @@ from pydantic import TypeAdapter
 
 from app.guardrails.limits import lengths
 from app.ingest import Corpus, CorpusError
-from app.schema import Authority, Deadline, Helpline
+from app.schema import Authority, Companion, Deadline, Helpline
 
 RULES_DIR = Path(__file__).resolve().parent.parent / "data" / "rules"
 
@@ -18,6 +18,7 @@ class Rules:
     helplines: dict[str, Helpline]
     deadlines: dict[str, Deadline]
     authorities: dict[str, Authority]
+    companions: dict[str, Companion]
 
 
 def _load(path: Path, model: type) -> dict:
@@ -33,10 +34,11 @@ def load_rules(corpus: Corpus, folder: Path = RULES_DIR) -> Rules:
         helplines=_load(folder / "helplines.json", Helpline),
         deadlines=_load(folder / "deadlines.json", Deadline),
         authorities=_load(folder / "authorities.json", Authority),
+        companions=_load(folder / "companions.json", Companion),
     )
     laws = {p.doc_id: p for p in corpus.provisions}
     errors = []
-    for rule in [*rules.deadlines.values(), *rules.authorities.values()]:
+    for rule in [*rules.deadlines.values(), *rules.authorities.values(), *rules.companions.values()]:
         if rule.source_id not in laws:
             errors.append(f"{rule.id}: unknown source {rule.source_id}")
         elif rule.quote not in laws[rule.source_id].text:
@@ -45,6 +47,8 @@ def load_rules(corpus: Corpus, folder: Path = RULES_DIR) -> Rules:
         if not lengths(f"{d.amount} {d.unit}") <= lengths(d.quote):
             errors.append(f"{d.id}: {d.amount} {d.unit} is not what its quote says")
         errors += [f"{d.id}: applies to unknown {i}" for i in d.applies_to if i not in laws]
+    for c in rules.companions.values():
+        errors += [f"{c.id}: goes with unknown {i}" for i in c.when if i not in laws]
     if errors:
         raise CorpusError("\n".join(errors))
     return rules

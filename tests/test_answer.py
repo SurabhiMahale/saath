@@ -13,6 +13,7 @@ from app import llm
 from app.ingest import load_corpus
 from app.rag_baseline import Result, show
 from app.schema import ActionStep, Citation, Domain, FinalAnswer, Phase, ReplyLanguage, RetrievedContext
+from tests.helpers import TODAY, about, verdict
 
 
 class Reply(BaseModel):
@@ -115,3 +116,37 @@ def test_invented_citations_are_spotted():
     result = Result(reply, [RetrievedContext(source=law)], "m")
     assert result.unknown_ids == {"made_up", "made_up_step"}
     assert "UNKNOWN LAW: made_up" in show(result)
+
+
+# --- Laws that belong together ---------------------------------------------
+
+
+@pytest.mark.parametrize("law, companion, language, words", [
+    ("bns_2023_s124", "bnss_2023_s397", "english", "free of cost"),
+    ("bns_2023_s64", "bnss_2023_s397", "hindi", "मुफ़्त"),
+    ("posh_2013_s3", "posh_2013_s9", "hinglish", "shikayat"),
+])  # fmt: skip
+def test_a_companion_law_is_added_even_if_the_ai_missed_it(build, law, companion, language, words):
+    bot, _ = build(about(language=language), fits=(verdict(law),))
+    cited = {c.source_id: c for c in bot.respond("story", today=TODAY).result.answer.citations}
+    assert words in cited[companion].why_it_applies and cited[companion].missing_fact is None
+
+
+def test_companions_are_not_added_twice_or_to_other_laws(build):
+    def cited(*laws):
+        r = build(about(), fits=[verdict(i) for i in laws])[0].respond("story", today=TODAY)
+        return [c.source_id for c in r.result.answer.citations]
+
+    assert cited("posh_2013_s3", "posh_2013_s9") == ["posh_2013_s3", "posh_2013_s9"]
+    assert cited("dv_2005_s3") == ["dv_2005_s3"]
+
+
+def test_a_companion_is_only_as_certain_as_its_law(build):
+    from app.applicability import Fit, add_companions
+    from app.rules import load_rules
+
+    corpus = load_corpus()
+    laws = {p.doc_id: p for p in corpus.provisions}
+    kept = [(RetrievedContext(source=laws["posh_2013_s3"]), verdict("posh_2013_s3", "maybe", "it happened at work"))]
+    added = add_companions(kept, load_rules(corpus).companions, laws, ReplyLanguage.OTHER)[-1][1]
+    assert (added.source_id, added.fit, added.missing_fact) == ("posh_2013_s9", Fit.MAYBE, "it happened at work")

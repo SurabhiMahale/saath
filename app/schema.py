@@ -142,6 +142,13 @@ class Authority(LawRule):
     when: str
 
 
+class Companion(LawRule):
+    """A law that belongs with others: if one of `when` fits her story, this one is always shown too."""
+
+    when: list[str] = Field(min_length=1)  # doc_ids
+    reason: dict[Literal["english", "hinglish", "hindi"], str] = Field(min_length=3)  # fixed words, in every language
+
+
 # --- Search results and answer --------------------------------------------
 
 

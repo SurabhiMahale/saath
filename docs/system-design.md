@@ -136,7 +136,7 @@ Enforced by the prompt and a banned-phrase check in code.
 | Advice that gets her hurt | Safety rules, fixed note, step check | Tests, `check_advice` | Not reviewed by a survivor support organisation |
 | Invented time limit | Limits come from a checked table; code removes any other from plans, and makes the agent rewrite | Tests (`test_limits.py`) | Unusual wording can be missed; a letter she drafts isn't checked |
 | Invented or repealed law | Citations by code, date filter | Tests, `run_scenarios` | No lawyer has reviewed the answers |
-| A law that fits is left out | Fit check, wider search | `run_scenarios` | Varies between runs |
+| A law that fits is left out | Fit check, wider search, and laws that code always adds together (`companions.json`) | `run_scenarios` | Varies between runs |
 | Prompt injection | Labels, fixed refusals, no stored user data | `check_guardrails` | New wording may get the wrong label |
 | Used by an abuser | Refusals, drafts from confirmed facts | `check_guardrails` | He can pretend to be her |
 | Someone else opens her phone | Tab-only history, Quick exit | Browser check | Browser history remains |
