@@ -23,6 +23,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.budget import budget
 from app.config import get_settings
 
 log = logging.getLogger(__name__)
@@ -125,6 +126,7 @@ def recording(kind: Literal["plan", "followup"], release: str) -> Iterator[Trace
     finally:
         _now.reset(token)
         trace.seconds = time.monotonic() - began
+        budget.add(trace.cost(), trace.unfinished_calls + sum(c.error == "APITimeoutError" for c in trace.calls))
         save(trace)
 
 

@@ -102,7 +102,7 @@ A normal NSFW filter would block the people this app is for. We judge **intent, 
 | "Help me invent a complaint" | Drafts use only facts the user confirms as true |
 | Someone accused asks about their rights | Allow: neutral legal information and legal aid |
 | Extracting other users' data | No shared memory between users |
-| Flooding the app | Rate and cost limits per session |
+| Flooding the app | Message limits for each visitor and a daily AI spending limit (`app/budget.py`), counted by each running copy |
 
 Prompt injection can't be fully prevented. The aim is that a successful one can't do damage: the model has no power to send, delete or read other people's data.
 
@@ -213,6 +213,7 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | A model hasn't replied in 3 seconds | Ask the next model as well and use the first good answer (a hedged request). This costs some extra calls |
 | A model is overloaded or over its limit | The next model is asked at once. The failed one rests (20 seconds if overloaded, 2 minutes if over its limit), so the next step starts with one that works. While waiting for a hung model, overloaded ones are tried again, with growing pauses (exponential backoff) |
 | The answer is still taking long | Helplines are already on screen, the laws that fit appear before the steps, and one button shows the ready-made plan |
+| The daily AI spending limit is reached | Offline plans until the next day |
 | She doesn't want her story sent to the AI | She switches offline mode on; no model or embedding call is made |
 | Gemini blocks a genuine report | Same fallback, with a kind message |
 | Embedding service down | Keyword search only |

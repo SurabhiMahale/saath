@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     llm_pause_seconds: float = 1.0  # before going round the models again
     llm_total_seconds: float = 30.0  # don't start another try after this long
     llm_max_retries: int = 2
+    daily_ai_dollars: float = 0.50  # at paid prices, for each running copy of the API. Then offline plans only
     trace_file: str = "logs/traces.jsonl"  # "-" prints traces, "off" saves none. On Vercel they are always printed.
 
 

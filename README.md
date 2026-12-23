@@ -48,7 +48,9 @@ npx vercel env add GEMINI_API_KEY production
 npx vercel deploy --prod
 ```
 
-`vercel.json` sets up the website and the Python API together.
+`vercel.json` sets up the website and the Python API together. Vercel's tool needs Node 22 or later.
+
+**Daily AI spending limit:** once an estimated $0.50 is spent in a day (UTC), everyone gets the ready-made offline plans until the next day. Change it with `DAILY_AI_DOLLARS`. Each running copy of the API counts separately and forgets its count when it restarts, so this slows spending down but can't guarantee a total. The hard limit is the Gemini key: a free key without billing can't be charged.
 
 ## Quality gate
 
@@ -139,7 +141,7 @@ An AI assistant wrote the 24 hard stories and their expected laws. Repeat it wit
 
 ## Roadmap
 
-- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10), a daily AI spending limit
+- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

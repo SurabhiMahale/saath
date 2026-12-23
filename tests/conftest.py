@@ -5,10 +5,16 @@ os.environ["TRACE_FILE"] = "off"  # tests must not add to the real traces
 import pytest
 
 from app.assistant import Assistant, Steps
+from app.budget import Budget, budget
 from app.ingest import load_corpus
 from app.rules import load_rules
 from app.schema import RetrievedContext
 from tests.helpers import FakeEngine, plan, step, verdict
+
+
+@pytest.fixture(autouse=True)
+def fresh_budget():
+    budget.__dict__.update(Budget().__dict__)
 
 
 @pytest.fixture(scope="module")

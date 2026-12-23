@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.agent import Agent, FollowUp
 from app.assistant import MAX_LETTERS, Assistant, Reply, urgent_key
+from app.budget import budget
 from app.config import get_settings
 from app.ingest import load_corpus
 from app.messages import say
@@ -159,7 +160,7 @@ def reply_json(r: Reply) -> dict:
 @app.get("/api/health")
 def health() -> dict:
     assistant, _ = services()
-    return {"ok": True, "laws": len(assistant.engine.records), "ai_key": get_settings().gemini_api_key is not None, "release": release()["release"]}
+    return {"ok": True, "laws": len(assistant.engine.records), "ai_key": get_settings().gemini_api_key is not None and budget.left(), "release": release()["release"]}
 
 
 @app.get("/api/helplines")
@@ -179,7 +180,7 @@ def chat(body: ChatIn, request: Request) -> StreamingResponse:
                 body.message,
                 body.on,
                 progress=lambda name: events.put({"step": name}),
-                use_ai=not body.offline,
+                use_ai=not body.offline and budget.left(),
                 on_help=lambda r: events.put({"help": {"urgent": urgent_text(r), "helplines": lines(r.helplines)}}),
                 on_laws=lambda r, kept: events.put(
                     {"laws": [law(c, v.reason) for c, v in kept], "safety": say("safety", r.language) if r.safety else ""}
@@ -202,7 +203,7 @@ def chat(body: ChatIn, request: Request) -> StreamingResponse:
 @app.post("/api/followup")
 def followup(body: FollowUpIn, request: Request) -> dict:
     check_limit(request)
-    r = services()[1].respond(body.story, body.message, body.on, use_ai=not body.offline)
+    r = services()[1].respond(body.story, body.message, body.on, use_ai=not body.offline and budget.left())
     return {
         "urgent": urgent_text(r),
         "helplines": lines(r.helplines),

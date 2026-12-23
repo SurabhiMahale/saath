@@ -120,7 +120,7 @@ function StatusCard() {
   const { offline, setOffline, status } = useMode();
   const [Icon, title, text] =
     status === "down" ? [CloudOff, "Can’t connect", "Call the numbers above, or open Find support."] as const
-    : offline ? [WifiOff, "Offline mode", status === "no-key" ? "No AI key is set. You get ready-made plans." : "Nothing goes to the AI. You get ready-made plans."] as const
+    : offline ? [WifiOff, "Offline mode", status === "no-key" ? "The AI isn’t available right now. You get ready-made plans." : "Nothing goes to the AI. You get ready-made plans."] as const
     : status === "checking" ? [Wifi, "Connecting", "One moment."] as const
     : [Wifi, "AI connected", "Answers are written for your story."] as const;
   return (

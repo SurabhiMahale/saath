@@ -15,3 +15,7 @@ docs
 scripts
 requirements-dev.txt
 plan.md
+logs
+.claude
+.github
+.vercel
