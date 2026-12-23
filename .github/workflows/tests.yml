@@ -22,3 +22,25 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
       - run: npm ci
       - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t saath-api .
+      - name: Start it without a key
+        run: |
+          docker run -d --name api -p 9000:9000 -e PORT=9000 saath-api
+          for i in $(seq 1 30); do curl -sf localhost:9000/api/health && exit 0; sleep 1; done
+          docker logs api; exit 1
+      - name: It gives a plan with helplines, even with no AI
+        run: |
+          curl -sfN localhost:9000/api/chat -H "Content-Type: application/json" -d '{"message":"My husband hits me"}' | tail -1 > reply.json
+          jq -e '.reply.offline and (.reply.answer.steps | length > 0) and any(.reply.helplines[]; .number == "181")' reply.json
+      - name: It is not root, and holds no private or test files
+        run: |
+          test "$(docker exec api id -u)" != 0
+          test "$(docker exec api ls -A /srv | sort | xargs)" = "app data requirements.txt"
+      - name: The built-in health check passes
+        run: |
+          for i in $(seq 1 40); do test "$(docker inspect -f '{{.State.Health.Status}}' api)" = healthy && exit 0; sleep 1; done
+          docker inspect -f '{{json .State.Health}}' api; exit 1

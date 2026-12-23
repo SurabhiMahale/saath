@@ -19,3 +19,5 @@ logs
 .claude
 .github
 .vercel
+Dockerfile
+.dockerignore

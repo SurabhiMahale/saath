@@ -201,6 +201,7 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | Vector database | Qdrant | Filters and hybrid search together |
 | Workflow | LangGraph | Fixed order with branches, each path testable |
 | API and website | FastAPI and Next.js on Vercel | One free host for both; works well on phones |
+| Container | A Dockerfile for the API, tested on GitHub | Lets the API move to another host. The live site doesn't use it |
 | Tracing | Our own, one JSON line for each answer (`app/trace.py`) | Tracing products usually record full prompts and answers. Ours accepts only numbers and fixed labels |
 | Tests | pytest and a quality gate in GitHub Actions (`eval/gate.py`) | Replays saved Gemini replies, so a drop in search, answer or safety scores fails the check |
 | Versions | A hash of prompts, models, laws and search settings (`app/versions.py`) | Every trace and score shows what produced it |

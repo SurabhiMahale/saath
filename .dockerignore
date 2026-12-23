@@ -1,0 +1,8 @@
+# Leave everything out except what the API needs, so a private file can't get in by accident.
+*
+!requirements.txt
+!app
+!data
+**/__pycache__
+data/raw
+data/archive

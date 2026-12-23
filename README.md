@@ -52,6 +52,17 @@ npx vercel deploy --prod
 
 **Daily AI spending limit:** once an estimated $0.50 is spent in a day (UTC), everyone gets the ready-made offline plans until the next day. Change it with `DAILY_AI_DOLLARS`. Each running copy of the API counts separately and forgets its count when it restarts, so this slows spending down but can't guarantee a total. The hard limit is the Gemini key: a free key without billing can't be charged.
 
+## Run the API in Docker
+
+```powershell
+docker build -t saath-api .
+docker run -p 8000:8000 --env-file .env saath-api
+```
+
+The same image can run on AWS, Google Cloud or any computer with Docker. The live site doesn't use it. GitHub builds it on every push, starts it without a key and checks that it still gives a plan with helplines.
+
+If you host it yourself, put it behind a proxy that sets `x-real-ip`. Message limits use that address, and a visitor could fake it otherwise.
+
 ## Quality gate
 
 Every push to GitHub runs the tests, then the quality gate: search questions, safety messages and full stories, scored with saved replies from real Gemini. A lower score, or any missed danger or harmful request, fails the check.
