@@ -203,7 +203,7 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | API and website | FastAPI and Next.js on Vercel | One free host for both; works well on phones |
 | Tracing | Our own, one JSON line for each answer (`app/trace.py`) | Tracing products usually record full prompts and answers. Ours accepts only numbers and fixed labels |
 | Tests | pytest and a quality gate in GitHub Actions (`eval/gate.py`) | Replays saved Gemini replies, so a drop in search, answer or safety scores fails the check |
-| Versions | A hash of prompts, models and laws (`app/versions.py`) | Every trace and score shows what produced it |
+| Versions | A hash of prompts, models, laws and search settings (`app/versions.py`) | Every trace and score shows what produced it |
 
 ## 7. When things fail
 
@@ -211,7 +211,8 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | --- | --- |
 | Gemini slow, down or no key | Backup models, then **offline mode**: a ready-made plan by topic, linked to checked laws, with helplines |
 | A model hasn't replied in 3 seconds | Ask the next model as well and use the first good answer (a hedged request). This costs some extra calls |
-| The answer is still taking long | Helplines are already on screen, and one button shows the ready-made plan |
+| A model is overloaded or over its limit | The next model is asked at once. The failed one rests (20 seconds if overloaded, 2 minutes if over its limit), so the next step starts with one that works. While waiting for a hung model, overloaded ones are tried again, with growing pauses (exponential backoff) |
+| The answer is still taking long | Helplines are already on screen, the laws that fit appear before the steps, and one button shows the ready-made plan |
 | She doesn't want her story sent to the AI | She switches offline mode on; no model or embedding call is made |
 | Gemini blocks a genuine report | Same fallback, with a kind message |
 | Embedding service down | Keyword search only |
@@ -223,6 +224,7 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 
 - The API keeps no state, so more copies can run behind a load balancer. The browser tab holds the conversation. Usage limits need a shared store.
 - Searches run in parallel. The model is likely to be the slowest and most expensive step, so measure it first.
+- Results are sent in stages: helplines, then laws that fit (their reasons checked by code), then steps after the final check. Steps are never streamed word by word, because unsafe advice can't be taken back once read.
 - Budget: use the fast model for checks and call the primary model once per answer where possible.
 
 ## 9. How we know it works
@@ -236,6 +238,7 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | Correct law in the top 5 results | Over 90% |
 | Claims supported by the cited law | Over 95% |
 | Full answer time (95th percentile) | Under 10 seconds (not met yet: 10-25 seconds in a few runs on the free tier) |
+| First laws on screen | Under 5 seconds (not met yet: typically 8 seconds over 10 stories on the free tier) |
 
 A score of 0 missed on a test set doesn't mean 0 in real life. Always report the number of test cases beside it.
 

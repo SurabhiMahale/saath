@@ -1,12 +1,12 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { sendFollowUp, sendStory, type FollowUp, type Help, type Reply } from "@/lib/api";
+import { sendFollowUp, sendStory, type Early, type FollowUp, type Help, type Reply } from "@/lib/api";
 
 /** One message and what came back. A "story" gets a full plan; an "ask" is a follow-up on that plan. */
 export type Turn = {
   id: number; kind: "story" | "ask"; text: string; noAi: boolean;
-  done: string[]; help?: Help; reply?: Reply; answer?: FollowUp; error?: string;
+  done: string[]; help?: Help; early?: Early; reply?: Reply; answer?: FollowUp; error?: string;
   ticked?: number[]; // steps she has marked as done
 };
 export type Chat = { id: number; on: string; turns: Turn[] };
@@ -60,7 +60,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       if (runs.current.get(turnId) !== mine) return;
       put(now.current.map((c) => (c.id !== chatId ? c : { ...c, turns: c.turns.map((t) => (t.id === turnId ? { ...t, ...change(t) } : t)) })));
     };
-    set(() => ({ noAi, done: [], help: undefined, reply: undefined, answer: undefined, error: undefined, ticked: [] }));
+    set(() => ({ noAi, done: [], help: undefined, early: undefined, reply: undefined, answer: undefined, error: undefined, ticked: [] }));
     const chat = now.current.find((c) => c.id === chatId)!;
     const at = chat.turns.findIndex((t) => t.id === turnId);
     const { kind, text } = chat.turns[at], before = chat.turns.slice(0, at);
@@ -73,8 +73,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         set(() => ({ answer }));
       } else {
         const all = [...stories, text].join("\n");
-        const reply = await sendStory(all.length > 6000 ? text : all, chat.on || null, noAi, (name) => set((t) => ({ done: [...t.done, name] })), (help) => set(() => ({ help })));
-        set(() => ({ reply }));
+        const reply = await sendStory(all.length > 6000 ? text : all, chat.on || null, noAi, (name) => set((t) => ({ done: [...t.done, name] })), (help) => set(() => ({ help })), ({ laws, safety }) => set(() => ({ early: { laws, safety } })));
+        set(() => ({ reply, early: undefined }));
       }
     } catch (e) { set(() => ({ error: (e as Error).message })); }
   }

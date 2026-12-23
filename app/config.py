@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     embedding_size: int = 768
     llm_timeout_seconds: float = 15.0  # for each model tried
     llm_slow_seconds: float = 3.0  # if there is no answer by now, ask the next model as well
-    llm_rest_seconds: float = 120.0  # how long to skip a model that was busy
+    llm_rest_seconds: float = 120.0  # how long to skip a model that hung or was over its limit
+    llm_busy_rest_seconds: float = 20.0  # and one that was overloaded, which usually passes sooner
     llm_pause_seconds: float = 1.0  # before going round the models again
     llm_total_seconds: float = 30.0  # don't start another try after this long
     llm_max_retries: int = 2

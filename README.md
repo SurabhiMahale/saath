@@ -72,7 +72,23 @@ Each answer adds one line to `logs/traces.jsonl` (on Vercel, to the function log
 python -m app.trace_report     # typical and slow times, tokens, cost, errors
 ```
 
-Each trace and test result also carries a version: a hash of the prompts, models and laws that made it.
+Each trace and test result also carries a version: a hash of the prompts, models, laws and search settings that made it.
+
+## Speed
+
+The answer arrives in stages: helplines at once, then the laws that fit, then the steps once they have been checked. Law reasons are checked by code before they are shown early, and unchecked steps are never shown.
+
+Tested on 23 December 2026, on Gemini's free tier, with 10 stories on the old and new versions in turn:
+
+| | Before | After |
+| --- | --- | --- |
+| First laws on screen (typical) | with the full answer | 8 s |
+| Full answer (typical) | 14.4 s | 16.5 s |
+| Full answer (slowest) | 42.8 s | 22.3 s |
+
+About a quarter of the AI calls failed in both, so 10 stories can't show a small difference. Against a simulated Gemini with the same error rates for both (240 answers each), the typical full answer took 11.3 s before and 10.6 s after, but the slowest 5% were no better. So the gain is in what can be read early, not in the total time. A small retry fix was added after the live test, and is included in the simulated one.
+
+Also tried and dropped: a shorter prompt for the fit step. Three versions kept 39, 41 and 42 of 43 laws, against 42 for the current one. The two faster ones lost laws, and the third was no faster.
 
 ## Other commands
 
@@ -123,7 +139,7 @@ An AI assistant wrote the 24 hard stories and their expected laws. Repeat it wit
 
 ## Roadmap
 
-- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 10-25 seconds on Gemini's free tier, target under 10), a daily AI spending limit
+- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10), a daily AI spending limit
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

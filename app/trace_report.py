@@ -24,6 +24,8 @@ def report(traces: list[Trace]) -> str:
     for kind in ("plan", "followup"):
         if times := [t.seconds for t in traces if t.kind == kind]:
             out.append(f"{kind:<14}{percentile(times, 0.5):>9.1f}{percentile(times, 0.95):>12.1f}")
+    if first := [t.first_laws for t in traces if t.first_laws is not None]:
+        out.append(f"{'first laws':<14}{percentile(first, 0.5):>9.1f}{percentile(first, 0.95):>12.1f}")
     steps = defaultdict(list)
     for t in traces:
         for s in t.steps:

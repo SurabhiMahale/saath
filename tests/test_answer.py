@@ -44,7 +44,7 @@ def fake_models(monkeypatch):
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
         monkeypatch.setattr(llm, "build_client", lambda **_: client)
         monkeypatch.setattr(llm, "_resting", {})
-        settings = SimpleNamespace(model_primary="main", model_backups=["b1", "b2"], llm_rest_seconds=60, llm_total_seconds=30, llm_pause_seconds=0, llm_slow_seconds=0.05)
+        settings = SimpleNamespace(model_primary="main", model_backups=["b1", "b2"], llm_rest_seconds=60, llm_busy_rest_seconds=60, llm_total_seconds=30, llm_pause_seconds=0, llm_slow_seconds=0.05)
         monkeypatch.setattr(llm, "get_settings", lambda: settings)
         return called
 
@@ -150,3 +150,86 @@ def test_a_companion_is_only_as_certain_as_its_law(build):
     kept = [(RetrievedContext(source=laws["posh_2013_s3"]), verdict("posh_2013_s3", "maybe", "it happened at work"))]
     added = add_companions(kept, load_rules(corpus).companions, laws, ReplyLanguage.OTHER)[-1][1]
     assert (added.source_id, added.fit, added.missing_fact) == ("posh_2013_s9", Fit.MAYBE, "it happened at work")
+
+
+# --- Speed -----------------------------------------------------------------
+
+
+def test_a_model_over_its_limit_gets_no_second_turn(fake_models):
+    limit = http_error(RateLimitError, 429)
+    called = fake_models({"main": limit, "b1": limit, "b2": limit})
+    with pytest.raises(llm.LLMError):
+        llm.ask(Reply, "s", "u")
+    assert called == ["main", "b1", "b2"]
+
+
+def test_the_next_step_starts_with_a_model_that_works(fake_models):
+    called = fake_models({"main": http_error(InternalServerError, 503), "b1": Reply(text="hi")})
+    llm.ask(Reply, "s", "u")
+    llm.ask(Reply, "s", "u")
+    assert called == ["main", "b1", "b1"]
+
+
+def test_a_hung_model_does_not_hold_up_a_retry(fake_models):
+    release, tries = Event(), []
+
+    def busy_once():
+        tries.append(1)
+
+    behaviour = {"main": busy_once, "b1": lambda: release.wait(5), "b2": http_error(RateLimitError, 429)}
+    fake_models(behaviour)
+    llm.get_settings().llm_slow_seconds = 1.0
+    start = time.monotonic()
+
+    def fixed(name, seconds, usage, error, backup):
+        if error == "InternalServerError":
+            behaviour["main"] = Reply(text="hi")
+
+    original, llm.trace.call = llm.trace.call, fixed
+    try:
+        assert llm.ask(Reply, "s", "u")[1] == "main"
+    finally:
+        llm.trace.call = original
+        release.set()
+    assert time.monotonic() - start < 1.6 and tries == [1]  # one wait for the slow model, not two
+
+
+def test_an_overloaded_model_is_retried_while_another_one_hangs(fake_models):
+    release, busy = Event(), http_error(InternalServerError, 503)
+    behaviour = {"main": busy, "b1": lambda: release.wait(5), "b2": http_error(RateLimitError, 429)}
+    called = fake_models(behaviour)
+    llm.get_settings().llm_pause_seconds = 0.01
+    failed = []
+
+    def count(name, seconds, usage, error, backup):
+        failed.append(name)
+        if failed.count("main") == 5:  # more tries than the normal rounds give
+            behaviour["main"] = Reply(text="hi")
+
+    original, llm.trace.call = llm.trace.call, count
+    start = time.monotonic()
+    try:
+        assert llm.ask(Reply, "s", "u")[1] == "main"
+    finally:
+        llm.trace.call = original
+        release.set()
+    assert time.monotonic() - start < 2 and called.count("main") == 6 and called.count("b2") == 1
+
+
+def test_laws_are_sent_early_but_steps_only_after_the_check(build):
+    seen = []
+    bot, _ = build(about(risky_plan=True), fits=(verdict("dv_2005_s3"), verdict("dv_2005_s12", "maybe", "x")))
+    reply = bot.respond("story", today=TODAY, progress=lambda name: seen.append(name),
+                        on_laws=lambda r, kept: seen.append(([v.source_id for _, v in kept], r.safety)))  # fmt: skip
+    at = seen.index((["dv_2005_s3"], True))
+    assert seen[at - 1] == "fit" and "write" in seen[at:] and "check" in seen[at:]
+    assert "dv_2005_s3" in {c.source_id for c in reply.result.answer.citations} and reply.trace.first_laws is not None
+
+
+def test_early_reasons_are_checked_by_code(build):
+    wrong = ("You must apply within 60 days.", "Call 99999 for help.", "It falls under section 9999.", "You will win this case.")
+    for text in wrong:
+        shown = []
+        v = verdict().model_copy(update={"reason": text})
+        build(about(), fits=(v,))[0].respond("story", today=TODAY, on_laws=lambda r, kept: shown.extend(kept))
+        assert shown[0][1].reason == "", text

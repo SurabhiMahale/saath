@@ -9,7 +9,7 @@ import Made from "@/components/Made";
 import { useMode } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { Card, inputStyle } from "@/components/ui/parts";
-import type { FollowUp } from "@/lib/api";
+import type { Early, FollowUp } from "@/lib/api";
 import { planOf, useChats, waiting, type Chat, type Turn } from "@/lib/chats";
 
 const STAGES: [string, string][] = [
@@ -82,7 +82,7 @@ function Shown({ chat, turn: t, newest }: { chat: Chat; turn: Turn; newest: bool
   if (t.answer) return <FollowUpAnswer a={t.answer} />;
   if (!r) return t.kind === "ask"
     ? <p role="status" className="animate-pulse text-sm text-soft">Working on it…</p>
-    : <>{t.help && <Urgent text={t.help.urgent} lines={t.help.helplines} />}<Stages done={t.done} offline={t.noAi} onSkip={() => redo(chat, t, true)} /></>;
+    : <>{t.help && <Urgent text={t.help.urgent} lines={t.help.helplines} />}<Stages done={t.done} offline={t.noAi} small={!!t.early} onSkip={() => redo(chat, t, true)} />{t.early && <EarlyLaws early={t.early} />}</>;
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="grid gap-6">
       <Urgent text={r.urgent} lines={r.helplines} />
@@ -107,6 +107,18 @@ function Shown({ chat, turn: t, newest }: { chat: Chat; turn: Turn; newest: bool
   );
 }
 
+/** Shown while the steps are written. The steps wait for the final check. */
+const EarlyLaws = ({ early }: { early: Early }) => (
+  <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="grid gap-5">
+    <Safety text={early.safety} />
+    <div>
+      <h2 className="text-lg font-bold">Laws that may protect you</h2>
+      <p className="mb-3 text-sm text-soft">You can read these now. Your steps appear once they’re checked.</p>
+      <Laws laws={early.laws} />
+    </div>
+  </motion.section>
+);
+
 function FollowUpAnswer({ a }: { a: FollowUp }) {
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="grid gap-3">
@@ -124,7 +136,8 @@ function FollowUpAnswer({ a }: { a: FollowUp }) {
   );
 }
 
-function Stages({ done, offline, onSkip }: { done: string[]; offline: boolean; onSkip: () => void }) {
+/** Small once there are laws to read, so the laws are on screen. */
+function Stages({ done, offline, small, onSkip }: { done: string[]; offline: boolean; small: boolean; onSkip: () => void }) {
   const now = STAGES.findIndex(([k]) => !done.includes(k));
   return (
     <Card>
@@ -132,7 +145,7 @@ function Stages({ done, offline, onSkip }: { done: string[]; offline: boolean; o
       <p role="status" className="mb-4 text-lg font-bold">{offline ? "Putting your plan together" : `Working on your plan: ${(STAGES[now]?.[1] ?? "Almost ready").toLowerCase()}`}</p>
       {!offline && (
         <>
-          <ol className="grid gap-2.5 sm:grid-cols-2">
+          {!small && <ol className="grid gap-2.5 sm:grid-cols-2">
             {STAGES.map(([k, name], i) => (
               <li key={k} className={`flex items-center gap-3 transition-colors ${i > now && now >= 0 ? "text-soft" : ""}`}>
                 <span className={`grid size-6 place-items-center rounded-full ${i < now || now < 0 ? "bg-rose text-on-rose" : "bg-muted text-rose"}`}>
@@ -140,9 +153,9 @@ function Stages({ done, offline, onSkip }: { done: string[]; offline: boolean; o
                 </span>{name}
               </li>
             ))}
-          </ol>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-            <p className="text-sm text-soft">This often takes 15 to 25 seconds.</p>
+          </ol>}
+          <div className={`flex flex-wrap items-center justify-between gap-3 ${small ? "" : "mt-5 border-t pt-4"}`}>
+            <p className="text-sm text-soft">This often takes 10 to 25 seconds.</p>
             <Button look="soft" size="sm" onClick={onSkip}><FileText aria-hidden />Show a ready-made plan now</Button>
           </div>
         </>

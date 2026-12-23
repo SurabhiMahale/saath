@@ -64,6 +64,7 @@ class Trace(Row):
     kind: Literal["plan", "followup"]
     outcome: Literal["answer", "fixed_message", "offline", "failed"] = "failed"
     seconds: float = 0
+    first_laws: float | None = None  # seconds until the first laws were on screen
     steps: list[Step] = []
     calls: list[Call] = []
     unfinished_calls: Count = 0  # slower models we stopped waiting for: they may cost money, but we never see their tokens
@@ -87,6 +88,7 @@ class Trace(Row):
         """For the website: how this answer was made."""
         return {
             "seconds": round(self.seconds, 1),
+            "first_laws": None if self.first_laws is None else round(self.first_laws, 1),
             "steps": [{"name": s.name, "seconds": round(s.seconds, 1)} for s in self.steps],
             "ai_calls": sum(c.kind == "chat" and not c.error for c in self.calls),
             "tokens": sum(c.tokens_in + c.tokens_out for c in self.calls),

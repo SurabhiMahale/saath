@@ -58,10 +58,13 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
     names = [first, *(m for m in s.model_backups if m != first)]
     awake = [n for n in names if _resting.get(n, 0) <= time.monotonic()]
     # Most "busy" errors last about a second, so go round again. None means: pause before the next round.
-    # Resting models get a turn only in the later rounds.
+    # Resting models get a turn only in the later rounds, and a model over its limit gets no second turn.
     waiting = deque([*(awake or names), None, *names, None, *names])
     answers: queue.Queue = queue.Queue()
     running: set[str] = set()
+    over_limit: set[str] = set()
+    overloaded: set[str] = set()
+    again = s.llm_pause_seconds  # doubles each time
     reason, started = "", time.monotonic()
 
     def work(name: str) -> None:
@@ -79,16 +82,23 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
             name = waiting.popleft()
             if name is None:
                 time.sleep(s.llm_pause_seconds)
-            elif name not in running:
+            elif name not in running and name not in over_limit:
                 running.add(name)
                 Thread(target=work, args=(name,), daemon=True).start()
                 break
         if not running:
             raise LLMError(reason)
+        # Between rounds, a model that hangs must not hold up another try of one that only had a short problem.
+        between = bool(waiting) and waiting[0] is None and bool(reason)
+        # All turns are used and we are only waiting for a slow model: use that time to retry an overloaded one.
+        spare = not waiting and bool(overloaded - running)
         try:
-            name, result, usage, error, seconds = answers.get(timeout=s.llm_slow_seconds)
+            name, result, usage, error, seconds = answers.get(timeout=again if spare else s.llm_pause_seconds if between else s.llm_slow_seconds)
         except queue.Empty:
-            if waiting and waiting[0] is None:
+            if spare:
+                waiting.extend(n for n in names if n in overloaded and n not in running)
+                again *= 2
+            elif waiting and waiting[0] is None:
                 waiting.popleft()  # the others are slow, so start the next round without them
             continue
         running.discard(name)
@@ -103,8 +113,13 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
             reason = "empty or refused answer"
         elif isinstance(error, (RateLimitError, InternalServerError, APIConnectionError, ValidationError)):
             reason = type(error).__name__  # timeouts are a kind of APIConnectionError
-            if isinstance(error, (RateLimitError, APIConnectionError)):  # a "busy" error passes quickly, these don't
-                _resting[name] = time.monotonic() + s.llm_rest_seconds
+            if isinstance(error, RateLimitError):
+                over_limit.add(name)
+            if isinstance(error, InternalServerError):
+                overloaded.add(name)
+            # The next step of the answer then starts with a model that works.
+            rest = s.llm_rest_seconds if isinstance(error, (RateLimitError, APIConnectionError)) else s.llm_busy_rest_seconds
+            _resting[name] = time.monotonic() + rest
         elif isinstance(error, OpenAIError):
             raise LLMError(type(error).__name__) from error
         else:

@@ -15,6 +15,7 @@ export default function Made({ trace }: { trace: Trace }) {
   const rows = [...totals].map(([k, v]) => ({ name: STEPS[k], value: v, label: `${v.toFixed(1)} s`, strong: true }));
   const facts = [
     ["Total time", `${trace.seconds.toFixed(1)} s`],
+    ...(trace.first_laws ? [["First laws shown after", `${trace.first_laws.toFixed(1)} s`]] : []),
     ["AI calls", trace.ai_calls],
     ["Tokens", trace.tokens.toLocaleString("en-IN")],
     ["Cost at paid prices", trace.cost === null ? "Unknown" : `$${trace.cost.toFixed(4)}`],

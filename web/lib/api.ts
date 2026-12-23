@@ -5,9 +5,11 @@ export type Law = {
   url: string | null; why: string; missing: string | null;
 };
 export type Step = { step_number: number; title: string; description: string; authority: string; deadline: string | null; source_ids: string[]; phase: string };
+/** Laws that fit, sent while the steps are still being written and checked. */
+export type Early = { laws: Law[]; safety: string };
 /** How an answer was made: times and counts only. */
 export type Trace = {
-  seconds: number; steps: { name: string; seconds: number }[]; ai_calls: number; tokens: number; cost: number | null; models: string[];
+  seconds: number; first_laws?: number | null; steps: { name: string; seconds: number }[]; ai_calls: number; tokens: number; cost: number | null; models: string[];
   laws_found: number; laws_kept: number; limits_removed: number; release: string;
 };
 export type Reply = {
@@ -38,7 +40,7 @@ async function post(path: string, body: unknown): Promise<Response> {
 }
 
 /** Sends the story. `onStep` runs as each step finishes on the server. */
-export async function sendStory(message: string, on: string | null, offline: boolean, onStep: (name: string) => void, onHelp: (help: Help) => void): Promise<Reply> {
+export async function sendStory(message: string, on: string | null, offline: boolean, onStep: (name: string) => void, onHelp: (help: Help) => void, onLaws: (early: Early) => void): Promise<Reply> {
   const r = await post("/api/chat", { message, on, offline });
   const reader = r.body!.pipeThrough(new TextDecoderStream()).getReader();
   let rest = "";
@@ -52,6 +54,7 @@ export async function sendStory(message: string, on: string | null, offline: boo
         const event = JSON.parse(row);
         if (event.step) onStep(event.step);
         if (event.help) onHelp(event.help);
+        if (event.laws) onLaws(event);
         if (event.reply) return event.reply;
         if (event.error) throw new Error(event.error);
       }

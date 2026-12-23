@@ -17,6 +17,7 @@ const CHOICES: [string, string][] = [
   ["Why not only keyword search?", "People don’t use legal words. On 36 separate test questions, keywords found the right law in the top five 56% of the time, against 97% for the chosen method."],
   ["Where are my chats kept?", "Only in this browser tab, because someone else may use your phone. Quick exit or Delete all erases them. There is no account or database of stories. For each answer we save only times, token counts and labels, never your words. Masked text is sent to Google’s Gemini, whose free service may use it, which is why this demo asks for invented stories."],
   ["How do you catch a bad change?", "Saved AI answers are replayed on every push. If a prompt or law changes, the saved answers stop counting and the tests must run on real AI again. A lower score fails the check."],
+  ["Why do results appear in stages?", "Helplines come first, then the laws that fit, then the steps. The laws can be read while the steps are being written, and no step is shown before its final check, because unsafe advice can’t be taken back once it’s read."],
   ["What if the AI is down?", "Offline mode takes over: keywords pick the topic, and she gets a ready-made plan linked to checked laws, in her language. She can also switch it on herself, so nothing goes to the AI."],
   ["What can’t it do?", "It covers a small set of laws, can miss names, and hasn’t been reviewed by a lawyer. It never files or sends anything."],
 ];

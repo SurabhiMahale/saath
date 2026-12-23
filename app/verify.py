@@ -103,6 +103,14 @@ def drop_time_limits(
     return plan, kept, removed
 
 
+def clean_reasons(kept: Kept, deadlines: dict[str, Deadline], phones: set[str], known: set[date], today: date) -> Kept:
+    """The reasons are shown before the plan is written, so they get the same checks by code: no unproven time limit, section,
+    phone number or bad wording."""
+    _, kept, _ = drop_time_limits(Plan(summary="", steps=[]), kept, deadlines, known, today)
+    sections = section_numbers(kept)
+    return [(c, v.model_copy(update={"reason": ""}) if text_problems(v.reason, sections, phones) else v) for c, v in kept]
+
+
 class StepCheck(BaseModel):
     number: int
     supported: bool

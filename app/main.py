@@ -169,7 +169,7 @@ def helplines() -> list[dict]:
 
 @app.post("/api/chat")
 def chat(body: ChatIn, request: Request) -> StreamingResponse:
-    """One JSON object per line: a line for each finished step, then the reply."""
+    """One JSON object per line: each finished step, helplines and laws as soon as they are ready, then the checked reply."""
     check_limit(request)
     events: queue.Queue = queue.Queue()
 
@@ -181,6 +181,9 @@ def chat(body: ChatIn, request: Request) -> StreamingResponse:
                 progress=lambda name: events.put({"step": name}),
                 use_ai=not body.offline,
                 on_help=lambda r: events.put({"help": {"urgent": urgent_text(r), "helplines": lines(r.helplines)}}),
+                on_laws=lambda r, kept: events.put(
+                    {"laws": [law(c, v.reason) for c, v in kept], "safety": say("safety", r.language) if r.safety else ""}
+                ),
             )
             events.put({"reply": reply_json(reply)})
         except Exception as e:  # respond() never raises; this covers loading and formatting

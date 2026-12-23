@@ -13,6 +13,7 @@ import logging
 import os
 import re
 import sys
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
@@ -38,7 +39,7 @@ from app.schema import ActionStep, Citation, Domain, FinalAnswer, Helpline, Repl
 from app.search import LawSearch
 from app.trace import Trace
 from app.understand import Intent, Understanding, understand
-from app.verify import clean, drop_time_limits, unsupported
+from app.verify import clean, clean_reasons, drop_time_limits, unsupported
 
 os.environ["LANGSMITH_TRACING"] = "false"  # LangGraph can send traces, with message text, to its makers. Never do that.
 
@@ -214,9 +215,15 @@ class Assistant:
 
     def _fit(self, s: State) -> State:
         kept = self.steps.fit(s["safe"], s["on"], s["laws"], s["reply"].language)
+        kept = clean_reasons(kept, self.rules.deadlines, self.phones, self._known(s), s["today"])
         kept = add_companions(kept, self.rules.companions, self.laws, s["reply"].language)
         trace.note(laws_kept=len(kept))
         return {"kept": kept}
+
+    @staticmethod
+    def _known(s: State) -> set[date]:
+        """Dates she gave us herself."""
+        return {d for d in [s["on"], *dates(s["safe"])] if d and d <= s["today"]}
 
     @staticmethod
     def _after_fit(s: State) -> str:
@@ -233,8 +240,7 @@ class Assistant:
 
     def _check(self, s: State) -> State:
         """Remove what is wrong. Rewrite once if the summary is wrong or too little is left."""
-        known = {d for d in [s["on"], *dates(s["safe"])] if d and d <= s["today"]}  # dates she gave us herself
-        plan, kept, cut = drop_time_limits(s["plan"], s["kept"], self.rules.deadlines, known, s["today"])
+        plan, kept, cut = drop_time_limits(s["plan"], s["kept"], self.rules.deadlines, self._known(s), s["today"])
         if cut:
             trace.note(limits_removed=len(cut))
         plan, problems = clean(plan, kept, self.phones)
@@ -333,9 +339,12 @@ class Assistant:
         progress: Callable[[str], None] = lambda step: None,
         use_ai: bool = True,
         on_help: Callable[[Reply], None] = lambda reply: None,
+        on_laws: Callable[[Reply, Kept], None] = lambda reply, kept: None,
     ) -> Reply:
         """Never raises: if any step fails, she gets the offline plan or who to call. `progress` gets the name of each finished step,
-        and `on_help` the reply as soon as there are helplines to show, so she never waits for them."""
+        and `on_help` the reply as soon as there are helplines to show, so she never waits for them. `on_laws` gets the laws that
+        surely fit, before the steps are written. The steps themselves are shown only after the final check."""
+        began = time.monotonic()
         state: State = {"message": message, "on": on, "today": today or date.today()}
         done: set[str] = set()
         shown = 0
@@ -352,6 +361,10 @@ class Assistant:
                     if len(state["reply"].helplines) > shown:
                         shown = len(state["reply"].helplines)
                         on_help(state["reply"])
+                    if name == "fit" and self._after_fit(state) == "write":
+                        if sure := [(c, v) for c, v in state["kept"] if v.fit.value == "yes"]:
+                            trace.note(first_laws=time.monotonic() - began)
+                            on_laws(state["reply"], sure)
             return state["reply"]
         except Exception as e:
             if not isinstance(e, LLMError):
