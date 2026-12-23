@@ -1,0 +1,12 @@
+{
+  "source": "https://aistudio.google.com/docs/pricing",
+  "checked": "2026-12-23",
+  "note": "US dollars for a million tokens on the paid standard plan. The demo uses the free plan, so real cost is zero.",
+  "prices": [
+    {"model": "gemini-3.5-flash-lite", "from": "2026-01-01", "input": 0.30, "output": 2.50},
+    {"model": "gemini-3.1-flash-lite", "from": "2026-01-01", "input": 0.25, "output": 1.50},
+    {"model": "gemini-3.8-flash", "from": "2026-01-01", "input": 0.75, "output": 3.75},
+    {"model": "gemini-3.8-flash", "from": "2027-01-01", "input": 1.50, "output": 7.50},
+    {"model": "gemini-embedding-001", "from": "2026-01-01", "input": 0.15, "output": 0}
+  ]
+}

@@ -31,6 +31,7 @@
   h1, h2, h3 { text-wrap: balance; line-height: 1.25; }
   button, summary, [role="tab"], label[for] { cursor: pointer; }
   :disabled { cursor: not-allowed; }
+  details > summary { min-height: 2.25rem; display: list-item; align-content: center; }
   :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
   ::selection { background: var(--blush); color: var(--on-blush); }
 }

@@ -50,6 +50,30 @@ npx vercel deploy --prod
 
 `vercel.json` sets up the website and the Python API together.
 
+## Quality gate
+
+Every push to GitHub runs the tests, then the quality gate: search questions, safety messages and full stories, scored with saved replies from real Gemini. A lower score, or any missed danger or harmful request, fails the check.
+
+The saved replies only count for exactly the same request. After changing a prompt, a law or the search:
+
+```powershell
+python -m eval.gate --record   # ask real Gemini for the replies that are missing
+python -m eval.gate --accept   # make the new scores the ones to beat, if you are happy with them
+python -m eval.gate            # what GitHub runs: free, no key
+```
+
+Saved replies can't show how a new model behaves or how much answers vary, so `--record` matters before a release.
+
+## Tracing
+
+Each answer adds one line to `logs/traces.jsonl` (on Vercel, to the function log): the time of each step, and the model, tokens, estimated cost, backup use and errors of each AI call. Traces never hold message text: every field is a number or a fixed label, and anything else is rejected.
+
+```powershell
+python -m app.trace_report     # typical and slow times, tokens, cost, errors
+```
+
+Each trace and test result also carries a version: a hash of the prompts, models and laws that made it.
+
 ## Other commands
 
 ```powershell
@@ -78,7 +102,7 @@ AI answers vary between runs: a second full run of SAATH, on 22 December 2026 af
 
 ## Roadmap
 
-- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 10-25 seconds on Gemini's free tier, target under 10), tracing without message text
+- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster answers (now 10-25 seconds on Gemini's free tier, target under 10), a comparison with HyDE and a reranker, a daily AI spending limit
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

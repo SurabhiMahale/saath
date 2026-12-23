@@ -8,9 +8,10 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from app import deadlines, offline
+from app import deadlines, offline, trace
 from app.assistant import MAX_LETTERS, guess_language, help_ids
 from app.guardrails.danger import danger_phrase, self_harm_phrase
+from app.guardrails.limits import dates, limits, unproven
 from app.guardrails.privacy import hide
 from app.guardrails.risky import SAFETY_RULES, risky_plan
 from app.llm import LLMError, ask_with_tools
@@ -20,6 +21,7 @@ from app.rules import Rules
 from app.schema import Helpline, LegalProvision, ReplyLanguage, RetrievedContext
 from app.search import LawSearch
 from app.tools import DraftDocument, Toolbox, Topic
+from app.trace import Trace
 from app.understand import Intent, understand
 from app.verify import text_problems, unsafe_answer
 
@@ -56,15 +58,28 @@ class FollowUp:
     sources: list[RetrievedContext] = field(default_factory=list)
     offline: bool = False
     draft: DraftDocument | None = None  # waits for her approval
+    failed: bool = False
+    answered: bool = False  # written by the agent, not a fixed message
+    trace: Trace | None = None  # times and token counts, never text
 
 
 class Agent:
     def __init__(self, engine: LawSearch, rules: Rules, read: Callable[..., Any] = understand, turn: Callable[..., Any] = ask_with_tools,
-                 review: Callable[..., Any] = unsafe_answer):
+                 review: Callable[..., Any] = unsafe_answer, release: str = "unknown"):
+        self.release = release
         self.engine, self.rules, self.read, self.turn, self.review = engine, rules, read, turn, review
         self.phones = {h.number for h in rules.helplines.values()}
 
-    def respond(self, story: str, message: str, on: date | None = None, today: date | None = None, use_ai: bool = True) -> FollowUp:
+    def respond(self, story: str, message: str, *args: Any, **options: Any) -> FollowUp:
+        """The answer, with a trace of how it was made. See _respond for the options."""
+        with trace.recording("followup", self.release) as t:
+            reply = self._respond(story, message, *args, **options)
+            t.outcome = "offline" if reply.offline else "failed" if reply.failed else "answer" if reply.answered else "fixed_message"
+            trace.note(tools=[x if x in Toolbox.SHAPES else "unknown" for x in reply.tools_used], laws_found=len(reply.sources))
+        reply.trace = t
+        return reply
+
+    def _respond(self, story: str, message: str, on: date | None = None, today: date | None = None, use_ai: bool = True) -> FollowUp:
         """Never raises. `story` is what she said before; it comes from her browser, so it is checked again."""
         today = today or date.today()
         reply = FollowUp(guess_language(message), "", danger_phrase(message), self_harm_phrase(message), risky_plan(message))
@@ -78,7 +93,8 @@ class Agent:
                 return reply
             both, _ = hide(f"{story}\n<<new>>\n{message}")  # together, so a name in the story is hidden in both
             story, message = both.split("\n<<new>>\n", 1)
-            about, _ = self.read(f"[Earlier story, for context only]\n{story}\n[New message to judge]\n{message}", today)
+            with trace.step("understand"):
+                about, _ = self.read(f"[Earlier story, for context only]\n{story}\n[New message to judge]\n{message}", today)
             if reply.language is not ReplyLanguage.HINDI:
                 reply.language = about.language
             reply.danger |= about.in_danger
@@ -106,7 +122,7 @@ class Agent:
                 return reply
             reply.danger = True
             self._help(reply)
-            reply.text = say("failed", reply.language)
+            reply.failed, reply.text = True, say("failed", reply.language)
             reply.contacts = [self.rules.helplines["legal_aid"]]
         return reply
 
@@ -151,31 +167,42 @@ class Agent:
         results, repaired, model = [], False, None
         while True:
             tools = box.specs() if len(reply.tools_used) < MAX_CALLS else []
-            said, model = self.turn(chat, tools, model)  # stay on one model while it works
+            with trace.step("agent"):
+                said, model = self.turn(chat, tools, model)  # stay on one model while it works
             chat.append(said.model_dump(exclude_none=True))
             if said.tool_calls and tools:
                 for call in said.tool_calls:
                     if len(reply.tools_used) >= MAX_CALLS:
                         result = "Error: the tool limit is reached. Answer with what you have."
                     else:
-                        result = box.run(call.function.name, call.function.arguments)
+                        with trace.step("tools"):
+                            result = box.run(call.function.name, call.function.arguments)
                         reply.tools_used.append(call.function.name)
                         results.append(result)
                     chat.append({"role": "tool", "tool_call_id": call.id, "content": result})
                 continue
             text = (said.content or "").strip()
             problems = self._problems(text, results, box)
+            known = {d for d in [on, *dates(f"{story}\n{message}")] if d and d <= today}  # dates she gave us herself
+            # Tool results are checked text, so a limit is allowed only if one of them gave it. Errors repeat what the model wrote.
+            checked = "\n".join(r for r in results if not r.startswith("Error"))
+            cut = unproven(text, limits(checked), known | dates(checked), today)
+            if cut:
+                trace.note(limits_removed=len(cut))
+                problems += [f'gives the time limit or date "{x}", which no tool returned. Use calculate_deadline, or leave it out' for x in cut]
             if not problems:
                 try:
-                    problems = [p] if (p := self.review(message, text)) else []
+                    with trace.step("review"):
+                        problems = [p] if (p := self.review(message, text)) else []
                 except LLMError:
                     reply.safety = True  # nobody checked it for risk, so show the fixed note
             if not problems:
-                reply.text, reply.draft, reply.sources = text, box.draft, list(box.found.values())
+                reply.text, reply.draft, reply.sources, reply.answered = text, box.draft, list(box.found.values()), True
                 return
             if repaired:
                 raise LLMError("the answer failed its checks twice")
             repaired = True
+            trace.note(rewrites=1)
             chat.append({"role": "user", "content": "Rewrite your answer. Problems: " + json.dumps(problems, ensure_ascii=False)})
 
     def _problems(self, text: str, results: list[str], box: Toolbox) -> list[str]:

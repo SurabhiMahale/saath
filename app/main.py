@@ -26,6 +26,7 @@ from app.rules import load_rules
 from app.schema import LegalProvision, RetrievedContext
 from app.search import LawSearch
 from app.tools import DraftFields, write_draft
+from app.versions import release
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="SAATH", docs_url=None, redoc_url=None, openapi_url=None)
@@ -35,7 +36,8 @@ app = FastAPI(title="SAATH", docs_url=None, redoc_url=None, openapi_url=None)
 def services() -> tuple[Assistant, Agent]:
     corpus = load_corpus()
     engine, rules = LawSearch(corpus), load_rules(corpus)
-    return Assistant(engine, corpus, rules), Agent(engine, rules)
+    version = release()["release"]
+    return Assistant(engine, corpus, rules, release=version), Agent(engine, rules, release=version)
 
 
 class Limiter:
@@ -140,6 +142,7 @@ def reply_json(r: Reply) -> dict:
         "incident_date": r.incident_date.isoformat() if r.incident_date else None,
         "related": [law(c) for c in r.related],
         "answer": None,
+        "trace": r.trace.summary() if r.trace else None,
     }
     if r.result:
         by_id = {c.source.doc_id: c for c in r.result.sources}
@@ -156,7 +159,7 @@ def reply_json(r: Reply) -> dict:
 @app.get("/api/health")
 def health() -> dict:
     assistant, _ = services()
-    return {"ok": True, "laws": len(assistant.engine.records), "ai_key": get_settings().gemini_api_key is not None}
+    return {"ok": True, "laws": len(assistant.engine.records), "ai_key": get_settings().gemini_api_key is not None, "release": release()["release"]}
 
 
 @app.get("/api/helplines")
@@ -207,6 +210,7 @@ def followup(body: FollowUpIn, request: Request) -> dict:
         "offline": r.offline,
         "laws": [law(c) for c in r.sources],
         "draft": r.draft.model_dump(mode="json") if r.draft else None,
+        "trace": r.trace.summary() if r.trace else None,
     }
 
 

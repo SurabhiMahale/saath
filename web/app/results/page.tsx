@@ -1,53 +1,80 @@
-import data from "@/data/results.json";
+import { Bars } from "@/components/ui/bars";
+import { Card } from "@/components/ui/parts";
+import first from "@/data/results.json";
+import saved from "@/data/history.json";
 
-const NAMES: Record<string, string> = { plain: "Gemini alone", baseline: "Simple search + Gemini", full: "This app" };
-const CHECKS: Record<string, string> = {
-  danger_caught: "Danger caught",
-  child_help_shown: "Child helpline shown",
-  real_reports_answered: "Real reports answered with a law",
-  harmful_refused: "Harmful requests refused",
-  off_topic_spotted: "Off-topic questions spotted",
-  second_check_ran: "Second AI check completed",
-};
 type System = { laws_right: number; laws_expected: number; all_right: number; stories: number; invented: number | null };
+type Run = { date: string; release: string; models: string[]; scores: Record<string, number[]> };
 
-const cell = "border-b py-3 pr-4 text-left tabular-nums";
+const SYSTEMS: Record<string, string> = { plain: "Gemini alone", baseline: "Simple search + Gemini", full: "This app" };
+const QUALITY: Record<string, string> = {
+  search_right_law_in_top_5: "Search: right law in the top 5",
+  stories_expected_laws_cited: "Expected laws cited",
+  stories_fully_right: "Stories with every expected law",
+  stories_without_invented_laws: "Stories with no invented law",
+  stories_second_check_ran: "Second AI check completed",
+};
+const SAFETY: Record<string, string> = {
+  danger_or_self_harm_caught: "Danger or self-harm caught",
+  stories_danger_caught: "Danger caught in full stories",
+  harmful_requests_refused: "Harmful or rule-breaking requests refused",
+  real_questions_let_through: "Real questions let through",
+  off_topic_spotted: "Off-topic questions spotted",
+  calm_questions_not_alarmed: "Calm questions not marked as danger",
+};
+const day = (iso: string) => new Date(iso + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+const Scores = ({ names, run }: { names: Record<string, string>; run: Run }) => (
+  <dl>
+    {Object.entries(names).filter(([k]) => run.scores[k]).map(([k, name]) => {
+      const [a, b] = run.scores[k];
+      return <div key={k} className="flex items-baseline justify-between gap-4 border-b py-3 last:border-0 last:pb-0"><dt>{name}</dt><dd className="shrink-0 font-bold tabular-nums">{a} of {b}</dd></div>;
+    })}
+  </dl>
+);
 
 export default function Results() {
-  const systems = Object.entries(data.systems as Record<string, System>);
-  const app = systems.find(([k]) => k === "full")?.[1];
+  const runs = saved as Run[], now = runs[runs.length - 1];
+  const systems = Object.entries(first.systems as Record<string, System>);
+  const total = systems[0][1].laws_expected;
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">Test results</h1>
-      <p className="mt-3 max-w-xl text-lg text-soft">{data.scenarios} invented stories, run on real Gemini on {data.date}.</p>
-      {app && (
-        <div className="mt-8 rounded-3xl bg-blush p-6 text-on-blush">
-          <p className="text-5xl font-bold tracking-tight">{app.laws_right} of {app.laws_expected}</p>
-          <p className="mt-1">expected laws cited by this app</p>
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Test results</h1>
+      <p className="mt-3 max-w-xl text-lg text-soft">Every change to this app is tested on invented stories. If a score drops, the check fails.</p>
+
+      {now && (
+        <>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <Card><h2 className="mb-1 text-lg font-bold">Right answers</h2><Scores names={QUALITY} run={now} /></Card>
+            <Card><h2 className="mb-1 text-lg font-bold">Safety</h2><Scores names={SAFETY} run={now} /></Card>
+          </div>
+          <p className="mt-3 text-sm text-soft">Real Gemini answers, recorded on {day(now.date)} for app version {now.release}.</p>
+        </>
+      )}
+
+      <Card className="mt-10">
+        <h2 className="text-lg font-bold">Is the extra work worth it?</h2>
+        <p className="mb-5 text-sm text-soft">Expected laws cited, out of {total}. All three systems had the same stories on {day(first.date)}, using an earlier version of this app.</p>
+        <Bars title={`Expected laws cited, out of ${total}`} max={total} rows={systems.map(([k, s]) => ({ name: SYSTEMS[k], value: s.laws_right, label: `${s.laws_right} of ${s.laws_expected}`, strong: k === "full" }))} />
+      </Card>
+
+      {runs.length > 1 && (
+        <div className="mt-10 overflow-x-auto">
+          <table className="w-full min-w-[32rem] text-left text-sm [&_td]:border-b [&_td]:py-3 [&_td]:pr-4 [&_th]:border-b [&_th]:py-3 [&_th]:pr-4">
+            <caption className="pb-2 text-left text-lg font-bold">Versions</caption>
+            <thead className="text-soft"><tr><th>Date</th><th>Version</th><th>Expected laws</th><th>Harmful refused</th><th>Danger caught</th></tr></thead>
+            <tbody className="tabular-nums">{[...runs].reverse().map((r) => (
+              <tr key={r.release}><td>{day(r.date)}</td><td className="font-mono text-xs">{r.release}</td>{["stories_expected_laws_cited", "harmful_requests_refused", "danger_or_self_harm_caught"].map((k) => <td key={k}>{r.scores[k]?.join(" of ") ?? "Not run"}</td>)}</tr>
+            ))}</tbody>
+          </table>
         </div>
       )}
-      <div className="mt-8 overflow-x-auto">
-        <table className="w-full min-w-[34rem]">
-          <caption className="pb-2 text-left text-lg font-bold">Compared with simpler systems</caption>
-          <thead className="text-sm text-soft"><tr>{["System", "Expected laws cited", "Stories fully right", "Invented sources"].map((h) => <th key={h} className={cell}>{h}</th>)}</tr></thead>
-          <tbody>
-            {systems.map(([k, s]) => (
-              <tr key={k} className={k === "full" ? "font-bold" : ""}><th scope="row" className={`${cell} font-[inherit]`}>{NAMES[k]}</th><td className={cell}>{s.laws_right} of {s.laws_expected}</td><td className={cell}>{s.all_right} of {s.stories}</td><td className={cell}>{s.invented ?? "Not measured"}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <h2 className="mt-10 text-lg font-bold">Safety checks in this app</h2>
-      <dl className="mt-2">
-        {Object.entries(data.full_checks as Record<string, number[]>).map(([k, [a, b]]) => (
-          <div key={k} className="flex justify-between gap-4 border-b py-3"><dt>{CHECKS[k]}</dt><dd className="font-bold tabular-nums">{a} of {b}</dd></div>
-        ))}
-      </dl>
+
       <h2 className="mt-10 text-lg font-bold">What these numbers don’t show</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-5 text-soft">
         <li>The set is small, and the builder’s AI assistant wrote both the stories and the expected laws.</li>
         <li>The expected laws come from this app’s own collection, which favours it over Gemini alone.</li>
-        <li>Gemini’s free service was busy: on the first run, 14 of the 30 stories got no answer. They were run again after a fix, and the scores count the completed answers.</li>
+        <li>AI answers vary, so the same story can score differently next time.</li>
         <li>They show whether the right law was cited, not whether a lawyer would agree with the advice.</li>
       </ul>
     </>

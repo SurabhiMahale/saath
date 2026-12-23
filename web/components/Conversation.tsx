@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Answer, Laws, Lines, Safety, Urgent } from "@/components/Answer";
 import Draft from "@/components/Draft";
+import Made from "@/components/Made";
 import { useMode } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { Card, inputStyle } from "@/components/ui/parts";
@@ -67,7 +68,7 @@ export default function Conversation({ chat, onEdit }: { chat: Chat; onEdit: () 
 }
 
 function Shown({ chat, turn: t, newest }: { chat: Chat; turn: Turn; newest: boolean }) {
-  const { redo, add } = useChats();
+  const { redo, add, tick } = useChats();
   const { offline, setOffline, status } = useMode();
   const [extra, setExtra] = useState("");
   const r = t.reply;
@@ -90,7 +91,7 @@ function Shown({ chat, turn: t, newest }: { chat: Chat; turn: Turn; newest: bool
       {r.related.length > 0 && (
         <section><h2 className="text-lg font-bold">Laws that may be related</h2><p className="mb-3 text-sm text-soft">The AI couldn’t finish, so these haven’t been fully checked against your story.</p><Laws laws={r.related} /></section>
       )}
-      <Answer reply={r} onUseAi={newest && t.noAi && status === "ai" ? () => { setOffline(false); redo(chat, t, false); } : undefined} />
+      <Answer reply={r} ticked={t.ticked ?? []} onTick={(n) => tick(chat, t, n)} onUseAi={newest && t.noAi && status === "ai" ? () => { setOffline(false); redo(chat, t, false); } : undefined} />
       {newest && r.questions.length > 0 && r.answer && (
         <Card className="bg-muted">
           <form onSubmit={(e) => { e.preventDefault(); add(chat, extra.trim(), offline, "story"); }}>
@@ -117,6 +118,7 @@ function FollowUpAnswer({ a }: { a: FollowUp }) {
         {a.tools.length > 0 && <p className="mt-3 text-xs text-soft">The assistant {[...new Set(a.tools)].map((x) => TOOLS[x] ?? x).join(", ")}{a.offline && " without AI"}.</p>}
       </div>
       {a.laws.length > 0 && <details><summary className="text-sm font-semibold text-rose">Laws it looked at</summary><div className="mt-3"><Laws laws={a.laws} /></div></details>}
+      {!!a.trace?.ai_calls && <details><summary className="text-sm font-semibold text-soft">How this answer was made</summary><Card className="mt-3"><Made trace={a.trace} /></Card></details>}
       {a.draft && <Draft start={a.draft} />}
     </motion.div>
   );
@@ -126,10 +128,11 @@ function Stages({ done, offline, onSkip }: { done: string[]; offline: boolean; o
   const now = STAGES.findIndex(([k]) => !done.includes(k));
   return (
     <Card>
-      <p role="status" className="mb-4 font-semibold">{offline ? "Putting your plan together" : `Working on your plan: ${(STAGES[now]?.[1] ?? "Almost ready").toLowerCase()}`}</p>
+      {!offline && <div aria-hidden className="mb-4 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-rose transition-[width] duration-700" style={{ width: `${(100 * (now < 0 ? STAGES.length : now + 0.5)) / STAGES.length}%` }} /></div>}
+      <p role="status" className="mb-4 text-lg font-bold">{offline ? "Putting your plan together" : `Working on your plan: ${(STAGES[now]?.[1] ?? "Almost ready").toLowerCase()}`}</p>
       {!offline && (
         <>
-          <ol className="grid gap-2.5">
+          <ol className="grid gap-2.5 sm:grid-cols-2">
             {STAGES.map(([k, name], i) => (
               <li key={k} className={`flex items-center gap-3 transition-colors ${i > now && now >= 0 ? "text-soft" : ""}`}>
                 <span className={`grid size-6 place-items-center rounded-full ${i < now || now < 0 ? "bg-rose text-on-rose" : "bg-muted text-rose"}`}>

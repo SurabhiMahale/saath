@@ -134,6 +134,7 @@ Enforced by the prompt and a banned-phrase check in code.
 | Emergency missed | Code phrases, then model | `check_guardrails` | Wording nobody has tried yet |
 | Self-harm answered with law | Fixed support message, works without AI | Tests, `check_guardrails` | Mixed messages may get support without a plan |
 | Advice that gets her hurt | Safety rules, fixed note, step check | Tests, `check_advice` | Not reviewed by a survivor support organisation |
+| Invented time limit | Limits come from a checked table; code removes any other from plans, and makes the agent rewrite | Tests (`test_limits.py`) | Unusual wording can be missed; a letter she drafts isn't checked |
 | Invented or repealed law | Citations by code, date filter | Tests, `run_scenarios` | No lawyer has reviewed the answers |
 | A law that fits is left out | Fit check, wider search | `run_scenarios` | Varies between runs |
 | Prompt injection | Labels, fixed refusals, no stored user data | `check_guardrails` | New wording may get the wrong label |
@@ -200,8 +201,9 @@ Limits: at most 5 tool calls per request, checked inputs, a time limit on each c
 | Vector database | Qdrant | Filters and hybrid search together |
 | Workflow | LangGraph | Fixed order with branches, each path testable |
 | API and website | FastAPI and Next.js on Vercel | One free host for both; works well on phones |
-| Tracing | Not yet (roadmap) | Must keep message text out |
-| Tests | pytest in GitHub Actions | Blocks changes that lower scores |
+| Tracing | Our own, one JSON line for each answer (`app/trace.py`) | Tracing products usually record full prompts and answers. Ours accepts only numbers and fixed labels |
+| Tests | pytest and a quality gate in GitHub Actions (`eval/gate.py`) | Replays saved Gemini replies, so a drop in search, answer or safety scores fails the check |
+| Versions | A hash of prompts, models and laws (`app/versions.py`) | Every trace and score shows what produced it |
 
 ## 7. When things fail
 

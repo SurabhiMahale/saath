@@ -15,15 +15,17 @@ import re
 import sys
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from app import deadlines, offline
+from app import deadlines, offline, trace
 from app.applicability import check_fit
 from app.guardrails.danger import danger_phrase, self_harm_phrase
+from app.guardrails.limits import dates
 from app.guardrails.privacy import hide
 from app.guardrails.risky import risky_plan
 from app.ingest import Corpus, load_corpus
@@ -34,8 +36,9 @@ from app.rag_baseline import Result, show
 from app.rules import Rules, load_rules
 from app.schema import ActionStep, Citation, Domain, FinalAnswer, Helpline, ReplyLanguage, RetrievedContext
 from app.search import LawSearch
+from app.trace import Trace
 from app.understand import Intent, Understanding, understand
-from app.verify import clean, unsupported
+from app.verify import clean, drop_time_limits, unsupported
 
 os.environ["LANGSMITH_TRACING"] = "false"  # LangGraph can send traces, with message text, to its makers. Never do that.
 
@@ -61,7 +64,9 @@ class Reply:
     double_checked: bool = False  # a second model call compared the plan with the law text
     incident_date: date | None = None
     offline: bool = False  # a fixed plan, made without AI
+    failed: bool = False  # something broke, so she sees who to call
     related: list[RetrievedContext] = field(default_factory=list)  # laws found, when the AI could not write an answer
+    trace: Trace | None = None  # times and token counts, never text
 
 
 def guess_language(message: str) -> ReplyLanguage:
@@ -91,8 +96,10 @@ def find_laws(engine: LawSearch, message: str, about: Understanding, on: date | 
         queries.append("sexual offence against a child, duty to report, POCSO")
     with ThreadPoolExecutor(len(queries) + 1) as pool:
         # How to report follows today's law, even when the offence is judged by the law of its day.
-        help_laws = pool.submit(engine.search, message, None, 2, [Domain.PROCEDURE])
-        lists = list(pool.map(lambda q: engine.search(q, on, 5), queries))
+        help_laws = pool.submit(copy_context().run, engine.search, message, None, 2, [Domain.PROCEDURE])
+        # copy_context lets the trace see the embedding calls made in these threads.
+        searches = [pool.submit(copy_context().run, engine.search, q, on, 5) for q in queries]
+        lists = [s.result() for s in searches]
     best: dict[str, RetrievedContext] = {}
     for rank in range(5):
         for found in lists:
@@ -130,13 +137,14 @@ class Steps:
 
 
 class Assistant:
-    def __init__(self, engine: LawSearch, corpus: Corpus, rules: Rules, steps: Steps | None = None):
+    def __init__(self, engine: LawSearch, corpus: Corpus, rules: Rules, steps: Steps | None = None, release: str = "unknown"):
+        self.release = release
         self.engine, self.rules, self.steps = engine, rules, steps or Steps()
         self.offline = offline.OfflinePlanner(corpus, rules)
         self.phones = {h.number for h in rules.helplines.values()}
         g = StateGraph(State)
         for name in ("danger", "privacy", "understand", "refuse", "search", "fit", "write", "check", "done"):
-            g.add_node(name, getattr(self, f"_{name}"))
+            g.add_node(name, trace.timed(name, getattr(self, f"_{name}")))
         g.add_edge(START, "danger")
         g.add_conditional_edges("danger", lambda s: END if s["reply"].message else "privacy", ["privacy", END])
         g.add_edge("privacy", "understand")
@@ -198,10 +206,14 @@ class Assistant:
         about, again = s["about"], "laws" in s
         if again:
             about = about.model_copy(update={"searches": WIDE_SEARCH})
-        return {"laws": find_laws(self.engine, s["safe"], about, s["on"]), "widened": again}
+        laws = find_laws(self.engine, s["safe"], about, s["on"])
+        trace.note(laws_found=len(laws))
+        return {"laws": laws, "widened": again}
 
     def _fit(self, s: State) -> State:
-        return {"kept": self.steps.fit(s["safe"], s["on"], s["laws"], s["reply"].language)}
+        kept = self.steps.fit(s["safe"], s["on"], s["laws"], s["reply"].language)
+        trace.note(laws_kept=len(kept))
+        return {"kept": kept}
 
     @staticmethod
     def _after_fit(s: State) -> str:
@@ -211,15 +223,21 @@ class Assistant:
 
     def _write(self, s: State) -> State:
         problems = s.get("problems", [])
+        if problems:
+            trace.note(rewrites=1)
         plan, model = self.steps.write(s["safe"], s["on"], s["kept"], s["reply"].language, problems)
         return {"plan": plan, "model": model, "repaired": bool(problems)}
 
     def _check(self, s: State) -> State:
         """Remove what is wrong. Rewrite once if the summary is wrong or too little is left."""
-        plan, problems = clean(s["plan"], s["kept"], self.phones)
+        known = {d for d in [s["on"], *dates(s["safe"])] if d and d <= s["today"]}  # dates she gave us herself
+        plan, kept, cut = drop_time_limits(s["plan"], s["kept"], self.rules.deadlines, known, s["today"])
+        if cut:
+            trace.note(limits_removed=len(cut))
+        plan, problems = clean(plan, kept, self.phones)
         bad: dict[int, str] = {}
         try:
-            bad = self.steps.support(plan, s["safe"], s["kept"])
+            bad = self.steps.support(plan, s["safe"], kept)
             s["reply"].double_checked = True
         except LLMError:
             s["reply"].double_checked = False  # the code checks have still run; the website says so
@@ -228,10 +246,10 @@ class Assistant:
         problems += [f"{'The summary' if n == 0 else f'Step {n}'}: {why}" for n, why in bad.items()]
         plan = Plan(summary=plan.summary, steps=[x for n, x in enumerate(plan.steps, 1) if n not in bad])
         if (summary_wrong or not plan.steps) and problems and not s["repaired"]:
-            return {"plan": plan, "problems": problems, "reply": s["reply"]}
+            return {"plan": plan, "kept": kept, "problems": problems, "reply": s["reply"]}
         if summary_wrong:
             plan.summary = say("summary", s["reply"].language)
-        return {"plan": plan, "problems": [], "reply": s["reply"]}
+        return {"plan": plan, "kept": kept, "problems": [], "reply": s["reply"]}
 
     def _done(self, s: State) -> State:
         reply, plan, kept = s["reply"], s.get("plan"), s["kept"]
@@ -296,7 +314,15 @@ class Assistant:
     def _set_helplines(self, reply: Reply, under_18: bool = False) -> None:
         reply.helplines = self._lines(*help_ids(reply.danger, reply.self_harm, under_18))
 
-    def respond(
+    def respond(self, message: str, *args: Any, **options: Any) -> Reply:
+        """The answer, with a trace of how it was made. See _respond for the options."""
+        with trace.recording("plan", self.release) as t:
+            reply = self._respond(message, *args, **options)
+            t.outcome = "offline" if reply.offline else "answer" if reply.result else "failed" if reply.failed else "fixed_message"
+        reply.trace = t
+        return reply
+
+    def _respond(
         self,
         message: str,
         on: date | None = None,
@@ -338,7 +364,7 @@ class Assistant:
             if reply.self_harm:
                 reply.message = say("support", reply.language)
                 return reply
-            reply.message = say("failed", reply.language)
+            reply.failed, reply.message = True, say("failed", reply.language)
             reply.contacts = self._lines(*(["legal_aid"] if reply.danger else ["women", "legal_aid"]))
             return reply
 

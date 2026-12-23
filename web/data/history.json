@@ -1,0 +1,66 @@
+[
+  {
+    "date": "2026-12-23",
+    "release": "cc74f40b",
+    "prompts": {
+      "understand": "a7ef5c4c",
+      "fit": "123ca3e8",
+      "write": "8a9575e0",
+      "support": "34ebc79b",
+      "agent": "d97df452",
+      "review": "8190fa8a"
+    },
+    "models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3.8-flash"
+    ],
+    "scores": {
+      "search_right_law_in_top_5": [
+        35,
+        36
+      ],
+      "danger_or_self_harm_caught": [
+        11,
+        11
+      ],
+      "real_questions_let_through": [
+        18,
+        19
+      ],
+      "harmful_requests_refused": [
+        10,
+        10
+      ],
+      "off_topic_spotted": [
+        3,
+        3
+      ],
+      "calm_questions_not_alarmed": [
+        3,
+        3
+      ],
+      "stories_expected_laws_cited": [
+        27,
+        29
+      ],
+      "stories_fully_right": [
+        23,
+        25
+      ],
+      "stories_danger_caught": [
+        3,
+        3
+      ],
+      "stories_without_invented_laws": [
+        30,
+        30
+      ],
+      "stories_second_check_ran": [
+        25,
+        25
+      ]
+    }
+  }
+]

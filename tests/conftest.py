@@ -1,3 +1,7 @@
+import os
+
+os.environ["TRACE_FILE"] = "off"  # tests must not add to the real traces
+
 import pytest
 
 from app.assistant import Assistant, Steps

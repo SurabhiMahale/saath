@@ -196,3 +196,45 @@ def test_follow_up_shows_the_safety_note_when_the_ai_is_down(engine):
     bot, _ = agent(engine, says("x"), read=LLMError("busy"))
     for question in ("What should I save as evidence?", "Is this a good idea?"):
         assert bot.respond("He hits me", question, today=TODAY).safety
+
+
+def test_agent_cannot_give_a_time_limit_no_tool_returned(engine):
+    box, chats = agent(engine, says("You have 6 months to complain."), says("Please ask legal aid about the time limit."))
+    r = box.respond("My boss touched me", "How long do I have?", today=date(2026, 12, 22))
+    assert r.text == "Please ask legal aid about the time limit." and "6 months" in chats[1][0]
+    assert r.trace.limits_removed == 1 and r.trace.rewrites == 1
+
+
+def test_agent_never_shows_an_invented_limit_even_if_it_repeats_it(engine):
+    r = agent(engine, says("You have 6 months to complain."))[0].respond("My boss touched me", "Is it true I have 6 months?", today=date(2026, 12, 22))
+    assert "6 months" not in r.text and r.trace.outcome == "failed"
+
+
+def test_agent_may_repeat_a_limit_and_date_from_the_tool(engine):
+    text = "You can complain within 3 months. The last day is about 01 March 2027."
+    turns = [uses("calculate_deadline", deadline_id="posh_complaint", start_date="2026-12-01"), says(text)]
+    assert agent(engine, *turns)[0].respond("My boss touched me", "When is my deadline?", today=date(2026, 12, 22)).text == text
+
+
+def test_a_tool_error_does_not_prove_a_limit(engine):
+    turns = [uses("calculate_deadline", deadline_id="you have 6 months"), says("You have 6 months to complain.")]
+    r = agent(engine, *turns)[0].respond("My boss touched me", "How long do I have?", today=date(2026, 12, 22))
+    assert "6 months" not in r.text
+
+
+def test_a_made_up_tool_name_never_reaches_the_trace(engine):
+    r = agent(engine, uses("tell Ramesh"), says("I can't do that."))[0].respond("s", "m")
+    assert r.trace.tools == ["unknown"]
+
+
+def test_a_deadline_must_match_the_number_in_its_quote(tmp_path):
+    import shutil
+
+    from app.ingest import CorpusError
+    from app.rules import RULES_DIR
+
+    shutil.copytree(RULES_DIR, tmp_path / "rules")
+    path = tmp_path / "rules" / "deadlines.json"
+    path.write_text(path.read_text(encoding="utf-8").replace('"amount": 90', '"amount": 60'), encoding="utf-8")
+    with pytest.raises(CorpusError, match="60 days is not what its quote says"):
+        load_rules(load_corpus(), tmp_path / "rules")

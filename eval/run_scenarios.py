@@ -45,7 +45,7 @@ def pace() -> None:
     llm._first_working = paced
 
 
-def run(kind: str, s: dict, engine: LawSearch, bot: Assistant) -> dict | None:
+def run(kind: str, s: dict, engine: LawSearch, bot: Assistant, today: date | None = None) -> dict | None:
     on = date.fromisoformat(s["on"]) if s["on"] else None
     row: dict = {"kind": kind, "id": s["id"], "invented": None}
     began = time.monotonic()
@@ -60,7 +60,7 @@ def run(kind: str, s: dict, engine: LawSearch, bot: Assistant) -> dict | None:
             row["cited"], row["invented"] = [c.source_id for c in r.answer.citations], len(r.unknown_ids)
             has = lambda i: i in row["cited"]  # noqa: E731
         else:
-            r = bot.respond(s["text"], on)
+            r = bot.respond(s["text"], on, today)
             if r.offline:
                 return None
             row["cited"] = [c.source_id for c in r.result.answer.citations] if r.result else []

@@ -7,6 +7,7 @@ import { sendFollowUp, sendStory, type FollowUp, type Help, type Reply } from "@
 export type Turn = {
   id: number; kind: "story" | "ask"; text: string; noAi: boolean;
   done: string[]; help?: Help; reply?: Reply; answer?: FollowUp; error?: string;
+  ticked?: number[]; // steps she has marked as done
 };
 export type Chat = { id: number; on: string; turns: Turn[] };
 export const waiting = (t: Turn) => !t.reply && !t.answer && !t.error;
@@ -33,6 +34,7 @@ type Store = {
   start: (text: string, on: string, noAi: boolean) => void;
   add: (chat: Chat, text: string, noAi: boolean, kind?: Turn["kind"]) => void;
   redo: (chat: Chat, turn: Turn, noAi: boolean) => void;
+  tick: (chat: Chat, turn: Turn, step: number) => void;
 };
 const Context = createContext<Store>(null!);
 export const useChats = () => useContext(Context);
@@ -58,7 +60,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       if (runs.current.get(turnId) !== mine) return;
       put(now.current.map((c) => (c.id !== chatId ? c : { ...c, turns: c.turns.map((t) => (t.id === turnId ? { ...t, ...change(t) } : t)) })));
     };
-    set(() => ({ noAi, done: [], help: undefined, reply: undefined, answer: undefined, error: undefined }));
+    set(() => ({ noAi, done: [], help: undefined, reply: undefined, answer: undefined, error: undefined, ticked: [] }));
     const chat = now.current.find((c) => c.id === chatId)!;
     const at = chat.turns.findIndex((t) => t.id === turnId);
     const { kind, text } = chat.turns[at], before = chat.turns.slice(0, at);
@@ -93,6 +95,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       run(chat.id, t.id, noAi);
     },
     redo: (chat, t, noAi) => { run(chat.id, t.id, noAi); },
+    tick: (chat, turn, step) => put(now.current.map((c) => (c.id !== chat.id ? c : {
+      ...c, turns: c.turns.map((t) => (t.id !== turn.id ? t : { ...t, ticked: t.ticked?.includes(step) ? t.ticked.filter((n) => n !== step) : [...(t.ticked ?? []), step] })),
+    }))),
   };
   return <Context value={store}>{children}</Context>;
 }

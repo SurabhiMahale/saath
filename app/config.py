@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     llm_pause_seconds: float = 1.0  # before going round the models again
     llm_total_seconds: float = 30.0  # don't start another try after this long
     llm_max_retries: int = 2
+    trace_file: str = "logs/traces.jsonl"  # "-" prints traces, "off" saves none. On Vercel they are always printed.
 
 
 @lru_cache  # read the settings once, reuse everywhere

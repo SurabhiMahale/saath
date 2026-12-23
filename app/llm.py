@@ -5,19 +5,24 @@ import queue
 import time
 from collections import deque
 from collections.abc import Callable
+from functools import lru_cache
 from threading import Thread
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from openai import APIConnectionError, InternalServerError, OpenAI, OpenAIError, RateLimitError
 from openai.types.chat import ChatCompletionMessage
 from pydantic import BaseModel, ValidationError
 
+from app import trace
 from app.config import get_settings
 
 log = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 R = TypeVar("R")
 _resting: dict[str, float] = {}  # model name -> when it may be tried again
+
+
+recording: Any = None  # the quality gate sets this to replay saved replies: see eval/replay.py
 
 
 class LLMError(Exception):
@@ -28,16 +33,18 @@ def build_client(timeout: float | None = None, max_retries: int | None = None) -
     s = get_settings()
     if s.gemini_api_key is None:
         return None  # offline mode: the app still runs
-    return OpenAI(
-        api_key=s.gemini_api_key.get_secret_value(),
-        base_url=s.llm_base_url,
-        timeout=timeout or s.llm_timeout_seconds,
-        max_retries=s.llm_max_retries if max_retries is None else max_retries,
-    )
+    retries = s.llm_max_retries if max_retries is None else max_retries
+    return _client(s.gemini_api_key.get_secret_value(), s.llm_base_url, timeout or s.llm_timeout_seconds, retries)
 
 
-def _first_working(call: Callable[[OpenAI, str], R | None], model: str | None, timeout: float | None) -> tuple[R, str]:
-    """Run `call` on the first model that works. Returns its result and the model name.
+@lru_cache(maxsize=8)
+def _client(key: str, base_url: str, timeout: float, retries: int) -> OpenAI:
+    """Shared, so its open connections are used again. A new client for every call would open a new connection each time."""
+    return OpenAI(api_key=key, base_url=base_url, timeout=timeout, max_retries=retries)
+
+
+def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: str | None, timeout: float | None) -> tuple[R, str]:
+    """Run `call` on the first model that works. Returns its result and the model name. `call` returns a result and its token count.
 
     A model that fails is replaced at once. A model that is only slow keeps running while the next one starts too,
     and the first good answer wins. Other errors, such as a wrong key or a blocked message, would fail on every
@@ -58,10 +65,12 @@ def _first_working(call: Callable[[OpenAI, str], R | None], model: str | None, t
     reason, started = "", time.monotonic()
 
     def work(name: str) -> None:
+        began = time.monotonic()
         try:
-            answers.put((name, call(client, name), None))
+            result, usage = call(client, name)
+            answers.put((name, result, usage, None, time.monotonic() - began))
         except Exception as e:
-            answers.put((name, None, e))
+            answers.put((name, None, None, e, time.monotonic() - began))
 
     while True:
         while waiting and (not reason or time.monotonic() - started < s.llm_total_seconds):
@@ -77,15 +86,18 @@ def _first_working(call: Callable[[OpenAI, str], R | None], model: str | None, t
         if not running:
             raise LLMError(reason)
         try:
-            name, result, error = answers.get(timeout=s.llm_slow_seconds)
+            name, result, usage, error, seconds = answers.get(timeout=s.llm_slow_seconds)
         except queue.Empty:
             if waiting and waiting[0] is None:
                 waiting.popleft()  # the others are slow, so start the next round without them
             continue
         running.discard(name)
+        failed = type(error).__name__ if error else None if result is not None else "EmptyAnswer"
+        trace.call(name, seconds, usage, failed, backup=name != first)
         if result is not None:
             for slow in running:  # beaten by a model that started later, so don't begin with it for a while
                 _resting[slow] = time.monotonic() + s.llm_rest_seconds
+            trace.unfinished(len(running))
             return result, name
         if error is None:
             reason = "empty or refused answer"
@@ -103,25 +115,27 @@ def _first_working(call: Callable[[OpenAI, str], R | None], model: str | None, t
 def ask(shape: type[T], system: str, user: str, model: str | None = None, timeout: float | None = None) -> tuple[T, str]:
     """Get an answer in the given shape, and the name of the model that wrote it."""
 
-    def call(client: OpenAI, name: str) -> T | None:
+    def call(client: OpenAI, name: str) -> tuple[T | None, Any]:
         reply = client.chat.completions.parse(
             model=name,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
             response_format=shape,
         )
-        return reply.choices[0].message.parsed if reply.choices else None
+        return reply.choices[0].message.parsed if reply.choices else None, getattr(reply, "usage", None)
 
+    if recording is not None:
+        return recording.ask(shape, system, user, lambda: _first_working(call, model, timeout))
     return _first_working(call, model, timeout)
 
 
 def ask_with_tools(messages: list, tools: list[dict], model: str | None = None) -> tuple[ChatCompletionMessage, str]:
     """One turn of a tool-using chat: the reply is either text or requests to run tools."""
 
-    def call(client: OpenAI, name: str) -> ChatCompletionMessage | None:
+    def call(client: OpenAI, name: str) -> tuple[ChatCompletionMessage | None, Any]:
         extra = {"tools": tools} if tools else {}
         reply = client.chat.completions.create(model=name, messages=messages, **extra)
         message = reply.choices[0].message if reply.choices else None
-        return message if message and (message.content or message.tool_calls) else None
+        return message if message and (message.content or message.tool_calls) else None, getattr(reply, "usage", None)
 
     return _first_working(call, model, None)
 

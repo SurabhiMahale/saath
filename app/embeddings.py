@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 from openai import RateLimitError
 
+from app import trace
 from app.config import get_settings
 from app.ingest import Corpus, load_corpus
 from app.llm import build_client
@@ -44,9 +45,11 @@ def embed(texts: list[str], model: str | None = None) -> np.ndarray:
     rows = []
     try:
         for i in range(0, len(texts), BATCH):
+            began = time.monotonic()
             reply = client.embeddings.create(
                 model=model or s.model_embedding, input=texts[i : i + BATCH], dimensions=s.embedding_size
             )
+            trace.call(model or s.model_embedding, time.monotonic() - began, getattr(reply, "usage", None), kind="embedding")
             rows += [d.embedding for d in reply.data]
     except Exception as e:  # any provider problem has the same answer: search by words only
         raise EmbeddingError(type(e).__name__) from e

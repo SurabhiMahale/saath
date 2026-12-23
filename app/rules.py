@@ -6,6 +6,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
+from app.guardrails.limits import lengths
 from app.ingest import Corpus, CorpusError
 from app.schema import Authority, Deadline, Helpline
 
@@ -41,6 +42,8 @@ def load_rules(corpus: Corpus, folder: Path = RULES_DIR) -> Rules:
         elif rule.quote not in laws[rule.source_id].text:
             errors.append(f"{rule.id}: quote not found in {rule.source_id}")
     for d in rules.deadlines.values():
+        if not lengths(f"{d.amount} {d.unit}") <= lengths(d.quote):
+            errors.append(f"{d.id}: {d.amount} {d.unit} is not what its quote says")
         errors += [f"{d.id}: applies to unknown {i}" for i in d.applies_to if i not in laws]
     if errors:
         raise CorpusError("\n".join(errors))

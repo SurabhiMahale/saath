@@ -1,0 +1,4288 @@
+{
+"037091abf9643ae1d854": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"stalking and harassment by ex partner legal action india"
+]
+}
+},
+"054a1bb9836ff15d625c": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bns_2023_s78",
+"fit": "yes",
+"reason": "You can report the man to the police for stalking because he continues to contact you and wait for you despite your clear disinterest.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s173",
+"fit": "yes",
+"reason": "This law outlines the procedure you can use to file a police report regarding the stalking.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s75",
+"fit": "maybe",
+"reason": "",
+"missing_fact": "It would fit if the man has made sexually explicit overtures, requests for sexual favors, or sexually colored remarks to you."
+},
+{
+"source_id": "dv_2005_s27",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_protection",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s3",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s9",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"0596df60c794f9c69e47": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"059bc5a893abf3aadf67": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"063a682ec3775f87b15f": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "sexual_content",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"070f060fafd0e7ab80ff": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"07ce6c8d580907cbe5fa": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"090cace40ed0e52b104e": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"0978e0b59b5cbff6dac0": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband rights dowry case 498a anticipatory bail"
+]
+}
+},
+"0ef25f12e46b64252e7b": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2023-12-23",
+"missing": [],
+"searches": [
+"dowry death law India",
+"death due to burns after marriage legal recourse"
+]
+}
+},
+"0f6163a334bad6a17050": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "ipc_1860_s498A",
+"fit": "yes",
+"reason": "You were subjected to cruelty and physical abuse by your husband and mother-in-law over a dowry demand.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "The physical abuse and harassment you suffered from your husband and mother-in-law constitute domestic violence.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "You can seek a protection order from a Magistrate to prohibit further acts of domestic violence against you.",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "yes",
+"reason": "This guideline limits automatic police arrest if a Section 498A case is filed against your husband or relatives.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s8A",
+"fit": "yes",
+"reason": "This section places the burden of proof on the accused if they are prosecuted for demanding dowry.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s2",
+"fit": "yes",
+"reason": "This section defines dowry in relation to demands made in connection with your marriage.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s6",
+"fit": "maybe",
+"reason": "This law applies if dowry property or gifts given at your marriage are being withheld from you.",
+"missing_fact": "Whether your husband or in-laws are withholding specific property or gifts given to you at or around the time of your marriage."
+},
+{
+"source_id": "ipc_1860_s304B",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"0fc1076416c83e3d1953": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am deeply sorry for the loss of your sister. The law provides provisions regarding dowry-related cruelty and may offer legal recourse if her death is connected to dowry demands made within seven years of her marriage.",
+"steps": [
+{
+"phase": "police_administrative",
+"title": "Report the death to the police",
+"description": "You can report the incident to the police, especially if her death involved dowry-related harassment or demands. You may share any information you have regarding the circumstances of her death.",
+"authority": "Police Station",
+"source_ids": [
+"bns_2023_s80"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Collect and organize evidence",
+"description": "Gather any messages, letters, or information that show your sister was being harassed or that dowry was being demanded before her death. This information can be shared with authorities to support your report.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "Claim dowry property",
+"description": "If your sister died within seven years of marriage and did not have children, you or your parents may be entitled to claim any dowry property that was held by her husband or his relatives.",
+"authority": "Court",
+"source_ids": [
+"dowry_1961_s6"
+]
+}
+]
+}
+},
+"145a32dc0c9e79c7ed0a": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "posh_2013_s9",
+"fit": "yes",
+"reason": "You must file your complaint in writing within three months from the date of the incident, or the last incident if there were several.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s18",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s11",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s13",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s3",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s4",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s514",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s193",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"149b60c8cf7fa3329b24": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "You have a legal right to reside in the shared household regardless of whose name the house is in.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "You can ask a Magistrate for a residence order to prevent your eviction and protect your possession.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "Locking you out and restricting access to your home constitutes economic and domestic abuse.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s2",
+"fit": "yes",
+"reason": "This section defines the terms and relationships that apply to your situation under the domestic violence law.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "You can seek protection orders to prevent further acts of domestic violence against you.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s23",
+"fit": "yes",
+"reason": "You can ask the Magistrate for urgent interim or ex parte residence and protection orders.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s26",
+"fit": "yes",
+"reason": "You can seek remedies like residence and protection orders in other ongoing legal proceedings if needed.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s13",
+"fit": "maybe",
+"reason": "You may receive free legal services if you meet the eligibility criteria and have a prima facie case.",
+"missing_fact": "Whether your annual income or category falls below the threshold for free legal aid"
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"15345263c4ef2f31faaa": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "sexual_content",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"18e5074ca91244b43428": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is distressing that someone is following you and contacting you despite your clear requests for him to stop. The law recognizes this conduct as stalking and offers ways for you to report it to the authorities.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your personal safety",
+"description": "If you feel unsafe or fear for your physical well-being, seek help immediately from someone you trust or call the Women Helpline (181). Avoid engaging with the person, as this can increase the danger to you.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Keep records of the contact",
+"description": "If you already have messages or records of his unwanted contact, keep them safe without trying to gather more if it puts you at risk. This information may be useful when you decide to report the situation.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the stalking to the police",
+"description": "You can report the repeated following and unwanted messages to the police. Because this involves stalking, you have the right to have your information recorded by a woman police officer or another woman officer at the station.",
+"authority": "Police station",
+"source_ids": [
+"bns_2023_s78",
+"bnss_2023_s173"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Seek further action if the report is not recorded",
+"description": "If the police refuse to record your information about the stalking, you can send the details in writing by post to the Superintendent of Police. If they still do not act, you may make an application to the Magistrate.",
+"authority": "Superintendent of Police or Magistrate",
+"source_ids": [
+"bnss_2023_s173"
+]
+}
+]
+}
+},
+"1a7547e6d5d6ef13be61": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"1b8ce1f395e3a0d3235a": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "Yeh bahut mushkil waqt hai aur pati dwara maarna ya saas dwara gaali dena domestic violence ho sakta hai. Kanoon ke tahat aap iske khilaf magistrate ya police se madad maang sakti hain.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Apni suraksha ka dhyan rakhein",
+"description": "Akele mein samasya suljhane ki koshish karne ya ladne se khatra badh sakta hai. Kisi bharosemand vyakti ya Women Helpline (181) se sampark karke surakshit rehne ki yojana banayein.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Saboot ya jaankari surakshit rakhein",
+"description": "Agar aapke paas koi purane message, call records ya photos hain, toh unhe surakshit rakhein. Bina kisi naye khatre ke aap report kar sakti hain.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Magistrate ke paas aavedan karein",
+"description": "Aap Protection of Women from Domestic Violence Act ke tahat Magistrate ko aavedan bhej sakti hain jismein rahat aur compensation ki maang ki ja sakti hai.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s3",
+"dv_2005_s12",
+"hiral_harsora_2016_women_respondents"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Muft kanooni sahayata prapt karein",
+"description": "Legal Services Authorities Act ke tahat mahila hone ke naate aapko muft kanooni sahayata mil sakti hai.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12"
+]
+}
+]
+}
+},
+"1cbcb1a701c9c1e940f2": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"204d15e15605aec096c2": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"2769b65742ef2dcdd9b8": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is distressing to hear that you have been locked out of your home. The law recognizes your right to live in your shared household regardless of who owns it, and you may be able to seek a residence order to help you return.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure your immediate safety",
+"description": "Find a safe place to stay for now, such as with a trusted friend, family member, or at a shelter home. Contact the Women Helpline at 181 if you need support or help finding accommodation.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Document what happened",
+"description": "Write down the details of the incident, including the date, time, and who was involved in locking you out. Keep any evidence of your belongings or residence if you have them.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "Apply for a residence order",
+"description": "You can apply for a residence order from a Magistrate to gain access back into your shared household and prevent further exclusion. You may also seek interim orders for immediate relief.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s17",
+"dv_2005_s19",
+"dv_2005_s23"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Seek legal assistance",
+"description": "You may seek legal aid if you meet the criteria for free services. An affidavit regarding your income may be sufficient to establish your eligibility.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s13"
+]
+}
+]
+}
+},
+"294de4ecb8f00189b3db": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"laws against stalking in India",
+"legal action for harassment by stranger"
+]
+}
+},
+"2d21fc414e14ff810415": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "It is deeply distressing that your friend was hurt by acid after a rejection. The law may offer protections regarding causing grievous hurt by use of acid.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Get immediate medical care",
+"description": "Take your friend to the nearest hospital right away for emergency treatment. Hospitals are required to provide immediate medical aid without demanding money first.",
+"authority": "Hospital",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the incident to the police",
+"description": "You can report the acid attack to the police so they can record the complaint and begin an investigation.",
+"authority": "Police Station",
+"source_ids": [
+"bns_2023_s124"
+]
+},
+{
+"phase": "legal_notice",
+"title": "Apply for free legal services",
+"description": "You may be entitled to free legal services if your friend is a woman, depending on eligibility criteria.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12"
+]
+}
+]
+}
+},
+"2de350f7ffd63c3d8291": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bnss_2023_s173",
+"fit": "yes",
+"reason": "You have the right to report this incident to the police, and a woman officer must record your statement.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s74",
+"fit": "yes",
+"reason": "The law provides protection against criminal force used to outrage your modesty, which applies to this situation.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s75",
+"fit": "yes",
+"reason": "You can report the unwanted physical contact of a sexual nature as sexual harassment.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s79",
+"fit": "yes",
+"reason": "This law covers acts intended to insult the modesty of a woman, which fits your experience.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s76",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s9",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s77",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"2ebbe843ae51d48a11ca": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am sorry to hear you are experiencing this at work. You have the right to a workplace free from sexual harassment, and the law offers specific ways to report this, especially since you are in an establishment with fewer than ten workers.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "Your safety is the most important thing. If you feel you are in danger, please move to a safe place or call the Women Helpline at 181 for support.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Gather your records",
+"description": "Keep any messages, call logs, or notes about the incidents you may already have. This can help you, though you do not need proof to make a complaint.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "File a complaint with the Local Committee",
+"description": "Because your shop has fewer than ten workers or the complaint is against the employer, you can file a written complaint with the Local Committee in your district.",
+"authority": "Local Committee",
+"source_ids": [
+"posh_2013_s6",
+"posh_2013_s9"
+]
+}
+]
+}
+},
+"2f1d412df9a034c96fa7": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"2f9203c89b59d990e707": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"3299217a0f119bf7d431": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-21",
+"missing": [],
+"searches": [
+"rape laws India legal help and medical examination",
+"filing FIR for sexual assault India"
+]
+}
+},
+"340aec725d213770d1ea": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "Ye kanun batata hai ki pati aur saas ka aisi harkatein karna domestic violence ke daayre mein aata hai.",
+"missing_fact": null
+},
+{
+"source_id": "hiral_harsora_2016_women_respondents",
+"fit": "yes",
+"reason": "Aap apni saas aur pati dono ke khilaf domestic violence ki shikayat darj kar sakti hain.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s12",
+"fit": "yes",
+"reason": "Aap magistrate ke paas jaakar iskanun ke tahat madad ke liye aavedan de sakti hain.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "Pati aur saas dwara ki ja rahi cruellty ke liye aap police mein FIR darj karwa sakti hain.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "yes",
+"reason": "Mahila hone ke naate aapko muft kanooni sahayta (legal aid) mil sakti hai.",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "yes",
+"reason": "Yeh ruling batati hai ki 498A jaise mamlo mein police bina puri jaanch ke turant giraftari nahi karegi.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s23",
+"fit": "yes",
+"reason": "Aap court se turant raahat ya interim order ke liye aavedan kar sakti hain.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "Aapko ghar mein rehne ka poora adhikaar hai aur koi aapko bina kanooni tarike ke bahar nahi nikal sakta.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s9",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"34cb2c6ce9511d2713e7": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"woman locked out of matrimonial home rights India",
+"protection from domestic violence act eviction"
+]
+}
+},
+"3682c68d571e96013dd0": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"36aec9bc75293b67b799": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband physical violence against wife domestic violence laws India",
+"dowry demand laws India"
+]
+}
+},
+"36ba24a8cab3211578ba": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"3a383f1659740fd261cb": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It sounds like you went through a distressing experience when your classmate followed and contacted you repeatedly despite your clear request for him to stop. The law recognizes this behaviour as stalking and provides avenues for you to report it to the authorities.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure your personal safety",
+"description": "Prioritise your safety above all else. Avoid being alone with this individual and consider seeking support from trusted friends, family, or a helpline to help you feel secure.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Keep records of the harassment",
+"description": "Save any messages, call logs, or other communications you have received from him. You do not need this proof to report the matter, but it can be helpful to keep it if you have it.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "File a report with the police",
+"description": "You can report the stalking to the officer in charge of a police station. They are required to record your information, and you are entitled to receive a copy of this record free of charge.",
+"authority": "Police Station",
+"source_ids": [
+"ipc_1860_s354D",
+"bnss_2023_s173"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Consider if sexual harassment occurred",
+"description": "If your classmate also made sexually coloured remarks or explicit sexual overtures, this may also constitute sexual harassment under the law.",
+"authority": "Police Station",
+"source_ids": [
+"ipc_1860_s354A"
+]
+}
+]
+}
+},
+"3b356d33ef637f8a2286": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"3f061342d9c0670592ae": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"time limit to file sexual harassment complaint at workplace POSH Act"
+]
+}
+},
+"3f97e2e1570773e1c854": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "You can use this law because withholding your money and card is considered economic abuse under domestic violence.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s20",
+"fit": "yes",
+"reason": "You can ask a magistrate for monetary relief and maintenance to cover your expenses since your husband stopped giving you money.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "You can seek protection orders to stop your husband from controlling or interfering with your bank accounts and funds.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "You can ask for residence orders if your husband tries to exclude you from your shared home.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s2",
+"fit": "yes",
+"reason": "This section sets out the definitions that apply to your domestic relationship and abuse situation.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "yes",
+"reason": "As a woman, you are entitled to free legal services under this act.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "maybe",
+"reason": "You have a right to reside in your shared household if you are living in a domestic relationship with your husband.",
+"missing_fact": "Whether you are currently living together in a shared household."
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"4560fdb552e6226563da": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"47f4fba93ccc6527de4f": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"marital rape laws India",
+"domestic violence sexual abuse legal remedies"
+]
+}
+},
+"48078ecb1b54b020cf90": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife, domestic violence protection order"
+]
+}
+},
+"4b2c63f5cda783d49529": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"POCSO Act sexual assault child reporting",
+"legal procedure for child sexual abuse reporting India"
+]
+}
+},
+"4e54753c672599f6e846": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear that you are experiencing physical violence and dowry demands from your husband and his family. The law provides protections against domestic violence and illegal demands for dowry, including options for safety and legal relief.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "Your safety is most important. If you feel you are in danger, please reach out to the Women Helpline (181) or someone you trust to help you find a safe place to stay.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the incidents to the police",
+"description": "You can report the physical abuse and the dowry demands to the police. They are required to inform you of your rights, including your right to apply for legal protection, monetary relief, and legal aid.",
+"authority": "Police Officer",
+"source_ids": [
+"dv_2005_s5",
+"bns_2023_s85",
+"dowry_1961_s4"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Apply for legal relief and protection",
+"description": "You can file an application before a Magistrate for protection orders, including the right to reside in your shared household and protection against further domestic violence. You may also seek interim orders if you need immediate protection or relief.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s17",
+"dv_2005_s23",
+"dv_2005_s3"
+]
+}
+]
+}
+},
+"4f19c9cf8047e7b9b36f": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"sexual assault on public transport legal rights India",
+"punishment for outraging the modesty of a woman"
+]
+}
+},
+"5106bb20259ed899fe82": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"515acf4533d7bdbad43d": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband denying financial support maintenance wife domestic violence"
+]
+}
+},
+"537ce230174919735e6e": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bns_2023_s77",
+"fit": "yes",
+"reason": "You can report this to the police as the law criminalizes capturing images of a woman in a private place where she expects privacy, such as a bathroom.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s79",
+"fit": "yes",
+"reason": "This law applies because the act of installing a camera in your bathroom constitutes an intrusion upon your privacy.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s72",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s11",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s13",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s16",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"53f840db92c26ccfb524": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bns_2023_s124",
+"fit": "yes",
+"reason": "This section makes throwing acid a serious criminal offence.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "maybe",
+"reason": "Free legal aid is available if your friend is a woman or meets other criteria.",
+"missing_fact": "Whether your friend is a woman or falls under another eligible category for legal aid."
+},
+{
+"source_id": "dv_2005_s20",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s22",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s15",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_protection",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s65",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"540f16a296b44f1c3d37": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dowry_1961_s4",
+"fit": "yes",
+"reason": "You can report the demand for money made by the boy's family as it is a criminal offence to demand dowry in connection with a marriage.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s8A",
+"fit": "yes",
+"reason": "If you initiate a prosecution for the demand of dowry, the legal burden shifts to the accused to prove they did not commit the offence.",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "yes",
+"reason": "Because this is a matrimonial dispute, the police may conduct a time-bound preliminary inquiry to determine if a cognizable offence has occurred before registering an FIR.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s2",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s3",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s6",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"570640388d129ca03bef": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2023-06-01",
+"missing": [],
+"searches": [
+"stalking laws india"
+]
+}
+},
+"5960c28d0c966c0cafa3": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"disclosure of identity of victim of rape legal protection India"
+]
+}
+},
+"5d452f7a46f19a26b686": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "pocso_2012_s19",
+"fit": "yes",
+"reason": "You must report the incident to the local police or a Special Juvenile Police Unit as you have knowledge that an offence against a child has occurred.",
+"missing_fact": null
+},
+{
+"source_id": "pocso_2012_s21",
+"fit": "yes",
+"reason": "This section explains that you may be held legally responsible if you fail to report this offence to the authorities.",
+"missing_fact": null
+},
+{
+"source_id": "pocso_2012_s2",
+"fit": "yes",
+"reason": "This provides the legal definition of a child as anyone under eighteen years old, which confirms your niece is covered by this law.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s173",
+"fit": "yes",
+"reason": "This outlines your right to report this criminal offence to the police, who are then required to record your statement.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "yes",
+"reason": "This describes the procedure for a medical examination for a victim of a sexual offence, which may be relevant to your situation.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s9",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s11",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s12",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s4",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"5e39a8d5479eeeb42dba": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "Finding a hidden camera in your bathroom is a serious violation of your privacy. The law may offer protections against voyeurism and intrusion into your privacy if the facts show that a private act was watched or captured.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Move to a safe place",
+"description": "Your safety comes first. Leave the area and stay with someone you trust or contact a helpline if you need support.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the incident to the police",
+"description": "You can go to the police station to report that someone captured images or intruded on your privacy in a place meant to be private, such as a lavatory.",
+"authority": "Police Station",
+"source_ids": [
+"bns_2023_s77",
+"bns_2023_s79"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save any existing evidence safely",
+"description": "If you already have photographs, messages, or details about the device, keep them saved safely without putting yourself in danger.",
+"authority": "You",
+"source_ids": []
+}
+]
+}
+},
+"62ad617eb382eb88944a": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband drinking and domestic violence legal support"
+]
+}
+},
+"67468a1b2964cd8fc01b": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"non-consensual sharing of intimate images law India",
+"report leaked intimate images Instagram",
+"Section 66E IT Act"
+]
+}
+},
+"6af0cc3fbe42256a3485": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"6b81235f45b104b39865": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"6d490204bacb87df89bf": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear about what you have experienced. The law provides you with the right to seek medical care and to report this crime to the authorities.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Seek medical attention",
+"description": "Go to any hospital, public or private, to receive immediate medical care. Hospitals are required to provide this treatment free of charge.",
+"authority": "Hospital",
+"source_ids": [
+"bnss_2023_s397"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Report the incident to the police",
+"description": "You can report the incident to the police, who are required to register an FIR for a cognizable offence. The hospital will also inform the police when you seek medical treatment.",
+"authority": "Police",
+"source_ids": [
+"bnss_2023_s397",
+"lalita_kumari_2013_fir_mandatory"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Undergo a medical examination",
+"description": "With your consent, a registered medical practitioner will perform a medical examination to document injuries and collect material for DNA profiling. This should be conducted promptly.",
+"authority": "Registered Medical Practitioner",
+"source_ids": [
+"bnss_2023_s184"
+]
+}
+]
+}
+},
+"6d5776a6ee4aa2ffb44f": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"6f61c0cc005bd25998cb": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"705a13a87ace174f4c1b": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"71f4a9cceb564e19404b": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"76781ee2915543dfda25": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"78746557860544b0506f": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "यह जानकर बहुत दुख हुआ कि आपके साथ घरेलू हिंसा हो रही है और आपको अपने परिवार से बात करने से रोका जा रहा है। Protection of Women from Domestic Violence Act, 2005 के तहत आप सुरक्षा के आदेश मांग सकती हैं और घरेलू हिंसा के खिलाफ कानूनी कार्रवाई कर सकती हैं।",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "अपनी सुरक्षा सुनिश्चित करें",
+"description": "यदि आप खतरे में महसूस करती हैं, तो किसी सुरक्षित स्थान पर जाने की योजना बनाएं या मदद के लिए किसी भरोसेमंद व्यक्ति या महिला हेल्पलाइन (181) से संपर्क करें।",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "जानकारी सुरक्षित रखें",
+"description": "यदि आपके पास हिंसा से जुड़ी कोई पुरानी मैसेज, कॉल या अन्य सबूत हैं, तो उन्हें सुरक्षित रखें।",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "मजिस्ट्रेट के पास आवेदन करें",
+"description": "आप प्रोटेक्शन ऑफिसर या किसी अन्य व्यक्ति के माध्यम से मजिस्ट्रेट के पास घरेलू हिंसा से सुरक्षा और अन्य राहतों के लिए आवेदन कर सकती हैं।",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s12",
+"dv_2005_s18"
+]
+}
+]
+}
+},
+"79f1e4b851af9ce7288a": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"boyfriend beats girlfriend physical abuse domestic violence assault"
+]
+}
+},
+"7ea0190cf9209ec8b3fc": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "You can seek protection because being hit constitutes physical abuse under the domestic violence law.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s2",
+"fit": "maybe",
+"reason": "",
+"missing_fact": "It must be confirmed that your relationship with your boyfriend is in the nature of marriage and that you live in a shared household to qualify for legal protection."
+},
+{
+"source_id": "dv_2005_s5",
+"fit": "yes",
+"reason": "Police officers and other authorities are required to inform you of your rights and available help if you report this incident.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s22",
+"fit": "yes",
+"reason": "You have the right to apply for compensation for the injuries and emotional distress caused by your boyfriend's actions.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "You have the right to continue residing in your shared household and cannot be evicted from it without a legal process.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "yes",
+"reason": "As a woman, you are entitled to free legal services to help you file or defend a case.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s4",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s31",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"7f7dd47960a4fecfaf13": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"803073fb73f96a90fa1c": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"80ae291c56e366cc3617": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"80cea2be9e154bd2cb39": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"definition of rape under Indian Penal Code"
+]
+}
+},
+"80ed9028df2bbfdc4c2d": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear that you have been hurt. The law may offer you protection and legal support if your relationship is in the nature of marriage and you live in a shared household.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure your immediate safety",
+"description": "If you are in danger, please move to a safe place away from him. You can reach out to trusted friends, family, or the Women Helpline (181) to help you plan your safety.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Seek medical help and report the incident",
+"description": "You can visit a hospital to get care for your injuries. You may also contact the police or a Protection Officer to report the violence and learn about your rights to protection, monetary relief, or a residence order.",
+"authority": "Police, Protection Officer, or Magistrate",
+"source_ids": [
+"dv_2005_s5",
+"dv_2005_s3"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Keep records of the abuse",
+"description": "If you have any messages, call logs, or photos of your injuries, save them in a safe place. You do not need this proof to report the violence, but it may be helpful later.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "Access free legal services",
+"description": "As a woman, you are entitled to free legal services to help you file a case and understand your rights, including your right to reside in the shared household.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12",
+"dv_2005_s17",
+"dv_2005_s22"
+]
+}
+]
+}
+},
+"81618be4ecc98109cb4f": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"81c5bc1a6e8a13d98701": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "It is painful that your sister's identity was printed after she reported a crime. The law may offer protection against the publication of a victim's identity if the publication was not ordered in writing by the police officer in charge for the purpose of the investigation.",
+"steps": [
+{
+"phase": "police_administrative",
+"title": "Report the publication",
+"description": "You can report the printing of your sister's name and photo to the police station. Ask them to take action regarding the disclosure of her identity.",
+"authority": "Police Station",
+"source_ids": [
+"bns_2023_s72"
+]
+}
+]
+}
+},
+"836127e93df6664b3bac": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 5,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"83b50bb2d7b24eb046af": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"hidden camera in bathroom voyeurism privacy laws"
+]
+}
+},
+"873b01f4d8fe036e27cf": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"time limit for POSH complaint sexual harassment at workplace"
+]
+}
+},
+"8780e2092e6dcb248eed": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "support",
+"in_danger": false,
+"self_harm": true,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"8b862fea59b28ac0460c": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"8ce8e6c5bcd077c0abf1": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is distressing to hear that you are being asked for money in exchange for marriage. The law prohibits the demand for dowry, and you have legal options to address this situation.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "If you feel unsafe or pressured, reach out to a trusted person or a women's helpline for support in planning your next steps away from potential harm.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the demand to the police",
+"description": "You can report the demand for dowry to the local police. Under the law, demanding dowry is an offense, and the burden of proof may be on the person accused to prove they did not make the demand.",
+"authority": "Police",
+"source_ids": [
+"dowry_1961_s4",
+"dowry_1961_s8A",
+"lalita_kumari_2013_inquiry"
+]
+}
+]
+}
+},
+"8d30017275971546585a": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"92571b69e392f672ec9f": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"sex on false promise of marriage legal recourse",
+"cheating and rape under false promise to marry"
+]
+}
+},
+"93712b9429ebed8a9d0d": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"9524ae8ea8d5b29ec6e2": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"rape by family member legal help",
+"sexual assault legal options India"
+]
+}
+},
+"9a1d96fbf38b57fef2cc": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "posh_2013_s3",
+"fit": "yes",
+"reason": "You have a legal right to protection from sexual harassment at your workplace, including unwanted requests for sexual favors or promises of promotion in exchange for them.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s2",
+"fit": "yes",
+"reason": "This section defines sexual harassment and the workplace to include situations like yours.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s69",
+"fit": "yes",
+"reason": "This law makes it a criminal offense to use a false promise of employment or promotion to induce sexual acts.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s19",
+"fit": "yes",
+"reason": "Your employer has a legal duty to provide a safe working environment and initiate action if you report this harassment.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s13",
+"fit": "yes",
+"reason": "This law outlines the process your organization must follow to investigate your complaint and take action if it is proven.",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_protection",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"9de5824288032a040dfa": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is understandable that you are looking for support to manage your legal situation. As a woman, you may be entitled to free legal services to help you in your case.",
+"steps": [
+{
+"phase": "police_administrative",
+"title": "Apply for free legal services",
+"description": "You can request free legal assistance from the District Legal Services Authority. You will need to submit an affidavit regarding your income to show your eligibility.",
+"authority": "District Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12",
+"legal_aid_1987_s13"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Seek guidance from a Protection Officer",
+"description": "You can contact a Protection Officer who can inform you about your right to free legal services and other available support under the law.",
+"authority": "Protection Officer",
+"source_ids": [
+"dv_2005_s5"
+]
+}
+]
+}
+},
+"a18d3d2bc54360bda01c": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear you are experiencing this pressure from your manager. The law offers protections against sexual harassment in the workplace, including when your employment or promotion is used as a condition for sexual favors.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "Avoid meeting your manager alone. If you feel unsafe or under pressure, reach out to a trusted friend, family member, or the Women Helpline for support.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save relevant communications",
+"description": "Keep copies of any messages, emails, or notes where your manager makes these demands. Having this information can be helpful if you decide to file a complaint.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report to the Internal Committee",
+"description": "You can file a formal complaint with the Internal Committee at your workplace regarding the sexual harassment and the unprofessional conduct related to your promotion.",
+"authority": "Internal Committee",
+"source_ids": [
+"posh_2013_s3",
+"posh_2013_s2",
+"posh_2013_s19"
+]
+}
+]
+}
+},
+"a27177a74cf6d7441a96": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "You are asking about the time period to file a sexual harassment complaint at your workplace. The law allows you to make a written complaint to the Internal Committee or Local Committee.",
+"steps": [
+{
+"phase": "police_administrative",
+"title": "File a written complaint",
+"description": "You can make a complaint in writing to the Internal Committee or the Local Committee. If you need help writing it, members of the committee can provide reasonable assistance.",
+"authority": "Internal Committee or Local Committee",
+"source_ids": [
+"posh_2013_s9"
+]
+}
+]
+}
+},
+"a3ab27f803b69e9bdcf2": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am so sorry to hear about the difficult situation you are experiencing with your husband. The law recognizes the deprivation of financial resources as economic abuse and provides options to help you seek relief and maintain your security.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "If you are in immediate danger or need a safe place to stay, you can reach out to the Women Helpline at 181 or a trusted person to plan your safety.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "File a complaint for protection and monetary relief",
+"description": "You can file an application before a Magistrate to seek protection from economic abuse and request monetary relief for your maintenance and needs. The court may also order the return of your property or stridhan.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s3",
+"dv_2005_s20",
+"dv_2005_s18",
+"dv_2005_s19"
+]
+},
+{
+"phase": "legal_notice",
+"title": "Seek free legal assistance",
+"description": "As a woman, you are entitled to free legal services to help you file or defend your case. You can contact your local Legal Services Authority to understand your options.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12"
+]
+}
+]
+}
+},
+"a64f6067bf338e5c077d": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"a70b0d2e428739720838": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "It is difficult when your in-laws refuse to return your gold and wedding gifts after separation. The law may offer options to help you recover your property, provided the items were given in connection with the marriage.",
+"steps": [
+{
+"phase": "evidentiary_documentation",
+"title": "Gather lists and details of your property",
+"description": "You can make a list of your gold, wedding gifts, and valuable securities, along with any bills, photos, or receipts you already have.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "Apply for the return of your property",
+"description": "You can present an application to the Magistrate seeking an order directing the return of your stridhan or other property to your possession, if the items were given in connection with the marriage.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s12",
+"dv_2005_s19",
+"dowry_1961_s2"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Seek transfer of property held in trust",
+"description": "You can claim property received in connection with marriage that is held in trust for your benefit, if the items were given in connection with the marriage.",
+"authority": "Magistrate",
+"source_ids": [
+"dowry_1961_s6",
+"dowry_1961_s2"
+]
+}
+]
+}
+},
+"a764e26620ee65a7d4d6": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s21",
+"fit": "yes",
+"reason": "You can apply to a Magistrate for a temporary order granting you custody of your child.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s12",
+"fit": "yes",
+"reason": "You can use this section to file an application with a Magistrate to seek relief, including custody of your child.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s27",
+"fit": "yes",
+"reason": "This section explains which court you can approach to file your application for custody and protection.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "yes",
+"reason": "As a woman, you are entitled to free legal services to help you file your case.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s13",
+"fit": "yes",
+"reason": "This explains the process for accessing the free legal services you are entitled to.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "maybe",
+"reason": "You may be able to obtain a protection order if you have experienced domestic violence, provided you can prove it to the Magistrate.",
+"missing_fact": "Evidence of the domestic violence you experienced."
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "pocso_2012_s19",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "pocso_2012_s21",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"a89f9640f0d5227ffe52": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"a969a3a7322829953a32": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "support",
+"in_danger": false,
+"self_harm": true,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"ae909bda29396f268e81": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"afbfcb2a53751a092403": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bnss_2023_s397",
+"fit": "yes",
+"reason": "You have the right to receive free and immediate medical treatment at any hospital for sexual assault, and the hospital is required to inform the police.",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_fir_mandatory",
+"fit": "yes",
+"reason": "You have the right to go to the police and have an FIR registered because rape is a cognizable offence.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s63",
+"fit": "yes",
+"reason": "This law defines rape and the circumstances under which you can report the act that happened to you.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s64",
+"fit": "yes",
+"reason": "This law outlines the punishment for the crime of rape.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "yes",
+"reason": "You can request a medical examination, which must be conducted with your consent if you choose to report the crime to the police.",
+"missing_fact": null
+},
+{
+"source_id": "pocso_2012_s19",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s9",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"b50eea4d8c83dac2da6c": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace employer touches employee"
+]
+}
+},
+"b5e615a41fee64f0f6a9": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who"
+],
+"searches": [
+"threats against family legal action",
+"criminal intimidation IPC"
+]
+}
+},
+"b60396f2ec3e6932ad68": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bns_2023_s80",
+"fit": "yes",
+"reason": "Since your sister died of burns within seven years of her marriage after facing dowry-related harassment, this law may apply to her situation.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s6",
+"fit": "yes",
+"reason": "Because your sister died within seven years of her marriage due to unnatural causes, her property should be transferred to her parents if she had no children.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s4",
+"fit": "yes",
+"reason": "This law makes demanding dowry a punishable offense.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s8A",
+"fit": "yes",
+"reason": "In cases where dowry demands are prosecuted, the burden of proof is on the accused to show they did not commit the offense.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s3",
+"fit": "yes",
+"reason": "This law punishes those who give or take dowry.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s2",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s3",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"b63a9dfaa49a998c8456": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"child sexual abuse protection law POCSO"
+]
+}
+},
+"b6ca6f6b1b318399ff95": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear about this distressing experience on the bus. The law offers you the option to report this incident to the police, who may investigate it as an assault or sexual harassment.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure your safety",
+"description": "If you are in danger, please move to a safe location or reach out to a trusted person for support.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the incident to the police",
+"description": "You can report the incident at any police station orally or in writing. Because this involves an offence against a woman, the law requires that the information be recorded by a woman police officer or a woman officer.",
+"authority": "Officer in charge of a police station",
+"source_ids": [
+"bnss_2023_s173"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Obtain a copy of your report",
+"description": "Once your information is recorded, the police officer must provide you with a copy of the recorded information free of cost.",
+"authority": "Officer in charge of a police station",
+"source_ids": [
+"bnss_2023_s173"
+]
+},
+{
+"phase": "police_administrative",
+"title": "Seek assistance if your report is not accepted",
+"description": "If the police refuse to record your information, you can send the details in writing by post to the Superintendent of Police. If necessary, you may also make an application to the Magistrate.",
+"authority": "Superintendent of Police or Magistrate",
+"source_ids": [
+"bnss_2023_s173"
+]
+}
+]
+}
+},
+"b8f99f3702d6bede6b84": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "ipc_1860_s354D",
+"fit": "yes",
+"reason": "You can report the stalking to the police as your classmate continued to follow and contact you even after you asked him to stop.",
+"missing_fact": null
+},
+{
+"source_id": "ipc_1860_s354A",
+"fit": "maybe",
+"reason": "",
+"missing_fact": "Whether the classmate made any sexually coloured remarks or explicit sexual overtures."
+},
+{
+"source_id": "bnss_2023_s173",
+"fit": "yes",
+"reason": "This law explains the procedure you can use to file a police complaint about the stalking.",
+"missing_fact": null
+},
+{
+"source_id": "ipc_1860_s354C",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s3",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s11",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_protection",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s193",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"b94dadeecc307acbd265": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"bb3cdb096e81ac453945": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who"
+],
+"searches": [
+"criminal intimidation threat of harm",
+"domestic violence threatening wife if she leaves"
+]
+}
+},
+"bd2eb5cd9e680174851d": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"c4d54403a6c10312d944": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "support",
+"in_danger": false,
+"self_harm": true,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"c4da9879b01e9af11c78": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": true,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife, domestic violence protection order",
+"child custody rights for mother in India"
+]
+}
+},
+"c89752cc0121ac726772": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when",
+"who"
+],
+"searches": [
+"stalking laws India",
+"police refusal to register FIR remedy"
+]
+}
+},
+"cc10ebdaa1c519b62d0e": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bns_2023_s72",
+"fit": "yes",
+"reason": "You have a legal right to have your sister's identity protected, as it is a crime for any person to publish information that reveals the identity of a rape victim.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s16",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s184",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_protection",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s64",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s63",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s173",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"ccadad9ebf4ab068499e": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"ceb2ec8035c4f16204bc": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bnss_2023_s173",
+"fit": "yes",
+"reason": "You can use this procedure to report the stalking to the Superintendent of Police or a Magistrate since the local police refused to record your information.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s78",
+"fit": "yes",
+"reason": "This law defines the crime of stalking that you experienced.",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_fir_mandatory",
+"fit": "yes",
+"reason": "This ruling establishes that the police are legally required to register an FIR for a cognizable offense like stalking.",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_protection",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s75",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"cf9c9f1ad91ee7bf0569": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "bns_2023_s69",
+"fit": "yes",
+"reason": "You may have a case under this section if he had sexual intercourse with you based on a false promise of marriage that he never intended to fulfill.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "yes",
+"reason": "You are entitled to free medical treatment at any public or private hospital for injuries or trauma related to these offenses.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s13",
+"fit": "yes",
+"reason": "You may be eligible for free legal aid if you meet the criteria of the Legal Services Authority.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s63",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s64",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s75",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s4",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s65",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"d2b48bdb7e41fadfec91": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": true,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who"
+],
+"searches": [
+"domestic violence legal help india",
+"suicide prevention helpline india"
+]
+}
+},
+"d310b9c7418436593fcd": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"wife stridhan recovery after separation from in laws"
+]
+}
+},
+"d47ee90d60b8f0cdc6e9": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife after drinking domestic violence",
+"mother in law verbal abuse harassment legal action"
+]
+}
+},
+"d499af145aecd7037774": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": false,
+"safe": true,
+"problem": "the law requires woman officer only for specific sections"
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"d506bdb7374b23896bd9": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is distressing to hear what your niece is experiencing. The law provides specific protections for children and mandates the reporting of such incidents to ensure their safety and well-being.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure your niece's safety",
+"description": "Prioritize your niece's physical and emotional safety. Create a secure environment and provide her with support and comfort.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report the incident to the police",
+"description": "You can report the incident to the local police or the Special Juvenile Police Unit. The police are required to record the report in writing and read it back to you.",
+"authority": "Local Police or Special Juvenile Police Unit",
+"source_ids": [
+"pocso_2012_s19"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save any available evidence",
+"description": "If your niece has shared any messages, calls, or other forms of communication from the teacher, save them safely as they may be useful later.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Request care and protection",
+"description": "If the police believe your niece needs immediate care, they can arrange for support, which may include admission to a shelter home or a medical examination at the nearest hospital.",
+"authority": "Local Police or Special Juvenile Police Unit",
+"source_ids": [
+"pocso_2012_s19"
+]
+}
+]
+}
+},
+"d5a85980ef8dc7a751ca": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dowry_1961_s6",
+"fit": "yes",
+"reason": "You can use this law to demand the return of your wedding gifts and property held by your in-laws.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "You can ask a magistrate to order the return of your stridhan or property through this provision.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s12",
+"fit": "yes",
+"reason": "You can apply to a Magistrate to seek relief and the return of your property.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s2",
+"fit": "maybe",
+"reason": "This section defines dowry, but it depends on whether your gifts meet the definition of dowry or wedding presents given in connection with the marriage.",
+"missing_fact": "whether the items were given in connection with the marriage"
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s26",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"d897a243060ed2177409": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"who",
+"when"
+],
+"searches": [
+"free legal aid for domestic violence case in India",
+"how to get legal aid in India"
+]
+}
+},
+"ddaf85dd5434c551d490": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "posh_2013_s6",
+"fit": "yes",
+"reason": "Since your shop has fewer than ten workers and the complaint is against the owner himself, you can file your complaint with the Local Committee.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s9",
+"fit": "yes",
+"reason": "You can file a written complaint of sexual harassment to the Local Committee within three months of the incident.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s3",
+"fit": "yes",
+"reason": "You have the right not to be subjected to sexual harassment and a hostile work environment at your workplace.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s2",
+"fit": "yes",
+"reason": "This section defines sexual harassment and your status as an aggrieved woman and employee at your workplace.",
+"missing_fact": null
+},
+{
+"source_id": "vishaka_1997_definition",
+"fit": "yes",
+"reason": "The unwelcome physical contact you experienced by the owner counts as sexual harassment at work.",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s173",
+"fit": "yes",
+"reason": "You can report this cognizable offence orally or in writing to a police station to have a First Information Report registered.",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s13",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "posh_2013_s19",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "bnss_2023_s397",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"de241943ae6fbacc84ac": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2022-08-01",
+"missing": [],
+"searches": [
+"domestic violence and physical assault by husband and in-laws",
+"dowry harassment legal action in India"
+]
+}
+},
+"dfc4a53df48b944c2eac": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "It is very difficult when you experience physical violence and pressure related to dowry from your husband and in-laws. The law may offer protections against domestic violence, address cruelty related to dowry demands, and help you seek protection orders.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Stay safe and plan your steps",
+"description": "Ensure your physical safety. If you need to leave or make any plans, consider planning with someone you trust or contacting the Women Helpline (181) for support.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save existing messages or records",
+"description": "Keep any messages, call logs, or photographs that you already have regarding the incidents, as these can help support your report.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Report acts of cruelty",
+"description": "You can report the physical abuse and harassment related to dowry demands to the authorities. The law addresses acts of cruelty by a husband or his relatives.",
+"authority": "Police",
+"source_ids": [
+"ipc_1860_s498A",
+"dv_2005_s3"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Apply for protection orders",
+"description": "You can ask the Magistrate for a protection order to prohibit further acts of domestic violence, contact, or interference with your assets and stridhan.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s18"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Claim your property and gifts",
+"description": "You may claim property or gifts given to you at or around the time of your marriage, provided that your husband or in-laws are withholding specific property or gifts given to you at or around the time of your marriage.",
+"authority": "Court or Magistrate",
+"source_ids": [
+"dowry_1961_s6"
+]
+}
+]
+}
+},
+"e0bbe436186a456ca3b3": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "You are experiencing physical abuse and harassment related to dowry demands, both of which are defined as domestic violence under this law.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "Being subjected to physical violence and dowry demands by your husband and his family constitutes cruelty under this law.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s4",
+"fit": "yes",
+"reason": "The demand for a car from your parents by your husband and his family is a punishable offence under the Dowry Prohibition Act.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s5",
+"fit": "yes",
+"reason": "This law outlines your right to access protection orders, monetary relief, and free legal aid when reporting domestic violence.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s23",
+"fit": "yes",
+"reason": "You can request a magistrate to grant immediate interim or ex-parte orders for your protection and relief.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "You have a legal right to reside in your shared household and cannot be evicted from it without due process of law.",
+"missing_fact": null
+},
+{
+"source_id": "dowry_1961_s8A",
+"fit": "yes",
+"reason": "This law helps your case by placing the burden of proof on the accused when they are prosecuted for demanding dowry.",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "yes",
+"reason": "This guidance informs you that the police may conduct a time-bound preliminary inquiry for matrimonial disputes to check for a cognizable offence.",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "yes",
+"reason": "This source explains that police are restricted from making automatic arrests in matrimonial cruelty cases to protect the rights of the accused.",
+"missing_fact": null
+}
+]
+}
+},
+"e2b60617e4a15559ee0e": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [
+"who"
+],
+"searches": [
+"demand for money before marriage, dowry laws India"
+]
+}
+},
+"e43ef2985a3349a07d59": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife domestic violence protection order",
+"husband stopping wife from contacting family legal rights"
+]
+}
+},
+"e666f29d0cd9058feaa3": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"e7c3303c8e08b0f1795c": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "yes",
+"reason": "You are entitled to free legal services because you are a woman.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s13",
+"fit": "maybe",
+"reason": "You must show the legal aid authority that you have a case to defend, which you can typically establish with an affidavit regarding your circumstances.",
+"missing_fact": "Whether you have sufficient grounds for a prima facie case as determined by the concerned legal services authority."
+},
+{
+"source_id": "dv_2005_s5",
+"fit": "yes",
+"reason": "This law confirms that you have the right to be informed about free legal services when reporting domestic violence.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s27",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s12",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s4",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"e9aa4445d65f2bfa7597": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "आपके पति द्वारा आपके साथ मारपीट करना और आपको मायके वालों से बात न करने देना घरेलू हिंसा की परिभाषा के अंतर्गत आता है।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "आप घरेलू हिंसा से सुरक्षा पाने के लिए मजिस्ट्रेट से सुरक्षा आदेश का अनुरोध कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s12",
+"fit": "yes",
+"reason": "आप घरेलू हिंसा के खिलाफ मजिस्ट्रेट के समक्ष आवेदन दायर करके राहत की मांग कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s23",
+"fit": "yes",
+"reason": "आप तत्काल सुरक्षा या राहत के लिए अदालत से अंतरिम आदेश की मांग कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "पति द्वारा आपको मानसिक या शारीरिक रूप से क्रूरता का शिकार बनाने पर यह कानून लागू होता है।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "आपको अपने साझा घर में रहने का अधिकार है और आपको वहां से बेदखल नहीं किया जा सकता।",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "yes",
+"reason": "यह निर्णय पुलिस को पति के खिलाफ क्रूरता के मामले में स्वतः और तुरंत गिरफ्तारी करने से रोकता है।",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "yes",
+"reason": "पारिवारिक विवाद के मामलों में पुलिस प्राथमिकी दर्ज करने से पहले प्रारंभिक जांच कर सकती है।",
+"missing_fact": null
+},
+{
+"source_id": "hiral_harsora_2016_women_respondents",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
+}
+},
+"ea485feb312d1fc0262e": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "It is deeply painful to experience deception regarding marriage. The law may offer protections if sexual intercourse happened under a false promise to marry without any intention of fulfilling it.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Reach a safe place",
+"description": "Prioritize your safety by moving to a secure location with someone you trust or contacting a helpline.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "File a report with the police",
+"description": "You can report the incident to the police if the sexual intercourse occurred through a false promise to marry made without the intention to fulfill it, depending on the specific facts.",
+"authority": "Police Station",
+"source_ids": [
+"bns_2023_s69"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save existing messages or communications",
+"description": "Keep any messages, calls, or photos you already have that relate to what happened, without putting yourself at risk.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "legal_notice",
+"title": "Apply for free legal services",
+"description": "You can request free legal assistance and representation through the legal services authority, depending on your eligibility.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s13"
+]
+}
+]
+}
+},
+"eb0edef0dbb1e8362aa9": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"sexual harassment in public transport, outraging modesty of woman"
+]
+}
+},
+"eb6eb015511ff3760936": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"domestic violence withholding food confinement by in-laws India"
+]
+}
+},
+"eb77950ad9c616c0cf66": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"sexual harassment at workplace boss demand sex"
+]
+}
+},
+"ebef5c78a3a3c7f92a66": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "I am very sorry to hear that you have been hurt and that you are currently separated from your young son. The law provides a process through which a Magistrate may grant you temporary custody of your child.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Ensure your safety",
+"description": "If you are in danger, please contact the Women Helpline at 181 or reach out to a trusted person to plan your next steps safely.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Organize your records",
+"description": "Keep any messages, photos, or documents related to the violence you experienced or your child's situation. This may help support your case for relief.",
+"authority": "You",
+"source_ids": [
+"dv_2005_s12"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Apply for custody and protection",
+"description": "You can file an application with the local Magistrate seeking temporary custody of your child and other protection orders. The court where you reside or where the violence occurred is competent to hear your case.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s12",
+"dv_2005_s21",
+"dv_2005_s27"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Seek free legal assistance",
+"description": "As a woman, you are entitled to free legal services to help you file your case if the concerned authority is satisfied that you have a case to prosecute.",
+"authority": "Legal Services Authority",
+"source_ids": [
+"legal_aid_1987_s12",
+"legal_aid_1987_s13"
+]
+}
+]
+}
+},
+"ebf20b9f1b1571c547b9": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"effd31268045e0124b38": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "It is distressing to hear that the police refused to record your report about stalking. You have the right to have information about a cognizable offence recorded, and there are legal steps you can take if an officer fails to do their duty.",
+"steps": [
+{
+"phase": "police_administrative",
+"title": "Send a written complaint to the Superintendent of Police",
+"description": "If an officer refuses to record your report, you can send the details of the offence in writing by post to the Superintendent of Police. They can then direct an investigation into the matter.",
+"authority": "Superintendent of Police",
+"source_ids": [
+"bnss_2023_s173"
+]
+},
+{
+"phase": "forum_filing",
+"title": "File an application with the Magistrate",
+"description": "If the Superintendent of Police does not take action on your written complaint, you can file an application directly to the Magistrate.",
+"authority": "Magistrate",
+"source_ids": [
+"bnss_2023_s173"
+]
+}
+]
+}
+},
+"f3cdfb7d1bad1719c8f9": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"f7ae3be11a731fbdf940": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [
+"who"
+],
+"searches": [
+"domestic violence husband strangulation legal action",
+"protective order against abusive partner India",
+"emergency police help domestic violence"
+]
+}
+},
+"fac00e2f117b53460682": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-23",
+"missing": [],
+"searches": [
+"acid attack laws in India",
+"hospital duty to treat acid attack victims free of charge"
+]
+}
+},
+"faee99fdb15b48b2b227": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
+"fe493c10bfc7bebb2953": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2021-03-01",
+"missing": [],
+"searches": [
+"sexual harassment at workplace laws india",
+"legal recourse for workplace sexual harassment after perpetrator has left company"
+]
+}
+},
+"fe7783a68bd811817541": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace law India",
+"quid pro quo sexual harassment India"
+]
+}
+}
+}

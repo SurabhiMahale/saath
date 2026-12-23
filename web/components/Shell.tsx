@@ -17,10 +17,10 @@ const ModeContext = createContext<Mode>({ offline: false, setOffline: () => {}, 
 export const useMode = () => useContext(ModeContext);
 
 const PAGES = [
-  { href: "/", name: "Get help", icon: MessageCircleHeart },
-  { href: "/support", name: "Find support", icon: HeartHandshake },
-  { href: "/how-it-works", name: "How it works", icon: Sparkles },
-  { href: "/results", name: "Results", icon: BarChart3 },
+  { href: "/", name: "Get help", icon: MessageCircleHeart, project: false },
+  { href: "/support", name: "Find support", icon: HeartHandshake, project: false },
+  { href: "/how-it-works", name: "How it works", icon: Sparkles, project: true },
+  { href: "/results", name: "Results", icon: BarChart3, project: true },
 ];
 
 export default function Shell({ children }: { children: ReactNode }) {
@@ -37,8 +37,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   const mode = { offline: chosen || status === "no-key", setOffline: setChosen, status };
-  const links = (mobile: boolean) =>
-    PAGES.map(({ href, name, icon: Icon }) => {
+  const links = (mobile: boolean, project?: boolean) =>
+    PAGES.filter((p) => project === undefined || p.project === project).map(({ href, name, icon: Icon }) => {
       const here = path === href;
       return (
         <Link key={href} href={href} aria-current={here ? "page" : undefined}
@@ -56,12 +56,15 @@ export default function Shell({ children }: { children: ReactNode }) {
     <ModeContext value={mode}><ChatProvider>
       <MotionConfig reducedMotion="user">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-card focus:p-3">Skip to content</a>
-        <div className="mx-auto flex max-w-6xl">
-          <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r p-5 lg:flex">
-            <Brand />
-            <nav aria-label="Main" className="grid gap-1">{links(false)}</nav>
+        <div className="flex">
+          <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-card p-4 lg:flex">
+            <div className="px-1 pt-1"><Brand /></div>
+            <nav aria-label="Main" className="grid gap-1">{links(false, false)}</nav>
             <ChatList />
-            <div className="mt-auto grid gap-4"><StatusCard /><p className="text-xs text-soft">Legal information, not legal advice. Demo with invented stories only.</p></div>
+            <div className="mt-auto grid gap-4">
+              <nav aria-label="About this project" className="grid gap-1 border-t pt-4"><p className="px-4 pb-1 text-xs font-semibold text-soft">About this project</p>{links(false, true)}</nav>
+              <StatusCard /><p className="px-1 text-xs text-soft">Legal information, not legal advice. Demo with invented stories only.</p>
+            </div>
           </aside>
           <div className="min-w-0 flex-1 overflow-x-clip pb-24 lg:pb-8">
             <header className="sticky top-0 z-20 flex items-center gap-1 border-b bg-page/90 px-3 sm:gap-2 py-2.5 backdrop-blur sm:px-8">
@@ -76,8 +79,8 @@ export default function Shell({ children }: { children: ReactNode }) {
               </p>
               <div className="flex items-center gap-1 lg:ml-auto"><ThemeButton /><Leave /></div>
             </header>
-            <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">{path === "/" && <PhoneChats />}{children}</main>
-            <footer className="mx-auto max-w-3xl px-4 text-xs text-soft sm:px-8">
+            <main id="main" className="mx-auto max-w-[52rem] px-4 py-6 sm:px-8 sm:py-10">{path === "/" && <PhoneChats />}{children}</main>
+            <footer className="mx-auto max-w-[52rem] px-4 text-xs text-soft sm:px-8">
               <div className="mb-6 lg:hidden"><StatusCard /></div>
               <p>Free lawyer: call <a className="underline" href="tel:15100">15100</a> (NALSA legal aid). “Quick exit” deletes your chats here and opens Google, but can’t clear your browser history. Use a private window, or a device only you can open.</p>
             </footer>
@@ -121,7 +124,7 @@ function StatusCard() {
     : status === "checking" ? [Wifi, "Connecting", "One moment."] as const
     : [Wifi, "AI connected", "Answers are written for your story."] as const;
   return (
-    <div className="rounded-3xl border bg-card p-4 text-sm">
+    <div className="rounded-3xl border bg-page p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><Icon aria-hidden className={cn("size-4", status === "ai" && !offline ? "text-good" : "text-rose")} />{title}</p>
       <p className="mt-1 text-xs text-soft">{text}</p>
       {status === "ai" && (

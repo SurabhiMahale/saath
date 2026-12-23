@@ -5,15 +5,17 @@ really supports each step. Bad steps are removed.
 """
 
 import re
+from datetime import date
 
 from pydantic import BaseModel
 
 from app.config import get_settings
+from app.guardrails.limits import lengths, remove_unproven
 from app.guardrails.risky import SAFETY_RULES
 from app.llm import ask
 from app.planner import Kept, Plan, PlanStep
 from app.rag_baseline import format_source
-from app.schema import LegalProvision, Phase
+from app.schema import Deadline, LegalProvision, Phase
 
 NO_LAW_NEEDED = {Phase.IMMEDIATE_ACTION, Phase.EVIDENCE}
 
@@ -58,7 +60,7 @@ def section_numbers(kept: Kept) -> set[str]:
 def clean(plan: Plan, kept: Kept, phones: set[str]) -> tuple[Plan, list[str]]:
     """Remove invented ids and bad steps, by code only."""
     ids, sections = {c.source.doc_id for c, _ in kept}, section_numbers(kept)
-    problems = [f"The summary {p}" for p in text_problems(plan.summary, sections, phones)]
+    problems = [f"The summary {p}" for p in text_problems(plan.summary, sections, phones) + ([] if plan.summary else ["is empty"])]
     steps: list[PlanStep] = []
     for step in plan.steps:
         real = [i for i in dict.fromkeys(step.source_ids) if i in ids]
@@ -72,6 +74,33 @@ def clean(plan: Plan, kept: Kept, phones: set[str]) -> tuple[Plan, list[str]]:
         else:
             steps.append(step.model_copy(update={"source_ids": real}))
     return Plan(summary=plan.summary, steps=steps), problems
+
+
+def drop_time_limits(
+    plan: Plan, kept: Kept, deadlines: dict[str, Deadline], known: set[date], today: date
+) -> tuple[Plan, Kept, list[str]]:
+    """Remove every sentence with a time limit that isn't in the checked table for the laws it cites. A wrong date can cost her the case.
+    Returns the plan, the laws with their reasons cleaned too, and what was removed."""
+    removed: list[str] = []
+
+    def cut(text: str, ids: set[str]) -> str:
+        proven = {x for d in deadlines.values() if ids & set(d.applies_to) for x in lengths(f"{d.amount} {d.unit}")}
+        text, found = remove_unproven(text, proven, known, today)
+        removed.extend(found)
+        return text
+
+    steps = []
+    for s in plan.steps:
+        ids = set(s.source_ids)
+        s = s.model_copy(update={"title": cut(s.title, ids), "description": cut(s.description, ids)})
+        if s.title and s.description:
+            steps.append(s)
+    plan = Plan(summary=cut(plan.summary, {c.source.doc_id for c, _ in kept}), steps=steps)
+    kept = [
+        (c, v.model_copy(update={"reason": cut(v.reason, {v.source_id}), "missing_fact": v.missing_fact and cut(v.missing_fact, {v.source_id})}))
+        for c, v in kept
+    ]
+    return plan, kept, removed
 
 
 class StepCheck(BaseModel):
