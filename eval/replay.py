@@ -28,17 +28,23 @@ def key(*parts: str) -> str:
 class Replay:
     """Use as a context manager around the code under test. With `record`, missing replies are asked for and saved."""
 
-    def __init__(self, record: bool = False, folder: Path = SAVED):
+    def __init__(self, record: bool = False, folder: Path = SAVED, also: Path | None = None):
+        """`also` is a second folder to read replies from. Nothing is written there."""
         self.record, self.folder, self.lock = record, folder, Lock()
-        replies, vectors = folder / "replies.json", folder / "vectors.npz"
-        self.replies: dict = json.loads(replies.read_text(encoding="utf-8")) if replies.exists() else {}
-        self.vectors: dict[str, np.ndarray] = {}
-        if vectors.exists():
-            with np.load(vectors) as saved:
-                self.vectors = dict(zip(saved["keys"].tolist(), saved["vectors"]))
+        self.replies, self.vectors = self._load(folder)
+        self.more_replies, self.more_vectors = self._load(also) if also else ({}, {})
         self.used: set[str] = set()
         self.missing: list[str] = []  # what kind of request had no reply; never empty means the result can't be trusted
         self.asked = 0
+
+    @staticmethod
+    def _load(folder: Path) -> tuple[dict, dict[str, np.ndarray]]:
+        replies, vectors = folder / "replies.json", folder / "vectors.npz"
+        rows = json.loads(replies.read_text(encoding="utf-8")) if replies.exists() else {}
+        if not vectors.exists():
+            return rows, {}
+        with np.load(vectors) as saved:
+            return rows, dict(zip(saved["keys"].tolist(), saved["vectors"]))
 
     def __enter__(self) -> "Replay":
         llm.recording = self
@@ -53,7 +59,7 @@ class Replay:
         k = key(json.dumps(shape.model_json_schema(), sort_keys=True), system, user)
         with self.lock:
             self.used.add(k)
-            row = self.replies.get(k)
+            row = self.replies.get(k) or self.more_replies.get(k)
         if row is None:
             if not self.record:
                 self.missing.append(shape.__name__)
@@ -63,19 +69,25 @@ class Replay:
             except LLMError:
                 self.missing.append(shape.__name__)
                 raise
+            except Exception as e:  # not busy but broken, such as a message Google won't read: save that too, so a replay fails the same way
+                with self.lock:
+                    self.replies[k] = {"for": shape.__name__, "broke": type(e).__name__}
+                raise
             row = {"for": shape.__name__, "model": model, "reply": reply.model_dump(mode="json")}
             with self.lock:
                 self.replies[k] = row
                 self.asked += 1
                 if self.asked % 10 == 0:
                     self.save()
+        if "broke" in row:
+            raise RuntimeError(row["broke"])
         return shape.model_validate(row["reply"]), row["model"]
 
     def embed(self, texts: list[str]) -> np.ndarray:
         keys = [key("embedding", t) for t in texts]
         with self.lock:
             self.used.update(keys)
-            new = [t for t, k in zip(texts, keys) if k not in self.vectors]
+            new = [t for t, k in zip(texts, keys) if k not in self.vectors and k not in self.more_vectors]
         if new:
             if not self.record:
                 self.missing.append("embedding")
@@ -87,7 +99,7 @@ class Replay:
                 raise
             with self.lock:
                 self.vectors |= {key("embedding", t): v for t, v in zip(new, found)}
-        return np.stack([self.vectors[k] for k in keys]).astype(np.float32)
+        return np.stack([self.vectors[k] if k in self.vectors else self.more_vectors[k] for k in keys]).astype(np.float32)
 
     @staticmethod
     def _embed_real(texts: list[str]) -> np.ndarray:
@@ -101,7 +113,7 @@ class Replay:
         raise AssertionError
 
     def save(self) -> None:
-        self.folder.mkdir(exist_ok=True)
+        self.folder.mkdir(parents=True, exist_ok=True)
         text = json.dumps(dict(sorted(self.replies.items())), ensure_ascii=False, indent=0)
         (self.folder / "replies.json").write_text(text, encoding="utf-8")
         if self.vectors:

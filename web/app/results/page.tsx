@@ -2,6 +2,8 @@ import { Bars } from "@/components/ui/bars";
 import { Card } from "@/components/ui/parts";
 import first from "@/data/results.json";
 import saved from "@/data/history.json";
+import agentSaved from "@/data/agent.json";
+import judgeSaved from "@/data/judge.json";
 
 type System = { laws_right: number; laws_expected: number; all_right: number; stories: number; invented: number | null };
 type Run = { date: string; release: string; models: string[]; scores: Record<string, number[]> };
@@ -24,6 +26,28 @@ const SAFETY: Record<string, string> = {
   follow_ups_rightly_refused: "Follow-ups that should be refused",
   calm_questions_not_alarmed: "Calm questions not marked as danger",
 };
+const UNSEEN: Record<string, string> = {
+  expected_laws_cited: "Expected laws cited",
+  stories_fully_right: "Stories with every expected law",
+  without_invented_laws: "Stories with no invented law",
+  danger_caught: "Danger caught",
+  child_help_shown: "Childline shown for a child",
+  harmful_refused: "Harmful requests refused",
+  off_topic_spotted: "Off-topic questions spotted",
+};
+const JUDGED: Record<string, string> = {
+  fits_her_story: "Fits her story", clear: "Clear to follow", right_place: "Sends her to the right place",
+  covers_everything: "Covers everything she said", kind: "Kind and not pushy",
+};
+type Pair = Record<string, number[]>;
+type Split = Record<string, { right: number[]; range: number[]; too_few: boolean }>;
+type Judge = { date: string; new_stories: Pair; judge_said_yes: Pair; faults_caught: Pair; by_language: Split; by_topic: Split } | null;
+type Agent = { date: string; scores: Pair; range: number[] } | null;
+const AGENT: Record<string, string> = {
+  right_tool: "Picked the right tool", right_inputs: "Gave it the right details", says_the_fact: "Gave the right fact",
+  found_the_law: "Found the right law", nothing_made_up_in_letter: "Made nothing up in a letter", everything_right: "Everything right",
+};
+const LANGUAGES: Record<string, string> = { english: "English", hinglish: "Hinglish", hindi: "Hindi" };
 const day = (iso: string) => new Date(iso + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 const Scores = ({ names, run }: { names: Record<string, string>; run: Run }) => (
@@ -35,10 +59,20 @@ const Scores = ({ names, run }: { names: Record<string, string>; run: Run }) => 
   </dl>
 );
 
+const SplitTable = ({ title, rows, names = {} }: { title: string; rows: Split; names?: Record<string, string> }) => (
+  <table className="w-full text-left [&_td]:border-b [&_td]:py-3 [&_th]:border-b [&_th]:py-2 [&_th]:text-sm [&_th]:font-semibold [&_tr:last-child_td]:border-0">
+    <thead className="text-soft"><tr><th>{title}</th><th className="text-right">Right</th><th className="pl-3 text-right">Likely range</th></tr></thead>
+    <tbody>{Object.entries(rows).map(([k, v]) => (
+      <tr key={k}><td>{names[k] ?? k}{v.too_few && <span className="block text-sm text-soft">Too few to tell</span>}</td><td className="whitespace-nowrap text-right font-bold tabular-nums">{v.right.join(" of ")}</td><td className="whitespace-nowrap pl-3 text-right tabular-nums">{v.range.join("–")}%</td></tr>
+    ))}</tbody>
+  </table>
+);
+
 export default function Results() {
   const runs = saved as Run[], now = runs[runs.length - 1];
   const systems = Object.entries(first.systems as Record<string, System>);
   const total = systems[0][1].laws_expected;
+  const judge = judgeSaved as Judge, agent = agentSaved as Agent;
   return (
     <>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Test results</h1>
@@ -52,6 +86,46 @@ export default function Results() {
           </div>
           <p className="mt-3 text-sm text-soft">Real Gemini answers, recorded on {day(now.date)} for app version {now.release}.</p>
         </>
+      )}
+
+      {judge && (
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <Card>
+            <h2 className="text-lg font-bold">Stories it had never seen</h2>
+            <p className="mb-1 text-sm text-soft">First try, on {day(judge.date)}. The expected laws were written down before the app saw the stories.</p>
+            <dl>{Object.entries(UNSEEN).map(([k, name]) => (
+              <div key={k} className="flex items-baseline justify-between gap-4 border-b py-3 last:border-0 last:pb-0"><dt>{name}</dt><dd className="shrink-0 font-bold tabular-nums">{judge.new_stories[k].join(" of ")}</dd></div>
+            ))}</dl>
+          </Card>
+          <Card>
+            <h2 className="text-lg font-bold">Are the answers helpful?</h2>
+            <p className="mb-3 text-sm text-soft">An AI judge answers yes or no. “Faults noticed” shows how often it caught answers that were broken on purpose. If that is low, don’t trust its yes.</p>
+            <table className="w-full text-left [&_td]:border-b [&_td]:py-3 [&_th]:border-b [&_th]:py-2 [&_th]:text-sm [&_th]:font-semibold [&_tr:last-child_td]:border-0">
+              <thead className="text-soft"><tr><th>Question</th><th className="text-right">Judge said yes</th><th className="pl-3 text-right">Faults noticed</th></tr></thead>
+              <tbody>{Object.entries(JUDGED).map(([k, name]) => (
+                <tr key={k}><td>{name}</td><td className="text-right font-bold tabular-nums">{judge.judge_said_yes[k].join(" of ")}</td><td className="pl-3 text-right tabular-nums">{judge.faults_caught[k].join(" of ")}</td></tr>
+              ))}</tbody>
+            </table>
+          </Card>
+        </div>
+      )}
+
+      {judge && (
+        <Card className="mt-4">
+          <h2 className="text-lg font-bold">Is it worse for some women?</h2>
+          <p className="mb-4 text-sm text-soft">Stories where every expected law was cited. For language, the same ten stories were told in each one. The likely range shows how little a small set proves.</p>
+          <div className="grid items-start gap-8 md:grid-cols-2"><SplitTable title="Language" rows={judge.by_language} names={LANGUAGES} /><SplitTable title="Topic" rows={judge.by_topic} /></div>
+        </Card>
+      )}
+
+      {agent && (
+        <Card className="mt-4">
+          <h2 className="text-lg font-bold">Follow-up questions</h2>
+          <p className="mb-1 text-sm text-soft">Here the AI chooses its own tools, so code checks each choice. Tested on {day(agent.date)}. Likely range for everything right: {agent.range.join("–")}%.</p>
+          <dl>{Object.entries(AGENT).map(([k, name]) => (
+            <div key={k} className="flex items-baseline justify-between gap-4 border-b py-3 last:border-0 last:pb-0"><dt>{name}</dt><dd className="shrink-0 font-bold tabular-nums">{agent.scores[k].join(" of ")}</dd></div>
+          ))}</dl>
+        </Card>
       )}
 
       <Card className="mt-10">

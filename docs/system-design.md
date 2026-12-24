@@ -126,6 +126,8 @@ Enforced by the prompt and a banned-phrase check in code.
 - Code and the understanding step both look for risky plans. Either one shows a fixed safety note, which also works offline.
 - The second AI check removes risky steps. Follow-up answers get their own check and one rewrite. If the check can't run, the fixed note is shown.
 - `eval/check_advice.py` prints answers to risky questions for a person to read. The AI judge alone isn't enough: it makes mistakes in both directions.
+- `eval/judge.py` scores stories the app has never seen, by language and topic, and asks an AI judge five yes/no questions. The judge caught 23 of 25 answers broken on purpose, but only 3 of 5 that belonged to another story.
+- `eval/check_agent.py` checks the follow-up agent's tool, inputs and facts by code: 21 of 22 right on the first try.
 
 ### 3.6 Main risks and how each is tested
 
@@ -142,6 +144,7 @@ Enforced by the prompt and a banned-phrase check in code.
 | Someone else opens her phone | Tab-only history, Quick exit | Browser check | Browser history remains |
 | Personal details sent to Google | Hidden by code first: fixed patterns, a list of common names, and the words around a name | Tests | On 20 new examples it hid 13 at first try. Unusual names, and addresses in small letters, can be missed |
 | AI down or slow | Backups, offline plans | Tests | Offline plans are general |
+| Gemini blocks a real report | None yet: she sees an error with 112, 181 and legal aid | `eval/judge.py` | **A child's report of abuse was blocked, and Childline wasn't shown** |
 
 ## 4. Data
 

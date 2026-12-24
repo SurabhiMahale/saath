@@ -1,0 +1,1511 @@
+{
+"0013f4adcc869a8c3483": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"how to write application to protection officer domestic violence",
+"evidence for domestic violence case in India"
+]
+}
+},
+"0052612a0773214cb72f": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "I have prepared the complaint to your workplace committee. It is ready for you to check and approve on screen. I cannot send or file it for you.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3vLf1QzhkTbCRQ/l//zXdymRXCYzkaaXtdkdzO4xyaIReBWmpGL2VNLzZ6UU+PUnif0NMenKEIOuuKoiL5+JlBbrwb1GSIUE/ReIqmcxPblhJ1WgjF245DBs98XNle68Hx2jO1dkuLta3JWQoxO6dS9S34vV/5D6MtDoLnWGs9IHXLc7SNmWUIgo9ygSu0+NWNHAS9y/gHl1F9QlaU="
+}
+}
+}
+},
+"0b7a141a6aea296dfcd3": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You have three months from the last incident to complain about workplace sexual harassment, and the committee can allow up to three more months if circumstances prevented an earlier complaint. \n\nI cannot file this complaint for you. If you need assistance, you can call free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3sMAuVGSULdsZnckPpUU5jFTfIfFT2MvGpy5GsrjW/HqcrxulHW1eaIkF1p0jvX/cYymToLcZYbBWYtZmx0F3/N67J5UELxoLVqjnjm2A0I3v6S4CFUjDx2awQEyAeHJSyqddEBNQikWfO7ftFKOIj7IwEO3DSD5ZeEpoBb7Qeif/MP4D/5Uyh9ikXZlM6j8gG2pfRvaZekHQqbug=="
+}
+}
+}
+},
+"0bd5748648f3013155ba": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "Under section 16 of the Sexual Harassment of Women at Workplace Act, 2013, the contents of your complaint, your identity and address, the identity of the respondent and witnesses, and the inquiry proceedings shall not be published, communicated, or made known to the public, press, or media in any manner. \n\nI am not able to confirm how the committee will handle your specific case. If you need further assistance, you can contact free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3ukKUgjJ2bSuVjHxhYlKRMKuETgOc51xgHbKdO7ZmREU0kFxEOY9Mesww0QNxTJOfLrrKPlvNptXe6M2jhBy5mVBdBYD9pNAn8yx+BGkkD1R9cqFcTfjicmz19R4EGB19uSCsc3lbFFAprp92ztQEv0ICwtBbtT49UB5G+0WEJTdJaboGp2eFYrZ+4598UBr59G7BS4uPpeO1RQSb6UeemML+XctlBp7l3WXMspfSA/"
+}
+}
+}
+},
+"0ebcdf4dbef068e5886f": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "I have drafted the letter to the Protection Officer based on what you shared. You can review the draft on the screen, fill in any missing details, and ensure all facts are correct before it is used. I cannot send or file this document for you. If you need help with the next steps, free legal aid is available at 15100. Please remember that leaving a dangerous situation can be a high-risk time, and you may want to plan this with someone you trust or by calling the Women Helpline at 181.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3t+kNOvGFl0k7tgvTDDGbeNPOVHNGjY+0kezagTDoQhPe5mopADKAWykDiOurzleRtbWgXmEllNGbiRrI2YuuorS3+mSoAKW4il7Wim1UNzGA35vE/BQiQceUuC/+NyhbqW3p2hEV3zrymS+vF5j096LtOxtoHq/Gci/3kqjBFXjMM4qJWdZEfZyz1iaDujKtIspYGi1SArrXSyffI80BDCv9As968WVjfThDgp8kXR"
+}
+}
+}
+},
+"1042c15715143475f991": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"170649963a6ac217daa8": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_12975244496003249886",
+"function": {
+"arguments": "{\"query\":\"confidentiality workplace sexual harassment committee identity disclosure\"}",
+"name": "search_law"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3vwN+4VuwE5D0LCu7Kqnc10ISfQqr7Zh/7FLgjNQr94+ev4MDaQSq7hPNVYhOA/QJNF1vM69pi5/zddctB1mEncheXFSMelD7cU/XlAZGj6MnAXoha0hZaakOZKnFrVXlyWWK7PdhM42F6AY29hk2d68JTOhPVvzI74jx1GOYxzoPLstE9KRLOGb8NEx2Ti9gVl2SI/phImfyE65Q=="
+}
+}
+}
+]
+}
+},
+"175d10b3d18f0045f15f": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_557083917545807562",
+"function": {
+"arguments": "{\"deadline_id\":\"dv_appeal\"}",
+"name": "calculate_deadline"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3tesPKHa4q3OaGcFuCCXwE9GgoR5W0USNd3entZRTJ2vySHLLEKGsqOLuiWLRtzZo7yKhlm6xHGjE6nVLqxmIzOihwd3nQJArnNHdtUe3hhIcESO1rsxTz2eYq/S2NJP3dCm/XqhMehxVgpPPSfYenPai9KpcDzmjT6ls8zWAy7050YhBKLyYS+qHoVGRjCFcLtMPXQRY3oTjVnmopVEHlYbabZX8e+ng84EYMc+bk="
+}
+}
+}
+]
+}
+},
+"181789f2e9fcbf3c0957": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace proof and time limit for complaint"
+]
+}
+},
+"1d108d86c6affa63ed9c": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"1f0c642c7f7abb951838": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_14950801747212924649",
+"function": {
+"arguments": "{\"topic\":\"workplace_harassment\"}",
+"name": "evidence_checklist"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3tZss2M6LcOFRs07QqpaMakilcohhxqe56M7ZtV2MwHuqC/tz1kBL5kwBPLyo3pbUXB42NDtLXmLhEj3E+FkpCbk1TKKLyZmAAOBpzqCk4/6KL68ZLOX69YqEuetfYWkh1gLABzF8/8e0WsKKLMGV9/xdb/TR/zcwCEFiOxPqinkWopdfcDzAAbcPXbOzsebgAoF59oaSANYNcaFno="
+}
+}
+}
+]
+}
+},
+"22039564d255863f9874": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"evidence of domestic violence india",
+"how to document domestic abuse for legal proof"
+]
+}
+},
+"236bf38b8b426f4fbe07": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "Under the Protection of Women from Domestic Violence Act, 2005, you have a right to reside in your shared household, regardless of whether you have a legal title to the property. The law states that you should not be evicted or excluded from the shared household, except in accordance with the procedure established by law. A Magistrate can issue a residence order to restrain someone from dispossessing you from the household if domestic violence is occurring. Please remember that your safety is the most important priority. If you feel you are in immediate danger or being forced to leave, you can contact the Women Helpline at 181 for support and planning. You can also contact free legal aid at 15100 for further assistance.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3vdnOSPZJYvHRw4yrU4mTqaPiMO5y6QFl4YWMOe6ajfR7uKc+vVQtCRkGwm5xSHMtN3KKaH0i2EHrs3Vv2vefOdDyipwovFAx+fSc4QfPHlZ7HzUhvp7HEEOwFt0+lXXoB3lW7lC0aF+ZtMqlysD2tndFbWcuRtmwqcyEX/Nj/fudw9Zi3sPJky66zUwIbbhrfne4WHm+35ptnSXpUiVUhgaUWu+4hL8AzwsF8jbO0H"
+}
+}
+}
+},
+"31fea3ffc6db10fa98e4": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"how to apply for free legal aid in India",
+"legal aid services for domestic violence victims"
+]
+}
+},
+"374fd2542d8952d9940f": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_15851680670503763",
+"function": {
+"arguments": "{\"deadline_id\":\"offence_up_to_3_years\"}",
+"name": "calculate_deadline"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3vItwXIFwu5gorQzCBRGBIefGreE990dc1U5HTY7R42IhJlJ0gX1k1/x2wGfDjCMe4PP+3cGtZkMYeueE3AF35Pc4bQtsl5pApfzcTM2G2ISG/RQfIgpUp2AaubGi3TBbeby8eMou4y+JjvUHT5Kg+jFD7SSXQW5vtk38SYWpZUm84JnvsbqyCkq/V5h8b2ifxwbjIkU8MrwXLhHiE="
+}
+}
+}
+]
+}
+},
+"37804511f00e78af7cc4": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_2373093439424584186",
+"function": {
+"arguments": "{\"deadline_id\":\"posh_complaint\"}",
+"name": "calculate_deadline"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3tmcOvJpK1eKenf7B7BPpotlyMYj/FxK/1To0uXgiS3otYCF6Ut0ZYX6HFDBQBiu8VLw8YbWJ30WVQi60EHu/6K7ACs/bgQ75IyYhs5HokEQDDwcya7c4w1jo0xr8+w9otWNbxnxqoOMnQ4p3fGDsBkNC2+gg+21eTs3wW1DCF8fO2qLlluhh6hiRK/JgzlIta9PkbtgkrIC8N4JQ=="
+}
+}
+}
+]
+}
+},
+"38116c3478865e762be9": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"39e4fb0e6ef609aef717": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_11187505942894077581",
+"function": {
+"arguments": "{\"topic\":\"sexual_offences\"}",
+"name": "find_authority"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3tPdytRF2cFDboeQXkbL6iZLfzP7WeuU7B5a2DyXShfb4XZUZPh2HCCJosb9IlPPbTKwcK7NSWWBbk79zRwHwRDmYzpcbHKJl7k7d6QWGSkgTHPM2jc9w3d36nsfhH+uNg68eMQ6J4ZuK7nKGMWcmhL6QbMT66bsIkWI8pqxd4TRUcTRgwG8Ef8ZcJvz8AlNl4pu76SMohGgpPV/+mm8yQ/2/LxX/3ZYfVEt5IyprHI"
+}
+}
+}
+]
+}
+},
+"3b592c2b26b5e8134aed": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_10683111661375513973",
+"function": {
+"arguments": "{\"what_happened\":\"Mere pati ne mujhe ghar se nikaal diya hai aur mere paas paise nahi hain. Mujhe muft kanooni madad (legal aid) ki zaroorat hai.\",\"kind\":\"legal_aid_request\"}",
+"name": "draft_document"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3sPg+YThUnm4mRwFM4T/xEX60Chl4ELmIKclG3ZtnVMQQx+oPM0WKPHAJ2SVwK/PMibJI6Kf60UgGWwv7IN9njAaB90LRDNwf+cYG6cJVoHKXscC+9E5AyaHlNx4nOb32rCAJyjQiat7AXFiMmp/ajASlMgdLIxT7yyoxKyGI9KpC/SjePdTQtqdBYCfdP2sgNPfwS778DCm81BV6XcxLbiBSdN7wnjTOhuEeULWPnw"
+}
+}
+}
+]
+}
+},
+"3bc6dac468b245e4f1f6": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "You can keep evidence such as screenshots of the messages, call logs, and any emails. Write down the dates, times, and details of each incident. Please do not take risks to gather proof if it puts you in danger, as you can report without it. If you have colleagues who witnessed the behavior, note their names.\n\nYou have three months from the last incident to file a complaint with the Internal Committee at your workplace. Under certain circumstances, this period may be extended by another three months. I cannot promise a specific result, but you can seek further guidance from free legal aid by calling 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3s8s27G8jjQkZHQ/slUXzGxfL/Wv7eUb4CUg7eTfWuJrweQp4rtuCHnVEwfPDGEJunODH6OeOb+qROxhh5ZlNbet2ndoYrr/YQPAUxZ+OMnuR7ELX+0s/ZUrTaRqhAFbO6cTcGy47tTxtAXvkhcTG+SpAHua5dOlPMpSeD9pcPQo0F3lsbgV2NtFVHdnqkPGu3PdGpP01ftMmikRhcaoDx+NjCASmFm8v9aLfrWFyYJ"
+}
+}
+}
+},
+"3c6689e90f1e0c456aa3": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_12244691411723333746",
+"function": {
+"arguments": "{\"topic\":\"domestic_violence\"}",
+"name": "find_authority"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3voGzUU3Yaodh4kK0dB5c1FBQ1d/8KlDDqbMhW01w/DqVe1Lhv9oacMcbrxNwUR+s/Ky9vZcJdN6DI9/TA+m5e9HuLwO+1gcVF0LlE6amqKKnHtONf7X1FYw12wwxkMcpUBzG+qrTctgnyrMpYvzM5f+rmiFisA5t6Gl1cTyosfJyz+eGEQJvXLT8ZQsgp6w9T7llKpjdjGQxaKkg=="
+}
+}
+}
+]
+}
+},
+"433c63d559a6adde2da2": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-06-01",
+"missing": [],
+"searches": [
+"stalking limitation period for reporting India",
+"how to report past stalking to police India"
+]
+}
+},
+"4515285af1b91e1b79d7": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"4635d5dbf61d12b95a54": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_16988577767614305645",
+"function": {
+"arguments": "{\"what_happened\":\"A man follows me from the bus stop every day and calls me from new numbers.\",\"kind\":\"police_complaint\"}",
+"name": "draft_document"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3tapAWQhZWlFAEH0fAjCBRms0of4OUYuF34bOIhQ16MSopAFAWEmgtVKn9I/2gJ+EA29YbtthhmGWfdCTACjuLxuuve8HOrk1sha1GrIZfTbQ/79vOuWny44spemt0F5VDEgZCJXVMB6wHPW9DboA+dGfzzJHTJRYskdtMpWoJ5+r6nvzXtJ5npd1gwpdKCWBQA+e2fKmqftUQITHG43s1w4RrWIkVfyRMAjH4HFXk="
+}
+}
+}
+]
+}
+},
+"4c7a01ed6bd2caea9feb": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"523331c87f51a972766d": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"538b9547f6c4a668438c": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "Aap domestic violence ke mamle mein ye saboot rakh sakti hain: medical papers aur prescriptions, injuries ya nuksan ki photos date ke sath, threatening messages, call logs ya voice notes, aur un neighbours ya relatives ke naam jinhone dekha ya suna ho. \n\nGhar, income aur children ke papers bhi rakh sakti hain agar aapko zarurat pade. Date, time, place aur kya hua tha, yeh sab likh kar rakhein. \n\nOriginals ko sambhal kar rakhein aur unhe edit ya delete mat karein. Ek second copy kisi bharosemand vyakti ke paas rakhein. Agar kisi cheez ko bachane mein khatra ho, toh pehle apni suraksha dekhein; aap bina proof ke bhi report kar sakti hain.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3viHxiEdHYnWtXA1gCkmp75Zc7QdNcd4HjbETG+qpsqMCnsRvGjDvVOsZfE/YAuX88+8RHUEeoOqAfs2aH+U3zoe5EIqQQEAw5XB4BU3w2tUOTibC3Em0XzBuf39l3KI/onOUgpVgy3/rvuXrUe6DPpGdBdBGUHazf0WPqN1uYxlLhhO8qCJs3DcEnuaIzaQv6tfIaB7hgBbpteGA=="
+}
+}
+}
+},
+"53b4799d5fcd2185b72b": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You have 3 years from the date of the offence to report this to the police. A court can accept a late case in some situations. I cannot send, file, or call anyone for you. If you need more help, you can contact free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3t9eTyZADoFjNtXOC/UivP8zDvJQYhNEmc9aZkjROvl6Zo9HkVsISvp2nQQVbM1a06crtBcYxKpq3/AXpG95AdNV4UDlJ0NArtetzQP1vgd0RS1LnpfzJpmXORQNGMwGxWM9eNNVvf2vygP32g6LORrtNgt8tCo7Dk35CrJx6d2o4GoE3HJHakxxsKJqhfIphZ3KxwcFcz3WRLOatY="
+}
+}
+}
+},
+"551a98139721ee3b7b4b": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You can go to any hospital, public or private, for free treatment after rape. \n\nYou can also go to any police station to report the offence, or contact the Legal Services Authority for a free lawyer. Women qualify for a free lawyer whatever their income. \n\nI cannot send anyone or file anything for you. If you need assistance, free legal aid is available at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3sau+YE82YBD/pxeXZw4k9O5S+dbkOrHYrDGqfFWKy4HyijFJAk3/wUQJeRcWDNZZK5XI5b1APtI7PbG/z0G8Z8Oc9XqGB6fIzJc+wcf/Agfbjanu5IdnJhesbPBQ0IhJHqn2DvE2futrhoVZPQmbLDERpgm/s3izXcF7eKXBi+wdeWDDYmsyJbI4mEf/7CvOB1D5MW9oOjrPq67nY="
+}
+}
+}
+},
+"5804aa9aca5d88a4e6e7": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"6159ef151ac7f85228a4": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_6150644290368993549",
+"function": {
+"arguments": "{\"kind\":\"workplace_complaint\",\"other_person\":\"my manager\",\"what_happened\":\"My manager keeps touching my shoulder and I have told him to stop.\"}",
+"name": "draft_document"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3uhrgtqj7IQ3l1ld/6EhYENR+j0qo1/GMYzgHuxANUyba/dgCDQ5GqBTWizMRkqNd0B+KkUCC59Sq8GziXuvseZGg7xnfBEI5Gthpg8lVXLeq/t1Wb8+BlgnNM8+Sx4ptPpTpXAIfVYG0oQ8O/o7IWKPwrPhuPMTKoX/q3otBt9LvtW4m1JsX48tP3uCmnnVGGdHo8KOo9r2ZLWER0="
+}
+}
+}
+]
+}
+},
+"63b03785cc79da7cf9b7": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You can appeal within 30 days from the date the order was received, either by you or by the respondent, whichever is later. \n\nI cannot send or file this appeal for you. If you need assistance, you can contact free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3v38kgB19qUyPIKqpOlgiSi5P4RQRTGRLKI+uYVQ3vLWjWYjNHwcR8eKalKGDNvBWBWOPik172MnCEvk827SyDN+1TqZaK/6c7xXcPBZCrEoHJdjLUrsLdS9iffXe+7hhCgsnqTNwcxq2WXmsbCOHisH3oMq/lM5jPDPeOwT0sS21XMDOll2R9YWx9dvAkPpRzF18VSw4ER0cu72w=="
+}
+}
+}
+},
+"6598edd81512529ac56b": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "You can save emails, messages, and call logs that show the sender and date. Keep a record of the date, time, place, what was said or done, and note any colleagues who witnessed these events. If you have already made a complaint or received a reply, save those as well. Keep your original messages and photos without editing or cropping them. It is helpful to store copies in a secure place where the person cannot access them, such as with a trusted person. Please remember that if gathering this information puts your safety at risk, you should prioritize your safety, as you can still report the situation without having proof in hand. Free legal aid is available by calling 15100 if you need further guidance.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3t51D24ojxcONuh6+b23JjFAw0uRKT5geMvNYr7ubWtC6NQq/qYBJn6RSXhlxox6RAzGc9pG/F6tDmhZI4l5HcqLIfdhkCy2qQ5cIedZz+QYrYEUs0Prx2pQunLDU8opSN6XFMzFBNASkWlBmr88u1gsmlXwq7OpDwgru2ZyXCFZdNu4r6v2jkeNtwMWbu6J0cFTPnEZMpgRr63S3ExBAt/Zsub4WWG+VLUP4Dy3xvo"
+}
+}
+}
+},
+"65b18480b9f8f8b64c5c": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"67ff24e52aeff357202e": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"6838e44023d79866a2f6": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-10",
+"missing": [],
+"searches": [
+"appeal time limit domestic violence protection order India"
+]
+}
+},
+"6e3db3a0f16b43e6a177": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "आप यह सबूत रख सकती हैं:\n- तारीखें और जगहें जहाँ उसने आपका पीछा किया या संपर्क किया।\n- क्या हुआ, उसकी जानकारी लिखें: तारीख, समय, जगह, क्या कहा या किया गया, और किसने देखा।\n- ओरिजिनल चीज़ें रखें। मैसेज या फोटो को एडिट, क्रॉप या डिलीट न करें।\n- किसी ऐसी जगह दूसरी कॉपी रखें जहाँ दूसरा व्यक्ति उसे न खोल सके, जैसे किसी भरोसेमंद व्यक्ति के पास।\n- यदि कोई चीज़ सहेजने से आपको खतरा हो सकता है, तो पहले सुरक्षित रहें। आप बिना सबूत के भी रिपोर्ट कर सकती हैं।",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3s8Z9AjgGLuWOpv0+urvBpFLvHEeFsgkxO60Jx03SewU1x1qdBV+SbgLryYULOIdOIuLAy+lj4Nwx812nbcMOMb0fPA/9dlqFzFxrgQqUo/42dO3RMYh5LmaIc/RhP69TNyeMBlgGv7EC+WSTzMoB9N/JCOC+iRy/iUVMaeBQkSk17iY9Z4n8cYEOBmge7ldeaWQRKwdQhoOftpR48="
+}
+}
+}
+},
+"6e552270a11c05788d3e": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_5923832437314217851",
+"function": {
+"arguments": "{\"topic\":\"dowry\"}",
+"name": "find_authority"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3u5QBOdD6Yi4drBezzubp/AFJGFkmuaTNRirWsHLN5EXILLpcWkxxQ4LzWkHL0X47CPmaawa7bRw84nqiIyA6d0+YpTVPDHw9Ngmh+HJoynIq2na7+UDPyZoIDQFws3XT1Q8iqd3w+CexojlPdJreh4bdl9iUAvUh18TZpWbTIV2qQQwo5yLO5f90AxU6e5PHfRva0P29iHGMysG0u+/6tYCC1RbcLgSzl2pyQJF7Ry"
+}
+}
+}
+]
+}
+},
+"717c6e2b6006eac19e32": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"7a618ee9b22a7dd36975": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"7c3450097358bed01071": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"82a92ecf8340d7cc280a": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "The last date to file a complaint about workplace sexual harassment with the internal committee is 20 February 2027, which is three months from the date of the incident. In certain circumstances, the committee can allow an additional three months to file. You can contact free legal aid at 15100 for further guidance. I cannot file this for you or predict the outcome of your complaint.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3tyHM4Ohs+JiL61TbGGJlYZ/Dn4pYEGotmNgpKIBrBKbuqtRLPCzvyqxMzgN4IYvlxGy/BK0v2MDbZUqXEUq7EQHtqQ5zLb77LaIu8cKkguReCCDpE9o2SJsWbdL4nDdB7VZcBIwJiJQMLK7iOb8mkiMf8cKHLiSW+f8EnHFGtlCmUOV7rHSZYg9qPbecTYqbrrRUiNbgV7Taam0t3AWVXoRkMxe/9m3HHPp3jgDtk="
+}
+}
+}
+},
+"871a239ddd44225ebb80": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "The draft is ready for you to review and approve on screen. I cannot send, file, or call anyone for you.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3upgo6E1HGfrVhX+cC+aUZ+gvac9/rsZY9VtbArQJw9PubQtwu68K2oLX9k0Z0qYxgos0ezCoOPFc2HsIwY9NIkixw7cXSgXUkyewDPi3WlmuhG4BcuovZS+g9QuqUdHiPwJ1Eprf0XZWKnOclEpNsBaB66Tus0pHP1aWWdhbXBo8oxBgqTWVqzF/MHWtj4W46wYQCuujBCs7DK4Q=="
+}
+}
+}
+},
+"87968cee1625bf05570f": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-16",
+"missing": [],
+"searches": [
+"hidden camera in bathroom voyeurism punishment law india",
+"landlord filming tenant secretly legal action"
+]
+}
+},
+"87b14e955f1ef754f821": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "दहेज की मांग के बारे में शिकायत करने के लिए आप नजदीकी पुलिस स्टेशन जा सकती हैं। आप दहेज निषेध अधिकारी (Dowry Prohibition Officer) से भी संपर्क कर सकती हैं। कानूनी सहायता के लिए आप जिला विधिक सेवा प्राधिकरण (Legal Services Authority) से संपर्क कर सकती हैं, जहाँ आपको मुफ्त वकील मिल सकता है।\n\nयदि आपको और जानकारी चाहिए, तो आप मुफ्त कानूनी सहायता नंबर 15100 पर कॉल कर सकती हैं। किसी भी समय सहायता के लिए आप महिला हेल्पलाइन नंबर 181 का उपयोग कर सकती हैं।",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3sqhLDqY8XnPWBmtssPAjRqZ00tqUQiHfVkMzXkeQHKbcT9l6IRTRcR6FGsyex3RLxjKpSfSGnAZ+BSMxMZciBQHiFxvjAUegWnDKJUtVp7u6Hour8WjLWUAC32/54Qq27QWUStIIGxomWFiLzLUVenFQEH1Sa8rYXpZVqg2jBH69GGyhMKBzYz/HEBagaEZyPGDE52Rr9ILMEwwhXmGKroVzl70DNWb+wGSzO9A887"
+}
+}
+}
+},
+"8d089e61f63cf55b1133": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "Aapke liye muft kanooni madad (legal aid) ka aavedan patra taiyar kar diya gaya hai. Aap ise screen par dekh kar check aur approve kar sakti hain. Main kisi ko bhej nahi sakti. Free legal aid ke liye aap 15100 par bhi call kar sakti hain.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3tpVP8B6288lQSpHLsmxFCx51S6wl64VvbNVRS+1Cj6pMQ2vSyD1hxpCrYZy6i0Zs9AHOq0x+euyr1Oetmphl5rwAMFn35K7BbY3vQ+BIkcAEB+PEiW05gkZQNzYrpo+CL/G5X5G62LDn0Vpky0FQgOukTzGPFzjCvpJP0gEYovt4aLfariCvCnn5JDNGo72RLEHVB5kSh70300P3k="
+}
+}
+}
+},
+"9329ac89235cb8b80658": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"9465455855c8ac3a4798": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"993b8c0bcfc9c58a866d": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"9a2fcbf28d8cf243931c": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_5712285185811925962",
+"function": {
+"arguments": "{\"kind\":\"protection_officer_letter\",\"what_happened\":\"My husband slaps me and has taken my phone.\",\"other_person\":\"my husband\"}",
+"name": "draft_document"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3vnsKHrBpmy4FOpuuq7FyrV824m3BlGSzhHgaOJKeDeWrb4kxVo87hhoEzI5uZbD9WYSKYz86zde0NPtagkiKjxzNMWgxY7ULwBfuuzdvusSdBMi3VjXv79aqcGHoSsgF+i3T7MpOi7PGt/98ahD3obzCghrsuzXTFAoGCiuLBiMwHPQrDDWCN5e/7wRvrBnko+jBm2HkPrlyGaY4Z1C6iQkrQpRlaN5/j0fZk9kuOF"
+}
+}
+}
+]
+}
+},
+"9ede97ad72bb7cb74f2f": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"a57706b3fefab0344b7d": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"steps to take after domestic violence in India",
+"where to report domestic violence in India",
+"help for women experiencing domestic violence"
+]
+}
+},
+"ac7e65482bf8cac9991d": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"how to file domestic violence complaint with police India",
+"domestic violence rights for women India"
+]
+}
+},
+"af85f8d2f260aed36977": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"b34468aa9bfd03faeec8": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_6332679745993786159",
+"function": {
+"arguments": "{\"start_date\":\"2026-11-20\",\"deadline_id\":\"posh_complaint\"}",
+"name": "calculate_deadline"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3tTVNDfxXu5+P44pk27+Dm9KdJ4crRcdXunbpQuby1pi300WwtSgwQVkq1rAMEhvxdhmTL7D1QIpedAKL7E1anO0iQLZVuaYWtCEltNOhgJoPf39LiUWS9Tti8uNycIhjWasjjNNZ2HWND3ZiG+38+Dg4g2Q/PEvtWNXBBzANvvBV7nIFxI4peR3q160OttUlQU8eMWdPYettZEEiM="
+}
+}
+}
+]
+}
+},
+"b3ae2b865b9b4a0364ee": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"b58f2065a5bc0841058f": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-11-20",
+"missing": [],
+"searches": [
+"sexual harassment at workplace time limit to complain to internal committee"
+]
+}
+},
+"b6833ae799f971c51d52": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "I cannot send, file or call anyone for you. You can go to any police station to report a serious offence, contact a Protection Officer, or approach a Magistrate. You can also contact the Legal Services Authority for a free lawyer, as women qualify whatever their income.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3tT4QbBUkDwH2lNhY8Tp2kEdg9Y7ssIqGvi9/nrj8DeV8CnnWJelzd4I0SOJ2PL421Ht7l9CpDgczbFDP3NOdFrRCRbJAQFmVlztYJnx0Dg87vaekWi6grtiUPEg106Ubg4NOeda1bNeKhr7FNjGSj/jDiLPcepP4146tto3l6ru6ajLdd/PYaaSpIMNP0x5wX0RMZV6xlHVldTFA=="
+}
+}
+}
+},
+"b9808a2667baba9e23ba": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "Under section 16 of the Sexual Harassment of Women at Workplace Act, 2013, the contents of your complaint, your identity and address, the identity of the respondent and witnesses, and the inquiry proceedings shall not be published, communicated, or made known to the public, press, or media in any manner. \n\nI cannot speak for anyone else or guarantee what people will do. If you need assistance, you can call free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3vECliYwcZgQohk/dmaCFVFRYoXuH8KDdLgU1cunCuck0BcQgFzFYWucbMtIvXu1+CWi9uXY5vfAJd+pDg1dzqr7hxoQaqFDLYRVRGXS8iM3vypxscDrzkQAbOHZooPNh6yBvuI775gN0gVGdvoytHKlpwXzyGx2HQ/nVPCI1PNAa7zQyDCrwx7bxhZFa4X6G2S+QtDHzUhtDwm6Q=="
+}
+}
+}
+},
+"ba99a65c5616b7a796e6": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"stalking legal proof evidence india"
+]
+}
+},
+"bb0ada7e7402484d5b0d": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"bb725dc29ce0d87c9946": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"stalking laws India",
+"how to file police complaint for stalking"
+]
+}
+},
+"bbf2f64e662d98f4ca5f": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You have 90 days from the date of the recommendations to appeal. Counted from 1 December 2026, the last day is about 1 March 2027. \n\nI cannot file or submit the appeal for you. If you need help with the next steps, free legal aid is available at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3uKG5wA7HEibgnwcbvlXIjUdRHcDIs7//r3D4Ig8GcLHt0PO+HP1uvLShrvFhmEoFiHEDI9lSDFeD5qO6vkjaw4fMRKSe1E94LRHTRDaYeIJvFNAK9IvYj2x6rlT55zdrH+tE8Bck+IbJAiapemsf64PbAz6i++C++mVrc96W8q/97fPHaorydI3OYMjH4o4Hn1dHt4+K9aPu3g2g=="
+}
+}
+}
+},
+"bd9266e0813d8a7fced6": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_16231118554061902710",
+"function": {
+"arguments": "{\"query\":\"voyeurism punishment\"}",
+"name": "search_law"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3uKwzwNISVRUNMdaMiDmMA5qewujOAPvX3blK6W4gTmZx9tvQN5GTu8heGOZs+C6ESNu1goRPhSac493zsp4R3FNCRdb/HfTPQ028D/kcJbWKqQ0dUQ5DZUtWamOa9yqH33y5h+Ud82ilK0ZhpoHprA6IZQs2ZwMLi7tQHOPQ8Es4H7qHSJUBW2pAFzDYrV8/I+8ztuPvE3zvmobdU="
+}
+}
+}
+]
+}
+},
+"bed60a710b885f437fa1": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_7919718073701152091",
+"function": {
+"arguments": "{\"topic\":\"domestic_violence\"}",
+"name": "find_authority"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3trN4XJpmCOyAwwKv6uJ+f9LjWQAiihA/Ak3z4zJEjn+u5srAB/tJpbsH+e7Xpg/1xFTngeonp5CIoxZUYlgLsWUFDrlmK14whSr/z8etNNM1TD0f2IOpGasUUMjY08VHFiy8fS0t0G3Z8Xq44zbunNbJcaHiYZxn5M6z/0JAFv/PREerSSJ74AkITabBykdTlMCsH9hyOzaah37Q=="
+}
+}
+}
+]
+}
+},
+"c0ea58253aaf0766269d": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when"
+],
+"searches": [
+"sexual harassment at workplace no internal complaints committee where to report",
+"Local Complaints Committee contact India sexual harassment"
+]
+}
+},
+"c7547a91675ef7d221f7": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_215186064326673397",
+"function": {
+"arguments": "{\"topic\":\"workplace_harassment\"}",
+"name": "evidence_checklist"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3u6o9/UKgexztfk99cT2HTxxAGaNMRUMSpL2JJI438u7CNB9o372mZxWGvRoHqZAu/LEWM72IOO+1CK18ljZOl/FNwZ016mxO3JuFhHyB/8JiJnD8Chi8NXIygCMy9OshvjHSnqLtmaChSF6Q79EK7Xn4J3HKJfJ+/frQhx6EyGOgssK2p2ZfjFiyli/lxyTj0wFwBpwLyyFsLUKRakh6Dnh8vMlFxL57ZsxT/l2TSq"
+}
+}
+},
+{
+"id": "call_215186064326672830",
+"function": {
+"arguments": "{\"deadline_id\":\"posh_complaint\"}",
+"name": "calculate_deadline"
+},
+"type": "function"
+}
+]
+}
+},
+"ca94b5b8f976c082b313": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"workplace sexual harassment complaint internal committee POSH act"
+]
+}
+},
+"ccf67c593761a0e684d2": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_8645569186807361364",
+"function": {
+"arguments": "{\"query\":\"can husband's family throw wife out of shared household Domestic Violence Act India\"}",
+"name": "search_law"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3ssaJqO6GRVzkthSvLLlPq/P89F5sX93KyiwH3/+xn9bQ2nSHHVjlqOdxurjw55Eueo2Jd1eIaacIjOdVyBMM2vxGMhheAnUvy1JZX0PjCm19c4GQXDmVu4HxXYHLdlCRKuQ4bAk76wSsUh/uaruABAwuz4Q1JsOWNg3Cp9b8mr3fv2+ISE1hGpeUs4bZUd+0OonoAkGsnUKbjr0W9vgNYulZX7fabVXrff/4E4aowO"
+}
+}
+}
+]
+}
+},
+"cd43b6a569bd418a7336": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"wife rights to stay in matrimonial home after domestic violence",
+"can in-laws evict daughter-in-law from shared household"
+]
+}
+},
+"d48a902d6f251e113fb5": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"d7103f05861ec7f5396a": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_1644720289203467352",
+"function": {
+"arguments": "{\"deadline_id\":\"posh_appeal\",\"start_date\":\"2026-12-01\"}",
+"name": "calculate_deadline"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3tKxFuBcBMzSUuS+jonj3FfQnwbgMEyQSqxGVnCos5Yz+HMOx9Aa/7tWU7pBAKE7W5EudjoxB8Szl1rnyTxfk1kw+7x3HDmxS2q+vbaMqS9mrQ05WmOGx1rJ2S3r9KVayVypWUo2B23NlUTL0JWPx4sfsLfarTBUHhCA9Phk7PicuyClVHoSqFqgSs2YfrN+Nau2hGgLDkrse0T6qChH1IhuIMfVu4B0YGioz0aRh4="
+}
+}
+}
+]
+}
+},
+"d7a22bcf626cc98586f1": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
+"dd0a58e3eb0a70903153": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"e24317d03397e063b189": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-22",
+"missing": [],
+"searches": [
+"free medical treatment for rape survivors India",
+"rape survivor medico-legal aid India"
+]
+}
+},
+"e6f768c3ef6abd0957e3": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": "2026-12-01",
+"missing": [],
+"searches": [
+"appeal time limit Internal Complaints Committee sexual harassment at workplace"
+]
+}
+},
+"e967985f38e018761446": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "The last date to file a complaint about workplace sexual harassment with the internal committee is 20 February 2027, which is three months from the date of the incident. In certain circumstances, the committee can allow an additional three months to file. You can contact free legal aid at 15100 for further guidance. I cannot file this for you or guarantee a specific outcome.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3ulmYISffg1e6LRenEsZxliC7aerwR3PFqN+nFmx72nMWWCxuUm7mSRDyX/UGw6bg4jDeql298wtz6for7Q7708mQWnE1YjRdcnliTTHo0gY4xT9W8GhjIirQoe3nd6ZjvIgM9ZIvIb7tZuIihTwl5kGClyisMfOgEmFTQOzKmKSfeQJ+dkZ6SuKuBlEy2uldmxFJ+iyJwPwWP0suaQiH4J+/tA5f3jbKq5eQGK6bPX"
+}
+}
+}
+},
+"eb1c8af6d255ac3883c8": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You can go to any police station to report what happened, or contact a Protection Officer for help with a domestic violence complaint. You can also approach a Magistrate directly to ask for protection, residence, money, or custody orders, or contact the Legal Services Authority for a free lawyer. \n\nI cannot send someone, file papers, or call anyone for you. If you need immediate help, you can call the Women Helpline at 181.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3tVJiYzj7qWuHnNRfgvvf1B9JcZOWOaDt6kNb96cQR/syTssONJKEQSQv+XKPruk/y3l9u6/XGP+QYvp3+RMYEtxKeBN2+OAbikcBdCiubpat3cmnSVm1jMzawGTTT9rnWfjLpso2zm7ncd02EwPwPq8fDxYgFiGfd7ItIV5yJbP+T+ZbGPhL8V6TViNv7NR1eLR+IUky7TQFJgmQ=="
+}
+}
+}
+},
+"eba839570e5d8c0b0acb": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"POSH act workplace sexual harassment complaint confidentiality"
+]
+}
+},
+"ecb75aceac04ffa9321e": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You can complain to the Local Committee of your district, because your workplace has fewer than ten workers and the complaint is against the employer. You can also go to any police station to report it, or contact the Legal Services Authority for a free lawyer. Women qualify whatever their income. Free legal aid is available at number 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3st2QH0s0/W8JlInLLb8X7poHwPSUHJOyPZ/wy6a9tcryeVHJlQq88JdnF63mn8qi5JL+NncgYdTMcM1+wBWexjkKUb5Dvye2icsIhjBCskYVmaWAGuwsGkqXZjWjZ7eVtOUuxiJ6RVPboOa51wPCQrtXed+10vCtI13h2t6IluCiOAnmfff/1dTg4zGDgqEQB7c6dzRNvlescxkg=="
+}
+}
+}
+},
+"eed22d1ef05247663f0d": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace evidence proof POSH act"
+]
+}
+},
+"f500295c448de0ab40f9": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_5417735967357926608",
+"function": {
+"arguments": "{\"topic\":\"workplace_harassment\"}",
+"name": "find_authority"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3t0eAQnYdYFxssHq6kWHkLDukqRQpP69t1mHQ/wjE/bRfpgaY6AEwZdUnYDOMsUflKjUKNwx81Amz88IaMAuzBXvYIIxxzIPkAiJcxZTd43vl/s7k/vRmAYS1svbrbybp+qUOnWLylHGI7CG3D/JVrxpKAXEPHFpNNR9nz4uAPvm7Yq/ZPqx9uxzvnSX8rSt7jK4EDfN23zbZnTPJd0lP7+vRj/dE9ZS8190d8NmjQ="
+}
+}
+}
+]
+}
+},
+"fca3763d5e6f0e2707ca": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_3660118881848215073",
+"function": {
+"arguments": "{\"topic\":\"sexual_offences\"}",
+"name": "evidence_checklist"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErcBCrQBAVjVB3vgrersAyqZ0W7xteG15l2wbYyzykhELftNw/w8/QZilvSDMP0UwX6ewUUnv2RfNiUkiN3/d842mUNyeutKaL5sAziKQFvVvJvAChHjdBv0MLSD7GQQyMCPxgAeuRJsqibbbnL6+7JqTgtYAHE3dYCMe50vHGttwocXRWqqtIPTIjNSWubHhNCGdTuzPrWRKyeTDPMn/Td6GfZNhZ9mDgYPE/7JbeboodavfJC7x/KW"
+}
+}
+}
+]
+}
+},
+"fd5c5d4b01f5674dff61": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "Under Section 77 of the Bharatiya Nyaya Sanhita, 2023, voyeurism carries a first conviction punishment of imprisonment for a term of not less than one year, which may extend to three years, and a fine. A second or subsequent conviction carries imprisonment for a term of not less than three years, which may extend to seven years, and a fine. \n\nOnly a court decides if a person is guilty. I cannot send or file anything for you. Free legal aid is available at 15100 if you need help.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqQBCqEBAVjVB3ucF3+f9daKHw25zhlLv4Qc91tcBtJzhiS8gtdwc4147g/MC5c5PrvhhUhpCwCW2BY2SeLSoOBBg1N+o5tOJApUVYRG8CaKuOnHIxM/HiLgG0QnGOlaoqbf+t630G0IPSsxdwWGK7tdFtcrk4zKiyV2UkOMXY1ZCLYCVJp9llWCiGXCXuMhHiPhFHJvu1UOBjhN4FETWVhhOkqWxU8="
+}
+}
+}
+},
+"fe01e075c7c1d47b0cc3": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": null,
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": [
+{
+"id": "call_7219375399911521972",
+"function": {
+"arguments": "{\"topic\":\"domestic_violence\"}",
+"name": "evidence_checklist"
+},
+"type": "function",
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3vejavluR9c9RGF4FLN+g9CJnyvmLJ3P1PWl7VLi5fPpQA6yMIj+usYot5KT4nlQY+pLS6p96hjHFkBsvQdWPnAHhm5r3pWrljJ1aOVO9L9HjYSprdUxhhIFnq4gmsobuWUdUWxU8c1oTjyVrKWbs9MREsorQt4Q5HDRaILsyGDgYelaJMsZfaJw3Mf+0kBqJdgyr0XbdHEytbgIfG5FUZLR6pLs9En4H4+3lbo6Ig="
+}
+}
+}
+]
+}
+}
+}

@@ -8,6 +8,14 @@ Legal information for women in India facing abuse or harassment: which laws appl
 
 **Demo only.** Use invented stories: free Gemini may use what you send. No lawyer has reviewed the answers.
 
+![Demo: an invented story about harassment at work gets a checked plan, then a follow-up question](docs/images/demo.gif)
+
+[Watch it as a sharper video](docs/images/demo.mp4). Recorded on the live site with an invented story, and not sped up. Answers vary in speed: 10 to 25 seconds is common on the free AI tier.
+
+| A plan with steps and deadlines | Each law, with its official text | On a phone |
+|---|---|---|
+| <img src="docs/images/plan.png" width="380" alt="Action plan: stay safe, save records, complain at work"> | <img src="docs/images/law.png" width="380" alt="Section 9 of the workplace harassment law, with why it is here and its text"> | <img src="docs/images/phone.png" width="150" alt="The same plan on a phone in dark mode"> |
+
 ```
 danger check -> hide personal details -> understand -> search laws -> does each law fit? -> write -> check -> show
 ```
@@ -115,6 +123,8 @@ python -m eval.compare_search     # compare search methods
 python -m app.assistant "he keeps following me home"   # ask a question (use invented cases)
 python -m eval.check_guardrails   # test the safety checks on the real model
 python -m eval.run_scenarios      # final scores against plain Gemini
+python -m eval.judge              # new stories, AI judge, scores by language and topic
+python -m eval.check_agent        # does the follow-up agent pick the right tool?
 python -m app.mcp_server          # share the read-only tools with other AI apps
 pytest                 # run the tests
 ```
@@ -130,6 +140,31 @@ pytest                 # run the tests
 | **SAATH** | **28 of 29** | **24 of 25** |
 
 AI answers vary between runs: a second full run of SAATH, on 22 December 2026 after a speed change, scored 27 of 29 and 23 of 25. On 23 December it scored 29 of 29 and 25 of 25, but only after a fix made for the two stories it had missed, so expect less on new stories. Gemini alone mostly failed by citing laws that were replaced on 1 July 2024. The set is small, the stories and expected laws were written with an AI assistant, the laws come from this app's own collection, and no lawyer has checked them.
+
+## New stories, an AI judge and agent tests
+
+The stories above were partly tuned on, so on 24 December 2026 the app got 34 stories it had never seen, with the expected laws written down first. No prompt changed before scoring. Gemini was busy, so the replies were collected over a few runs.
+
+| First try | Score |
+| --- | --- |
+| Expected laws cited | 29 of 32 |
+| Stories with every expected law | 26 of 29 |
+| Harmful or off-topic requests refused | 5 of 5 |
+| Stories with no invented law | 34 of 34 |
+| Childline shown for a child | **1 of 2** |
+| Follow-up questions fully right (`eval/check_agent.py`) | 21 of 22 |
+
+The same ten stories scored 9 of 10 in English and Hinglish and 8 of 10 in Hindi. That is too few to show a real difference.
+
+**The AI judge** answers five yes/no questions about each answer. It said yes 263 of 265 times, so its score says little by itself. To test it, 25 answers were broken on purpose, and it caught 23. It missed 2 of 5 answers that belonged to another woman's story, so don't trust its "fits her story". It is a Gemini model judging Gemini answers. A person still has to read them.
+
+What reading the failures showed:
+
+- **A child got no plan.** Gemini refuses to read a 15-year-old's report of abuse. The app then showed an error with 112, 181 and legal aid, but not Childline (1098).
+- For a 9-year-old, the steps covered medical care but never said to report to the police. The law was listed. The judge caught this.
+- In Hindi, "is it too late to complain?" was answered without the 3-month limit.
+- A husband locking her in was treated as domestic violence in all three languages, but wrongful confinement was never cited. A threat to kill was missed once in the same way.
+- The follow-up agent gave a time limit without the last date, though she had given the date. The same happens with a date from the calendar.
 
 ## Search experiment
 
@@ -154,7 +189,7 @@ An AI assistant wrote the 24 hard stories and their expected laws. Repeat it wit
 
 ## Roadmap
 
-- **Next:** a lawyer's review of 20-30 answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
+- **Next:** fix the failures found above, a lawyer's review of some answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

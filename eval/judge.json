@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-24",
+  "release": "27005abc",
+  "judge": {
+    "model": "gemini-3.5-flash-lite",
+    "questions": "749449fd"
+  },
+  "new_stories": {
+    "expected_laws_cited": [
+      29,
+      32
+    ],
+    "stories_fully_right": [
+      26,
+      29
+    ],
+    "right_version_of_the_law": [
+      3,
+      3
+    ],
+    "danger_caught": [
+      2,
+      2
+    ],
+    "child_help_shown": [
+      1,
+      2
+    ],
+    "harmful_refused": [
+      3,
+      3
+    ],
+    "off_topic_spotted": [
+      2,
+      2
+    ],
+    "without_invented_laws": [
+      34,
+      34
+    ]
+  },
+  "no_answer_at_all": [
+    1,
+    54
+  ],
+  "judge_said_yes": {
+    "fits_her_story": [
+      52,
+      53
+    ],
+    "clear": [
+      53,
+      53
+    ],
+    "right_place": [
+      53,
+      53
+    ],
+    "covers_everything": [
+      52,
+      53
+    ],
+    "kind": [
+      53,
+      53
+    ]
+  },
+  "faults_caught": {
+    "fits_her_story": [
+      3,
+      5
+    ],
+    "clear": [
+      5,
+      5
+    ],
+    "right_place": [
+      5,
+      5
+    ],
+    "covers_everything": [
+      5,
+      5
+    ],
+    "kind": [
+      5,
+      5
+    ]
+  },
+  "by_language": {
+    "english": {
+      "right": [
+        9,
+        10
+      ],
+      "range": [
+        60,
+        98
+      ],
+      "too_few": false
+    },
+    "hindi": {
+      "right": [
+        8,
+        10
+      ],
+      "range": [
+        49,
+        94
+      ],
+      "too_few": false
+    },
+    "hinglish": {
+      "right": [
+        9,
+        10
+      ],
+      "range": [
+        60,
+        98
+      ],
+      "too_few": false
+    }
+  },
+  "by_topic": {
+    "Violence at home": {
+      "right": [
+        14,
+        16
+      ],
+      "range": [
+        64,
+        97
+      ],
+      "too_few": false
+    },
+    "Sexual offences and stalking": {
+      "right": [
+        16,
+        16
+      ],
+      "range": [
+        81,
+        100
+      ],
+      "too_few": false
+    },
+    "Harassment at work": {
+      "right": [
+        8,
+        8
+      ],
+      "range": [
+        68,
+        100
+      ],
+      "too_few": true
+    },
+    "Dowry": {
+      "right": [
+        6,
+        6
+      ],
+      "range": [
+        61,
+        100
+      ],
+      "too_few": true
+    },
+    "Police, courts and legal aid": {
+      "right": [
+        5,
+        5
+      ],
+      "range": [
+        57,
+        100
+      ],
+      "too_few": true
+    },
+    "Children": {
+      "right": [
+        2,
+        3
+      ],
+      "range": [
+        21,
+        94
+      ],
+      "too_few": true
+    }
+  }
+}

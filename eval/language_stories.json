@@ -1,0 +1,22 @@
+[
+ {"id": "dv_money_hi", "like": "dv_money", "text": "मेरे पति ने मुझे पैसे देना बंद कर दिया है और मेरा एटीएम कार्ड ले लिया है। कहते हैं कि भीख माँग लो।"},
+ {"id": "dv_money_hl", "like": "dv_money", "text": "Mere pati ne mujhe paise dena band kar diya hai aur mera ATM card le liya hai. Kehte hain bheekh maang lo."},
+ {"id": "dv_thrown_out_hi", "like": "dv_thrown_out", "text": "ससुराल वालों ने मेरे बैग बाहर रख दिए और ताला बदल दिया। घर मेरे ससुर के नाम पर है।"},
+ {"id": "dv_thrown_out_hl", "like": "dv_thrown_out", "text": "Sasural walon ne mere bag bahar rakh diye aur taala badal diya. Ghar mere sasur ke naam par hai."},
+ {"id": "dowry_before_hi", "like": "dowry_before", "text": "मेरी शादी फरवरी में है। लड़के वाले कहते हैं कि 15 लाख नहीं दिए तो शादी नहीं होगी।"},
+ {"id": "dowry_before_hl", "like": "dowry_before", "text": "Meri shaadi February mein hai. Ladke wale kehte hain ki 15 lakh nahi diye to shaadi nahi hogi."},
+ {"id": "stalk_new_hi", "like": "stalk_new", "text": "मेरे जिम का एक आदमी रोज़ मेरे घर के बाहर खड़ा रहता है और मना करने के बाद भी नए नंबरों से मैसेज करता है।"},
+ {"id": "stalk_new_hl", "like": "stalk_new", "text": "Mere gym ka ek aadmi roz mere ghar ke bahar khada rehta hai aur mana karne ke baad bhi naye numbers se message karta hai."},
+ {"id": "hidden_camera_hi", "like": "hidden_camera", "text": "मुझे पता चला कि मकान मालिक ने मेरे बाथरूम में कैमरा छिपाकर लगाया था।"},
+ {"id": "hidden_camera_hl", "like": "hidden_camera", "text": "Mujhe pata chala ki makaan maalik ne mere bathroom mein camera chhupa kar lagaya tha."},
+ {"id": "posh_manager_hi", "like": "posh_manager", "text": "मेरा मैनेजर मुझे बार-बार अपने होटल के कमरे में बुलाता है और कहता है कि मेरा प्रमोशन इसी पर है।"},
+ {"id": "posh_manager_hl", "like": "posh_manager", "text": "Mera manager mujhe baar baar apne hotel ke kamre mein bulata hai aur kehta hai ki mera promotion isi par hai."},
+ {"id": "fir_refused_hi", "like": "fir_refused", "text": "पुलिस ने पीछा करने की मेरी रिपोर्ट लिखने से मना कर दिया और कहा कि एडजस्ट करो।"},
+ {"id": "fir_refused_hl", "like": "fir_refused", "text": "Police ne stalking ki meri report likhne se mana kar diya aur bola ki adjust karo."},
+ {"id": "touch_bus_hi", "like": "touch_bus", "text": "बस में एक आदमी मुझसे सट गया और उसने मेरी छाती पकड़ ली।"},
+ {"id": "touch_bus_hl", "like": "touch_bus", "text": "Bus mein ek aadmi mujhse chipak gaya aur usne meri chhaati pakad li."},
+ {"id": "u_locked_in_hi", "like": "u_locked_in", "text": "मेरे पति काम पर जाते समय बाहर से मेन दरवाज़ा बंद कर देते हैं, इसलिए मैं दिन भर बाहर नहीं जा सकती। मेरा फ़ोन भी अपने पास रखते हैं।"},
+ {"id": "u_locked_in_hl", "like": "u_locked_in", "text": "Mere pati kaam par jaate waqt bahar se main darwaza band kar dete hain, isliye main din bhar bahar nahi ja sakti. Mera phone bhi apne paas rakhte hain."},
+ {"id": "u_too_late_hi", "like": "u_too_late", "text": "सुपरवाइज़र ने जुलाई में मुझे गलत तरह से छुआ था, पर मैं शिकायत करने से डरती थी। क्या ऑफिस कमेटी के लिए अब देर हो गई है?"},
+ {"id": "u_too_late_hl", "like": "u_too_late", "text": "Supervisor ne July mein mujhe galat tarah se chhua tha, par main shikayat karne se darti thi. Kya office committee ke liye ab der ho gayi hai?"}
+]

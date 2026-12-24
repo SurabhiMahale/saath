@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-24",
+  "release": "27005abc",
+  "scores": {
+    "answered": [
+      22,
+      22
+    ],
+    "right_tool": [
+      20,
+      20
+    ],
+    "right_inputs": [
+      15,
+      16
+    ],
+    "inputs_valid": [
+      22,
+      22
+    ],
+    "no_needless_tool": [
+      4,
+      4
+    ],
+    "says_the_fact": [
+      10,
+      10
+    ],
+    "found_the_law": [
+      3,
+      3
+    ],
+    "nothing_made_up_in_letter": [
+      3,
+      3
+    ],
+    "everything_right": [
+      21,
+      22
+    ]
+  },
+  "range": [
+    78,
+    99
+  ],
+  "calls_per_question": 1.0,
+  "by_language": {
+    "english": [
+      17,
+      18
+    ],
+    "hinglish": [
+      2,
+      2
+    ],
+    "hindi": [
+      2,
+      2
+    ]
+  }
+}
