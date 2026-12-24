@@ -144,7 +144,7 @@ Enforced by the prompt and a banned-phrase check in code.
 | Someone else opens her phone | Tab-only history, Quick exit | Browser check | Browser history remains |
 | Personal details sent to Google | Hidden by code first: fixed patterns, a list of common names, and the words around a name | Tests | On 20 new examples it hid 13 at first try. Unusual names, and addresses in small letters, can be missed |
 | AI down or slow | Backups, offline plans | Tests | Offline plans are general |
-| Gemini blocks a real report | None yet: she sees an error with 112, 181 and legal aid | `eval/judge.py` | **A child's report of abuse was blocked, and Childline wasn't shown** |
+| Gemini blocks a real report, such as a child's | The next model, then the offline plan with Childline and how to report | `tests/test_fixes.py`, `eval/judge.py` | The offline plan is general, and her age is found by word rules |
 
 ## 4. Data
 

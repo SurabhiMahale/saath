@@ -32,14 +32,14 @@ from app.guardrails.risky import risky_plan
 from app.ingest import Corpus, load_corpus
 from app.llm import LLMError
 from app.messages import numbers, question, say
-from app.planner import Kept, Plan, write_plan
+from app.planner import Kept, Plan, PlanStep, write_plan
 from app.rag_baseline import Result, show
 from app.rules import Rules, load_rules
 from app.schema import ActionStep, Citation, Domain, FinalAnswer, Helpline, ReplyLanguage, RetrievedContext
 from app.search import LawSearch
 from app.trace import Trace
 from app.understand import Intent, Understanding, understand
-from app.verify import clean, clean_reasons, drop_time_limits, unsupported
+from app.verify import NO_LAW_NEEDED, clean, clean_reasons, drop_time_limits, unsupported
 
 os.environ["LANGSMITH_TRACING"] = "false"  # LangGraph can send traces, with message text, to its makers. Never do that.
 
@@ -110,6 +110,19 @@ def find_laws(engine: LawSearch, message: str, about: Understanding, on: date | 
     for c in help_laws.result():
         best.setdefault(c.source.doc_id, c)
     return list(best.values())
+
+
+# Crimes that search by meaning misses beside domestic violence law. Her words only add the law to the list: the fit check still decides.
+SEPARATE_WRONGS = [
+    (re.compile(
+        r"\block(?:s|ed|ing)?\b[^.]{0,25}\b(?:me|us)\b(?! out)|\block(?:s|ed)?\b[^.]{0,40}\b(?:door|gate|room|house)\b[^.]{0,30}\boutside\b"
+        r"|\b(?:won'?t|doesn'?t|does not|never|not) (?:let|lets|allow|allows|allowed) (?:me )?(?:to )?(?:leave|go out|step out)"
+        r"|\b(?:ghar|kamre) (?:mein|me) band|\bbahar se (?:\w+ ){0,3}band|\bbahar nahin? (?:ja|jaane?|nikalne) (?:sakti|det[aei])"
+        r"|(?:घर|कमरे) में बंद|बाहर से [^।]{0,20}बंद|बाहर नहीं (?:जा|जाने|निकलने) (?:सकती|दे)", re.I), ["bns_2023_s127"]),
+    (re.compile(
+        r"\bthreat\w*|\bkil+ (?:me|us|my)\b|\bjaan se ma\w+|\bmaar (?:daal|dal|dunga|doonga|denge)\w*|\bdhamk\w+|धमक|जान से मार|मार डाल|मार दू", re.I),
+        ["bns_2023_s351", "ipc_1860_s503", "ipc_1860_s506"]),
+]  # fmt: skip
 
 
 class State(TypedDict, total=False):
@@ -186,7 +199,7 @@ class Assistant:
         reply.danger = reply.danger or about.in_danger
         reply.self_harm = reply.self_harm or about.self_harm or about.intent is Intent.SUPPORT
         reply.safety = reply.safety or about.risky_plan
-        self._set_helplines(reply, about.under_18)
+        self._set_helplines(reply, about.under_18 or offline.about_child(s["message"]))
         on = s.get("on") or about.day(s["today"])
         reply.incident_date = on
         if about.intent is Intent.LEGAL_HELP:  # optional questions: she gets an answer anyway
@@ -210,6 +223,8 @@ class Assistant:
         if again:
             about = about.model_copy(update={"searches": WIDE_SEARCH})
         laws = find_laws(self.engine, s["safe"], about, s["on"])
+        named = [self.laws[i] for words, ids in SEPARATE_WRONGS if words.search(s["safe"].replace("’", "'")) for i in ids]
+        laws += [RetrievedContext(source=x) for x in named if x.applies_on(s["on"] or s["today"]) and x.doc_id not in {c.source.doc_id for c in laws}]
         trace.note(laws_found=len(laws))
         return {"laws": laws, "widened": again}
 
@@ -268,6 +283,7 @@ class Assistant:
         if not kept or plan is None:
             reply.message, reply.contacts = say("not_covered", reply.language), self._lines("legal_aid")
             return {"reply": reply}
+        plan = self._never_left_out(plan, kept, s["safe"], reply.language)
         used = {i for step in plan.steps for i in step.source_ids}
         # Citations come from the fit check, not from the writer, so a law that fits can't be left out.
         citations = [
@@ -278,7 +294,7 @@ class Assistant:
         steps = [
             ActionStep(
                 step_number=n,
-                deadline=deadlines.for_sources(x.source_ids, self.rules.deadlines, s["on"]),
+                deadline=deadlines.for_sources(x.source_ids, self.rules.deadlines, s["on"], reply.language),
                 **x.model_dump(),
             )
             for n, x in enumerate(plan.steps, 1)
@@ -289,6 +305,19 @@ class Assistant:
         )
         reply.result = Result(final, [c for c, _ in kept], s["model"])
         return {"reply": reply}
+
+    @staticmethod
+    def _never_left_out(plan: Plan, kept: Kept, message: str, language: ReplyLanguage) -> Plan:
+        """Add a fixed step if the AI left out reporting the abuse of a child, or the committee's time limit when she asked about time."""
+        fits, used = {v.source_id for _, v in kept if v.fit.value == "yes"}, {i for x in plan.steps for i in x.source_ids}
+        needed = [offline.CHILD_STEP] + ([offline.COMMITTEE_STEP] if offline.ask_kind(message) == "deadline" else [])
+        steps = list(plan.steps)
+        for phase, ids, text in needed:
+            if set(ids) <= fits and not set(ids) & used:
+                title, description = text.get(language, text[ReplyLanguage.ENGLISH])
+                at = next((n for n, x in enumerate(steps) if x.phase not in NO_LAW_NEEDED), len(steps))
+                steps.insert(at, PlanStep(phase=phase, title=title, description=description, authority="", source_ids=ids))
+        return Plan(summary=plan.summary, steps=steps)
 
     def _offline(self, s: State, chosen: bool) -> Reply:
         """The fixed plan. No text leaves the server. If the topic isn't clear, she sees who to call."""
@@ -373,7 +402,7 @@ class Assistant:
             reply = state["reply"]
             if "understand" not in done:  # we couldn't tell whether she is in danger, so show help
                 reply.danger = reply.safety = True
-                self._set_helplines(reply)
+                self._set_helplines(reply, offline.about_child(message))
             reply.result, reply.questions = None, []
             if isinstance(e, LLMError):
                 return self._offline(state, chosen=False)

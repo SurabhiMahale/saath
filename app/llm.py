@@ -44,6 +44,7 @@ def _client(key: str, base_url: str, timeout: float, retries: int) -> OpenAI:
     return OpenAI(api_key=key, base_url=base_url, timeout=timeout, max_retries=retries)
 
 
+REFUSED = "empty or refused answer"
 _used_up: dict[str, float] = {}  # models over their daily limit, and when to try them again
 
 
@@ -77,10 +78,10 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
     waiting = deque([*(awake or names), None, *names, None, *names])
     answers: queue.Queue = queue.Queue()
     running: set[str] = set()
-    over_limit: set[str] = set()
+    over_limit: set[str] = set()  # and models that refused: neither gets a second turn
     overloaded: set[str] = set()
     again = s.llm_pause_seconds  # doubles each time
-    reason, started = "", time.monotonic()
+    reason, refused, started = "", False, time.monotonic()
 
     def work(name: str) -> None:
         began = time.monotonic()
@@ -102,7 +103,7 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
                 Thread(target=work, args=(name,), daemon=True).start()
                 break
         if not running:
-            raise LLMError(reason)
+            raise LLMError(REFUSED if refused else reason)
         # Between rounds, a model that hangs must not hold up another try of one that only had a short problem.
         between = bool(waiting) and waiting[0] is None and bool(reason)
         # All turns are used and we are only waiting for a slow model: use that time to retry an overloaded one.
@@ -125,7 +126,9 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
             trace.unfinished(len(running))
             return result, name
         if error is None:
-            reason = "empty or refused answer"
+            reason, refused = REFUSED, True
+            over_limit.add(name)  # it would refuse again, but another model may read it. A child's report of abuse was blocked this way
+            _resting[name] = time.monotonic() + s.llm_busy_rest_seconds
         elif isinstance(error, (RateLimitError, InternalServerError, APIConnectionError, ValidationError)):
             reason = type(error).__name__  # timeouts are a kind of APIConnectionError
             if isinstance(error, RateLimitError):
@@ -148,11 +151,14 @@ def ask(shape: type[T], system: str, user: str, model: str | None = None, timeou
     """Get an answer in the given shape, and the name of the model that wrote it."""
 
     def call(client: OpenAI, name: str) -> tuple[T | None, Any]:
-        reply = client.chat.completions.parse(
-            model=name,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            response_format=shape,
-        )
+        try:
+            reply = client.chat.completions.parse(
+                model=name,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                response_format=shape,
+            )
+        except (AttributeError, TypeError):  # Google's filter blocked it: the reply has no message, and the library can't read that
+            return None, None
         return reply.choices[0].message.parsed if reply.choices else None, getattr(reply, "usage", None)
 
     if recording is not None:

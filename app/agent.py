@@ -107,7 +107,7 @@ class Agent:
             reply.danger |= about.in_danger
             reply.self_harm |= about.self_harm or about.intent is Intent.SUPPORT
             reply.safety |= about.risky_plan
-            self._help(reply, about.under_18)
+            self._help(reply, about.under_18 or offline.about_child(f"{raw_story}\n{message}"))
             if about.intent is not Intent.LEGAL_HELP and reply.self_harm:
                 reply.text = say("support", reply.language)
                 return reply
@@ -128,7 +128,7 @@ class Agent:
                 reply.text = say("support", reply.language)
                 return reply
             reply.danger = True
-            self._help(reply)
+            self._help(reply, offline.about_child(f"{raw_story}\n{message}"))
             reply.failed, reply.text = True, say("failed", reply.language)
             reply.contacts = [self.rules.helplines["legal_aid"]]
         return reply
@@ -154,7 +154,7 @@ class Agent:
             reply.tools_used = ["calculate_deadline"]
             wanted_ids = ["posh_complaint"] if topics[0] is Topic.WORKPLACE_HARASSMENT else ["offence_up_to_3_years"]
             limits = [self.rules.deadlines[i] for i in wanted_ids]
-            reply.text = "\n".join(f"• {d.title}: {deadlines.describe(d, on)}" for d in limits)
+            reply.text = "\n".join(f"• {deadlines.title(d, reply.language)}: {deadlines.describe(d, on, reply.language)}" for d in limits)
         elif reply.self_harm:
             reply.text = say("support", reply.language)
         else:
@@ -165,7 +165,8 @@ class Agent:
         reply.helplines = [self.rules.helplines[i] for i in help_ids(reply.danger, reply.self_harm, under_18)]
 
     def _answer(self, reply: FollowUp, story: str, message: str, on: date | None, today: date) -> None:
-        box = Toolbox(self.engine, self.rules, on)
+        known = {d for d in [on, *dates(f"{story}\n{message}")] if d and d <= today}  # dates she gave us herself
+        box = Toolbox(self.engine, self.rules, on, given=known)
         system = SYSTEM.format(today=today, language=LANGUAGE_NAMES.get(reply.language, "the language of her new message"))
         user = f"<story>\n{story}\n</story>\n<new_message>\n{message}\n</new_message>"
         if reply.safety:
@@ -190,7 +191,6 @@ class Agent:
                 continue
             text = (said.content or "").strip()
             problems = self._problems(text, results, box)
-            known = {d for d in [on, *dates(f"{story}\n{message}")] if d and d <= today}  # dates she gave us herself
             # Tool results are checked text, so a limit is allowed only if one of them gave it. Errors repeat what the model wrote.
             checked = "\n".join(r for r in results if not r.startswith("Error"))
             cut = unproven(text, limits(checked), known | dates(checked), today)

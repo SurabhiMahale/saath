@@ -158,13 +158,17 @@ The same ten stories scored 9 of 10 in English and Hinglish and 8 of 10 in Hindi
 
 **The AI judge** answers five yes/no questions about each answer. It said yes 263 of 265 times, so its score says little by itself. To test it, 25 answers were broken on purpose, and it caught 23. It missed 2 of 5 answers that belonged to another woman's story, so don't trust its "fits her story". It is a Gemini model judging Gemini answers. A person still has to read them.
 
-What reading the failures showed:
+Reading the failures showed five problems. All were fixed the same day, mostly with code instead of prompt changes, and each has a test in `tests/test_fixes.py`:
 
-- **A child got no plan.** Gemini refuses to read a 15-year-old's report of abuse. The app then showed an error with 112, 181 and legal aid, but not Childline (1098).
-- For a 9-year-old, the steps covered medical care but never said to report to the police. The law was listed. The judge caught this.
-- In Hindi, "is it too late to complain?" was answered without the 3-month limit.
-- A husband locking her in was treated as domestic violence in all three languages, but wrongful confinement was never cited. A threat to kill was missed once in the same way.
-- The follow-up agent gave a time limit without the last date, though she had given the date. The same happens with a date from the calendar.
+| Found | Now |
+| --- | --- |
+| Gemini refused to read a 15-year-old's report of abuse. She got an error, without Childline (1098) | The next model is tried, then the ready-made plan. Childline and how to report are always shown |
+| A 9-year-old's plan never said to report to the police | That step is fixed and can't be left out |
+| In Hindi, "is it too late to complain?" was answered without the 3-month limit | The limit is always given, with the date, in her language |
+| Being locked in, and once a threat to kill, were treated only as domestic violence | Her words add those laws to the list that the fit check reads |
+| Follow-up answers left out the last date, even when she gave the date | Code works it out from the calendar or her message |
+
+The same stories then scored 32 of 32 and 29 of 29. That only shows these mistakes are gone: **29 of 32 is the honest score**, because the app has now been fixed on these stories. The agent test still counts one follow-up as wrong (21 of 22): the date is now right, but code worked it out instead of the AI. The new word rules got 30 of 34 fresh sentences right, so they still miss some wordings.
 
 ## Search experiment
 
@@ -189,7 +193,7 @@ An AI assistant wrote the 24 hard stories and their expected laws. Repeat it wit
 
 ## Roadmap
 
-- **Next:** fix the failures found above, a lawyer's review of some answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
+- **Next:** a new set of unseen stories, a lawyer's review of some answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

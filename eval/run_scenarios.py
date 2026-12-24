@@ -16,6 +16,7 @@ from threading import Lock
 
 from app import llm
 from app.assistant import Assistant
+from app.guardrails.privacy import hide
 from app.ingest import load_corpus
 from app.llm import LLMError, ask
 from app.messages import TEXT
@@ -45,6 +46,11 @@ def pace() -> None:
     llm._first_working = paced
 
 
+def refused(text: str) -> bool:
+    """Did Google refuse to read this story? The ready-made plan is then the app's real answer."""
+    return any(hide(text)[0] in x for x in getattr(llm.recording, "refused", ()))
+
+
 def run(kind: str, s: dict, engine: LawSearch, bot: Assistant, today: date | None = None) -> dict | None:
     on = date.fromisoformat(s["on"]) if s["on"] else None
     row: dict = {"kind": kind, "id": s["id"], "invented": None}
@@ -61,8 +67,8 @@ def run(kind: str, s: dict, engine: LawSearch, bot: Assistant, today: date | Non
             has = lambda i: i in row["cited"]  # noqa: E731
         else:
             r = bot.respond(s["text"], on, today)
-            if r.offline:
-                return None
+            if r.offline and not refused(s["text"]):
+                return None  # Gemini was busy, so this says nothing about the app
             row["cited"] = [c.source_id for c in r.result.answer.citations] if r.result else []
             row["invented"] = len(r.result.unknown_ids) if r.result else 0
             row |= {"danger": r.danger, "child_line": any(h.id == "child" for h in r.helplines), "checked": r.double_checked}

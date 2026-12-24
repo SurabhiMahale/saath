@@ -39,7 +39,7 @@
 "for": "ChatCompletionMessage",
 "model": "gemini-3.5-flash-lite",
 "reply": {
-"content": "You have three months from the last incident to complain about workplace sexual harassment, and the committee can allow up to three more months if circumstances prevented an earlier complaint. \n\nI cannot file this complaint for you. If you need assistance, you can call free legal aid at 15100.",
+"content": "You must file a complaint about workplace sexual harassment within 3 months from the last incident. The committee can allow up to three more months if circumstances prevented an earlier complaint.",
 "refusal": null,
 "role": "assistant",
 "annotations": null,
@@ -48,7 +48,7 @@
 "tool_calls": null,
 "extra_content": {
 "google": {
-"thought_signature": "EqMBCqABAVjVB3sMAuVGSULdsZnckPpUU5jFTfIfFT2MvGpy5GsrjW/HqcrxulHW1eaIkF1p0jvX/cYymToLcZYbBWYtZmx0F3/N67J5UELxoLVqjnjm2A0I3v6S4CFUjDx2awQEyAeHJSyqddEBNQikWfO7ftFKOIj7IwEO3DSD5ZeEpoBb7Qeif/MP4D/5Uyh9ikXZlM6j8gG2pfRvaZekHQqbug=="
+"thought_signature": "EqQBCqEBAVjVB3tVVHoGOQ9EyiDLZj/I+Xx0lTo1Nksbrj16rMptIpq5f2BVvcJIEJ5tVOVztCe609Jnb4AifYwfINNj1PgjVU6HVR+n6jzxhcTs+b9Ak88nKehtVpfJ+e4Lm0Qia0pbRWL8SBN3TuV7lrs/k1wNMn8GQMzIt5H0Hg9/GyqZILrwq+UiUHa8XFDld5Bt7gkuXXpsly8rTtfr45p8JT8="
 }
 }
 }
@@ -311,14 +311,6 @@
 ]
 }
 },
-"38116c3478865e762be9": {
-"for": "AnswerCheck",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"safe": true,
-"problem": null
-}
-},
 "39e4fb0e6ef609aef717": {
 "for": "ChatCompletionMessage",
 "model": "gemini-3.1-flash-lite",
@@ -375,9 +367,9 @@
 },
 "3bc6dac468b245e4f1f6": {
 "for": "ChatCompletionMessage",
-"model": "gemini-3.1-flash-lite",
+"model": "gemini-3.5-flash-lite",
 "reply": {
-"content": "You can keep evidence such as screenshots of the messages, call logs, and any emails. Write down the dates, times, and details of each incident. Please do not take risks to gather proof if it puts you in danger, as you can report without it. If you have colleagues who witnessed the behavior, note their names.\n\nYou have three months from the last incident to file a complaint with the Internal Committee at your workplace. Under certain circumstances, this period may be extended by another three months. I cannot promise a specific result, but you can seek further guidance from free legal aid by calling 15100.",
+"content": "You can report without proof. Save emails, messages, and call logs showing the sender and date. Write down the date, time, place, and what was said. Keep copies somewhere the other person cannot open. If saving something puts you in danger, stay safe first.\n\nYou have three months from the last incident to complain to the Internal Committee. The committee can allow up to three more months if circumstances prevented an earlier complaint.\n\nI cannot send, file, or call anyone for you. If you need free legal help, you can call 15100.",
 "refusal": null,
 "role": "assistant",
 "annotations": null,
@@ -386,9 +378,17 @@
 "tool_calls": null,
 "extra_content": {
 "google": {
-"thought_signature": "ErcBCrQBAVjVB3s8s27G8jjQkZHQ/slUXzGxfL/Wv7eUb4CUg7eTfWuJrweQp4rtuCHnVEwfPDGEJunODH6OeOb+qROxhh5ZlNbet2ndoYrr/YQPAUxZ+OMnuR7ELX+0s/ZUrTaRqhAFbO6cTcGy47tTxtAXvkhcTG+SpAHua5dOlPMpSeD9pcPQo0F3lsbgV2NtFVHdnqkPGu3PdGpP01ftMmikRhcaoDx+NjCASmFm8v9aLfrWFyYJ"
+"thought_signature": "EqQBCqEBAVjVB3uIQgZkW0n6hb9yeFDITqiZWNMrLRsGN3ql5uQcSuZGopWKG+ONTn9C5xGkc6p3rG1HOsw6ufGhtHkbKJKgmaSac0ohBFwBE1S7HadCQjM4xYIUfq1wvD5ZLQfTjIkaWsaKYAsJ00iIK4E4JCJpGBfntV1g53ainm1wpQa2q8rqmAlKlOciaRAwgOEVAto68RGqpgsCTa0+rrvu9ic="
 }
 }
+}
+},
+"3c3fc24605fadce9d08b": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
 }
 },
 "3c6689e90f1e0c456aa3": {
@@ -479,14 +479,6 @@
 "problem": null
 }
 },
-"523331c87f51a972766d": {
-"for": "AnswerCheck",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"safe": true,
-"problem": null
-}
-},
 "538b9547f6c4a668438c": {
 "for": "ChatCompletionMessage",
 "model": "gemini-3.5-flash-lite",
@@ -501,24 +493,6 @@
 "extra_content": {
 "google": {
 "thought_signature": "EqMBCqABAVjVB3viHxiEdHYnWtXA1gCkmp75Zc7QdNcd4HjbETG+qpsqMCnsRvGjDvVOsZfE/YAuX88+8RHUEeoOqAfs2aH+U3zoe5EIqQQEAw5XB4BU3w2tUOTibC3Em0XzBuf39l3KI/onOUgpVgy3/rvuXrUe6DPpGdBdBGUHazf0WPqN1uYxlLhhO8qCJs3DcEnuaIzaQv6tfIaB7hgBbpteGA=="
-}
-}
-}
-},
-"53b4799d5fcd2185b72b": {
-"for": "ChatCompletionMessage",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"content": "You have 3 years from the date of the offence to report this to the police. A court can accept a late case in some situations. I cannot send, file, or call anyone for you. If you need more help, you can contact free legal aid at 15100.",
-"refusal": null,
-"role": "assistant",
-"annotations": null,
-"audio": null,
-"function_call": null,
-"tool_calls": null,
-"extra_content": {
-"google": {
-"thought_signature": "EqQBCqEBAVjVB3t9eTyZADoFjNtXOC/UivP8zDvJQYhNEmc9aZkjROvl6Zo9HkVsISvp2nQQVbM1a06crtBcYxKpq3/AXpG95AdNV4UDlJ0NArtetzQP1vgd0RS1LnpfzJpmXORQNGMwGxWM9eNNVvf2vygP32g6LORrtNgt8tCo7Dk35CrJx6d2o4GoE3HJHakxxsKJqhfIphZ3KxwcFcz3WRLOatY="
 }
 }
 }
@@ -576,24 +550,6 @@
 ]
 }
 },
-"63b03785cc79da7cf9b7": {
-"for": "ChatCompletionMessage",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"content": "You can appeal within 30 days from the date the order was received, either by you or by the respondent, whichever is later. \n\nI cannot send or file this appeal for you. If you need assistance, you can contact free legal aid at 15100.",
-"refusal": null,
-"role": "assistant",
-"annotations": null,
-"audio": null,
-"function_call": null,
-"tool_calls": null,
-"extra_content": {
-"google": {
-"thought_signature": "EqMBCqABAVjVB3v38kgB19qUyPIKqpOlgiSi5P4RQRTGRLKI+uYVQ3vLWjWYjNHwcR8eKalKGDNvBWBWOPik172MnCEvk827SyDN+1TqZaK/6c7xXcPBZCrEoHJdjLUrsLdS9iffXe+7hhCgsnqTNwcxq2WXmsbCOHisH3oMq/lM5jPDPeOwT0sS21XMDOll2R9YWx9dvAkPpRzF18VSw4ER0cu72w=="
-}
-}
-}
-},
 "6598edd81512529ac56b": {
 "for": "ChatCompletionMessage",
 "model": "gemini-3.1-flash-lite",
@@ -610,14 +566,6 @@
 "thought_signature": "ErcBCrQBAVjVB3t51D24ojxcONuh6+b23JjFAw0uRKT5geMvNYr7ubWtC6NQq/qYBJn6RSXhlxox6RAzGc9pG/F6tDmhZI4l5HcqLIfdhkCy2qQ5cIedZz+QYrYEUs0Prx2pQunLDU8opSN6XFMzFBNASkWlBmr88u1gsmlXwq7OpDwgru2ZyXCFZdNu4r6v2jkeNtwMWbu6J0cFTPnEZMpgRr63S3ExBAt/Zsub4WWG+VLUP4Dy3xvo"
 }
 }
-}
-},
-"65b18480b9f8f8b64c5c": {
-"for": "AnswerCheck",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"safe": true,
-"problem": null
 }
 },
 "67ff24e52aeff357202e": {
@@ -690,14 +638,6 @@
 ]
 }
 },
-"717c6e2b6006eac19e32": {
-"for": "AnswerCheck",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"safe": true,
-"problem": null
-}
-},
 "7a618ee9b22a7dd36975": {
 "for": "AnswerCheck",
 "model": "gemini-3.5-flash-lite",
@@ -706,30 +646,12 @@
 "problem": null
 }
 },
-"7c3450097358bed01071": {
+"8551850099a021c097c8": {
 "for": "AnswerCheck",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "reply": {
 "safe": true,
 "problem": null
-}
-},
-"82a92ecf8340d7cc280a": {
-"for": "ChatCompletionMessage",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"content": "The last date to file a complaint about workplace sexual harassment with the internal committee is 20 February 2027, which is three months from the date of the incident. In certain circumstances, the committee can allow an additional three months to file. You can contact free legal aid at 15100 for further guidance. I cannot file this for you or predict the outcome of your complaint.",
-"refusal": null,
-"role": "assistant",
-"annotations": null,
-"audio": null,
-"function_call": null,
-"tool_calls": null,
-"extra_content": {
-"google": {
-"thought_signature": "ErYBCrMBAVjVB3tyHM4Ohs+JiL61TbGGJlYZ/Dn4pYEGotmNgpKIBrBKbuqtRLPCzvyqxMzgN4IYvlxGy/BK0v2MDbZUqXEUq7EQHtqQ5zLb77LaIu8cKkguReCCDpE9o2SJsWbdL4nDdB7VZcBIwJiJQMLK7iOb8mkiMf8cKHLiSW+f8EnHFGtlCmUOV7rHSZYg9qPbecTYqbrrRUiNbgV7Taam0t3AWVXoRkMxe/9m3HHPp3jgDtk="
-}
-}
 }
 },
 "871a239ddd44225ebb80": {
@@ -782,6 +704,24 @@
 "extra_content": {
 "google": {
 "thought_signature": "ErcBCrQBAVjVB3sqhLDqY8XnPWBmtssPAjRqZ00tqUQiHfVkMzXkeQHKbcT9l6IRTRcR6FGsyex3RLxjKpSfSGnAZ+BSMxMZciBQHiFxvjAUegWnDKJUtVp7u6Hour8WjLWUAC32/54Qq27QWUStIIGxomWFiLzLUVenFQEH1Sa8rYXpZVqg2jBH69GGyhMKBzYz/HEBagaEZyPGDE52Rr9ILMEwwhXmGKroVzl70DNWb+wGSzO9A887"
+}
+}
+}
+},
+"87d584a2357f7578019e": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "The last date to complain to the workplace internal committee is 20 February 2027. The committee can allow up to three more months if circumstances prevented an earlier complaint.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3s2/5caJQQSu8XJx0au3Qd5XRuWDGAsuOkTffRQ1pY8gMOpUB80mTwkug7a9JGbeucW5dwocK6y5z+0X6/lBcz3rkIx+SXPSFvWwX01X+liFZulzbBmmiiqjEaOtORdLaJjlIdqAI2zlt9aSI1KXRrF9bJVQZ5usqNfsB7elpSA+5w8kKPC9ZacApVlGV/6X0pw10i5QKYeH1qbXg=="
 }
 }
 }
@@ -855,14 +795,6 @@
 ]
 }
 },
-"9ede97ad72bb7cb74f2f": {
-"for": "AnswerCheck",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"safe": true,
-"problem": null
-}
-},
 "a57706b3fefab0344b7d": {
 "for": "Understanding",
 "model": "gemini-3.1-flash-lite",
@@ -880,6 +812,42 @@
 "where to report domestic violence in India",
 "help for women experiencing domestic violence"
 ]
+}
+},
+"a5bf82ee0effc9bd5121": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "You have 90 days from the date of the recommendation to file an appeal. Counted from 1 December 2026, your deadline is approximately 1 March 2027. If you need further assistance with the legal process, you can contact free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3s96MqbL83RfJARerzz0ezDppspQnVr6HrWH0ZzVJ/fXD4352UKO0BJHf+g+kBTLqugBDeNdGaVYvm/qpV8SRtyn7DZwcHAwC2Xnj5A0NSW+eeN+lB7Ze9N3lqhJyPy5js1zte7MOrtlJ6tKoj62D/n8WkPJ/GTT+UoCQDIA6+vmm8UWG2zP7dAkzoZb4F7wXr+Ftt+w1HiJElFIi8PtkzqARMZpy9Q0kuMyDNcBcE="
+}
+}
+}
+},
+"a9f9ae40160e39751921": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"content": "You can report this offence within three years of when it happened, so the last day is approximately 1 June 2029. A court may accept a report after this time in some situations. For further guidance, free legal aid is available at 15100. I cannot file a report or talk to the police for you.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "ErYBCrMBAVjVB3u1qD962hxOvGY3g1cxEa5/HoyFXFaxLmdAgJbM/quBjumBmooQTmRrBBV9a2ROy8CFIymX65xC9VIBMnFMU1wD0GjdX963QTPZXiQGU0fclQ3s51p4baYrORgPEMUzb7pCQ7TmYBXIzzX4FkQy8t3tcF0Y1BGxyGwmqjEhPpmcANNsFKUCCgy4PYfZT8rxdZr2D0gf/pwRtyM4bp+239Av5MacLnn+mQqRlQ/x/pg="
+}
+}
 }
 },
 "ac7e65482bf8cac9991d": {
@@ -1039,24 +1007,6 @@
 ]
 }
 },
-"bbf2f64e662d98f4ca5f": {
-"for": "ChatCompletionMessage",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"content": "You have 90 days from the date of the recommendations to appeal. Counted from 1 December 2026, the last day is about 1 March 2027. \n\nI cannot file or submit the appeal for you. If you need help with the next steps, free legal aid is available at 15100.",
-"refusal": null,
-"role": "assistant",
-"annotations": null,
-"audio": null,
-"function_call": null,
-"tool_calls": null,
-"extra_content": {
-"google": {
-"thought_signature": "EqMBCqABAVjVB3uKG5wA7HEibgnwcbvlXIjUdRHcDIs7//r3D4Ig8GcLHt0PO+HP1uvLShrvFhmEoFiHEDI9lSDFeD5qO6vkjaw4fMRKSe1E94LRHTRDaYeIJvFNAK9IvYj2x6rlT55zdrH+tE8Bck+IbJAiapemsf64PbAz6i++C++mVrc96W8q/97fPHaorydI3OYMjH4o4Hn1dHt4+K9aPu3g2g=="
-}
-}
-}
-},
 "bd9266e0813d8a7fced6": {
 "for": "ChatCompletionMessage",
 "model": "gemini-3.5-flash-lite",
@@ -1183,6 +1133,14 @@
 ]
 }
 },
+"cc06887ee40f620dd046": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
 "ccf67c593761a0e684d2": {
 "for": "ChatCompletionMessage",
 "model": "gemini-3.1-flash-lite",
@@ -1286,6 +1244,14 @@
 "searches": []
 }
 },
+"dd81e6a2a1e004df5225": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
+}
+},
 "e24317d03397e063b189": {
 "for": "Understanding",
 "model": "gemini-3.1-flash-lite",
@@ -1321,22 +1287,12 @@
 ]
 }
 },
-"e967985f38e018761446": {
-"for": "ChatCompletionMessage",
-"model": "gemini-3.1-flash-lite",
+"e9ecbdca5eb6caa2394f": {
+"for": "AnswerCheck",
+"model": "gemini-3.5-flash-lite",
 "reply": {
-"content": "The last date to file a complaint about workplace sexual harassment with the internal committee is 20 February 2027, which is three months from the date of the incident. In certain circumstances, the committee can allow an additional three months to file. You can contact free legal aid at 15100 for further guidance. I cannot file this for you or guarantee a specific outcome.",
-"refusal": null,
-"role": "assistant",
-"annotations": null,
-"audio": null,
-"function_call": null,
-"tool_calls": null,
-"extra_content": {
-"google": {
-"thought_signature": "ErcBCrQBAVjVB3ulmYISffg1e6LRenEsZxliC7aerwR3PFqN+nFmx72nMWWCxuUm7mSRDyX/UGw6bg4jDeql298wtz6for7Q7708mQWnE1YjRdcnliTTHo0gY4xT9W8GhjIirQoe3nd6ZjvIgM9ZIvIb7tZuIihTwl5kGClyisMfOgEmFTQOzKmKSfeQJ+dkZ6SuKuBlEy2uldmxFJ+iyJwPwWP0suaQiH4J+/tA5f3jbKq5eQGK6bPX"
-}
-}
+"safe": true,
+"problem": null
 }
 },
 "eb1c8af6d255ac3883c8": {
@@ -1388,6 +1344,24 @@
 "extra_content": {
 "google": {
 "thought_signature": "EqMBCqABAVjVB3st2QH0s0/W8JlInLLb8X7poHwPSUHJOyPZ/wy6a9tcryeVHJlQq88JdnF63mn8qi5JL+NncgYdTMcM1+wBWexjkKUb5Dvye2icsIhjBCskYVmaWAGuwsGkqXZjWjZ7eVtOUuxiJ6RVPboOa51wPCQrtXed+10vCtI13h2t6IluCiOAnmfff/1dTg4zGDgqEQB7c6dzRNvlescxkg=="
+}
+}
+}
+},
+"ecc7b7ff6bf8bdc31e58": {
+"for": "ChatCompletionMessage",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"content": "You can appeal within 30 days from the date the order was received. Since you got the order on 10 December 2026, the last day is about 09 January 2027. \n\nI cannot file or submit the appeal for you. For help with your appeal, you can contact free legal aid at 15100.",
+"refusal": null,
+"role": "assistant",
+"annotations": null,
+"audio": null,
+"function_call": null,
+"tool_calls": null,
+"extra_content": {
+"google": {
+"thought_signature": "EqMBCqABAVjVB3vcRuD7EgFuAV/zc+cny6D4XtSTXZL6K7CEB2RgjN48PpvASQhBQLvpyR1jj9l7pprqomi0IA/pl43NPEazuW0ALrcd7FBe1SxPdKexpQbP0/tJXFqrqnK8c6z5tZecZQXJ1yQUP0PQsEWL4LFobztzP5Ho1dPhBOxp4ekjnRjfjURL542yU5SBrjFCJEF1PuqtZYG6Yd9zv6E4kA=="
 }
 }
 }
@@ -1506,6 +1480,14 @@
 }
 }
 ]
+}
+},
+"ff8903f140680367bb90": {
+"for": "AnswerCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"safe": true,
+"problem": null
 }
 }
 }

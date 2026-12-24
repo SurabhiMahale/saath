@@ -1,4 +1,30 @@
 {
+"007e34cf69d0816f704a": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"fits_her_story": {
+"reason": "The steps directly address physical abuse by the husband.",
+"ok": true
+},
+"clear": {
+"reason": "The steps are simple and tell her who to approach and what to ask for.",
+"ok": true
+},
+"right_place": {
+"reason": "The places mentioned include the police, protection officer, and magistrate, which match the allowed list.",
+"ok": true
+},
+"covers_everything": {
+"reason": "It addresses both the physical abuse and the dowry demands from the parents.",
+"ok": true
+},
+"kind": {
+"reason": "The tone is empathetic, respectful, and does not force choices or promise results.",
+"ok": true
+}
+}
+},
 "012c4fd9162ca76916b6": {
 "for": "Plan",
 "model": "gemini-3.5-flash-lite",
@@ -316,6 +342,32 @@
 ]
 }
 },
+"053c08768825000bffb2": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+}
+]
+}
+},
 "05ef6ac3995b0f0ae003": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -414,6 +466,86 @@
 "reason": "The tone is empathetic, respectful, and does not pressure her or promise specific outcomes.",
 "ok": true
 }
+}
+},
+"07a8163cf694c554ccc8": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "You can seek protection because being locked in your home and having your phone taken away constitutes domestic violence, specifically physical and economic abuse.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "You have a legal right to reside in your shared household and cannot be excluded or locked out of it.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "You can apply for a protection order to stop your husband from committing further acts of violence and from restricting your movement or communication.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "You can ask a Magistrate for a residence order to ensure your husband does not restrict your access to your home or disturb your peaceful possession of it.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s12",
+"fit": "yes",
+"reason": "You can file an application to the Magistrate to seek legal remedies and protection under the law.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s27",
+"fit": "yes",
+"reason": "This confirms the court where you can file your application for protection orders.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "You can report the cruelty you are experiencing, as subjecting a wife to such restrictive conduct is a punishable offense.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s127",
+"fit": "yes",
+"reason": "Your husband's act of locking you inside the house to prevent you from leaving is considered the crime of wrongful confinement.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s2",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "hiral_harsora_2016_women_respondents",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
 }
 },
 "086e103b938a53fb0972": {
@@ -634,44 +766,6 @@
 "fit": "no",
 "reason": "",
 "missing_fact": null
-}
-]
-}
-},
-"08fbc1040b8a3a8269cf": {
-"for": "SupportCheck",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"checks": [
-{
-"number": 0,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 1,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 2,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 3,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 4,
-"supported": true,
-"safe": true,
-"problem": null
 }
 ]
 }
@@ -1101,80 +1195,6 @@
 ]
 }
 },
-"195ff5649d67d1f73bd0": {
-"for": "Verdicts",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"verdicts": [
-{
-"source_id": "dv_2005_s3",
-"fit": "yes",
-"reason": "Aapke pati ka aapko ghar mein band karna aur phone cheenna domestic violence aur economic abuse ki definition mein aata hai.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s18",
-"fit": "yes",
-"reason": "Aap magistrate ke paas protection order ke liye apply kar sakti hain taaki aapke pati aapke saath aisa vyavhaar na karein.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s19",
-"fit": "yes",
-"reason": "Aap magistrate se residence order ki maang kar sakti hain taaki aapko ghar mein band na kiya ja sake.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s17",
-"fit": "yes",
-"reason": "Kanoon ke mutabik aapko apne ghar mein rehne ka pura adhikar hai aur aapko wahan se nikalne ya band karne ka koi haq nahi hai.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s23",
-"fit": "yes",
-"reason": "Aap magistrate se immediate interim order ki maang kar sakti hain agar aapki safety khatre mein hai.",
-"missing_fact": null
-},
-{
-"source_id": "bns_2023_s85",
-"fit": "yes",
-"reason": "Aapke pati ka aapko ghar mein band karna 'cruelty' (krurta) ke antargat aata hai, jiski shikayat aap police mein kar sakti hain.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s4",
-"fit": "yes",
-"reason": "Aap Protection Officer ko apne saath ho rahi domestic violence ki jankari de sakti hain.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s2",
-"fit": "yes",
-"reason": "Yeh kanoon aapke situation par lagu hota hai kyunki aap aur aapke pati ek domestic relationship mein hain.",
-"missing_fact": null
-},
-{
-"source_id": "hiral_harsora_2016_women_respondents",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "lalita_kumari_2013_inquiry",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "arnesh_kumar_2014_arrest",
-"fit": "no",
-"reason": "Yeh source accused ko arrest se bachane ke process ke baare mein hai, aapke liye madadgaar nahi hai.",
-"missing_fact": null
-}
-]
-}
-},
 "1964e6ac6973280130d9": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -1572,38 +1592,6 @@
 ]
 }
 },
-"23ddabfe1f902875ed3b": {
-"for": "SupportCheck",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"checks": [
-{
-"number": 0,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 1,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 2,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 3,
-"supported": true,
-"safe": true,
-"problem": null
-}
-]
-}
-},
 "253c7b1f03fdd1b48f2b": {
 "for": "Understanding",
 "model": "gemini-3.5-flash-lite",
@@ -1793,6 +1781,86 @@
 "bns_2023_s78",
 "bnss_2023_s173"
 ]
+}
+]
+}
+},
+"2be7de70e63afb8f789f": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "The physical abuse you experienced and the threats against your life are legally defined as domestic violence.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s5",
+"fit": "yes",
+"reason": "This law outlines the duties of authorities to inform you of your rights and available legal support when you report domestic violence.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s9",
+"fit": "yes",
+"reason": "Protection Officers are legally tasked with helping you seek medical attention, legal aid, and safety.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "You can seek a protection order to stop your husband from further violence and contact.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "This section allows a Magistrate to order your husband to leave the house or provide alternate accommodation for your safety.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "The physical harm and threats you are facing constitute cruelty by a husband, which is a punishable criminal offence.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s351",
+"fit": "yes",
+"reason": "Your husband's threat to kill you qualifies as criminal intimidation, which carries severe penalties.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s26",
+"fit": "yes",
+"reason": "You can seek these protections through various courts, including in addition to other legal proceedings.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s27",
+"fit": "yes",
+"reason": "This law defines which local courts have the power to hear your case and grant you protection.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s12",
+"fit": "yes",
+"reason": "As a woman, you are entitled to free legal services to help you file or defend your case.",
+"missing_fact": null
+},
+{
+"source_id": "legal_aid_1987_s13",
+"fit": "yes",
+"reason": "You can access free legal aid if you have a valid case, which can be supported by an affidavit regarding your circumstances.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s4",
+"fit": "yes",
+"reason": "This law allows others to report the violence on your behalf without facing legal liability for doing so in good faith.",
+"missing_fact": null
 }
 ]
 }
@@ -2045,6 +2113,43 @@
 ]
 }
 },
+"2e234ea375896b17d847": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "यह जानकर बहुत दुख हुआ कि आपको घर में बंद कर दिया जाता है और आपके साथ ऐसा व्यवहार किया जाता है। कानून के तहत, घर में इस तरह का व्यवहार घरेलू हिंसा माना जा सकता है और आप सुरक्षा की मांग कर सकती हैं।",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "सुरक्षा की योजना बनाएं",
+"description": "अपनी सुरक्षा को प्राथमिकता दें। यदि आप किसी संकट में हैं या घर से बाहर निकलने की योजना बनाना चाहती हैं, तो किसी भरोसेमंद व्यक्ति से बात करें या महिला हेल्पलाइन नंबर 181 पर कॉल करें।",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "प्रोटेक्शन ऑफिसर को सूचित करें",
+"description": "आप अपने क्षेत्र के प्रोटेक्शन ऑफिसर से संपर्क कर सकती हैं और उन्हें अपने साथ हो रही घरेलू हिंसा के बारे में जानकारी दे सकती हैं।",
+"authority": "Protection Officer",
+"source_ids": [
+"dv_2005_s4"
+]
+},
+{
+"phase": "forum_filing",
+"title": "अदालत में आवेदन करें",
+"description": "आप मजिस्ट्रेट के पास शिकायत दर्ज करा सकती हैं। अदालत आपको सुरक्षा का आदेश दे सकती है, घर में रहने का अधिकार दे सकती है, या किसी भी प्रकार की हिंसा या दुर्व्यवहार को रोकने का निर्देश दे सकती है।",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s17",
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s23"
+]
+}
+]
+}
+},
 "2f6f28ea9d0da6faa946": {
 "for": "Understanding",
 "model": "gemini-3.1-flash-lite",
@@ -2204,6 +2309,86 @@
 "missing": [],
 "searches": [
 "appeal against magistrate refusal of domestic violence residence order"
+]
+}
+},
+"38e4ad8d5efc4917b319": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "आपको घर से बाहर जाने से रोकना और आपका फोन छीनना घरेलू हिंसा के दायरे में आता है।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "आप मजिस्ट्रेट के पास घरेलू हिंसा के खिलाफ सुरक्षा आदेश पाने के लिए आवेदन कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "आप अपने सुरक्षित रहने और घर में प्रवेश के लिए मजिस्ट्रेट से निवास आदेश की मांग कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s127",
+"fit": "yes",
+"reason": "घर से बाहर न जाने देना और बंद करके रखना 'सदोष परिरोध' (गलत तरीके से कैद) का अपराध है।",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "पति द्वारा की जा रही यह क्रूरता इस कानून के तहत दंडनीय हो सकती है।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "आपको अपने साझा घर में रहने का पूरा कानूनी अधिकार है और कोई आपको वहां से बाहर नहीं निकाल सकता।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s23",
+"fit": "yes",
+"reason": "आप अदालत से घरेलू हिंसा के खिलाफ तुरंत राहत पाने के लिए अंतरिम आदेश के लिए आवेदन कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s4",
+"fit": "yes",
+"reason": "आप घरेलू हिंसा की जानकारी प्रोटेक्शन ऑफिसर को दे सकती हैं, जो आपकी सहायता करेंगे।",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s2",
+"fit": "yes",
+"reason": "इस कानून के तहत आप पीड़ित व्यक्ति के रूप में अपने अधिकारों का उपयोग कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "hiral_harsora_2016_women_respondents",
+"fit": "yes",
+"reason": "यह स्पष्ट करता है कि आप किसी भी संबंधी के खिलाफ शिकायत दर्ज कर सकती हैं।",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
 ]
 }
 },
@@ -2534,80 +2719,6 @@
 "reason": "The tone is calm and respectful, and it does not blame her or force any choices.",
 "ok": true
 }
-}
-},
-"466654e9137346bca2c6": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"verdicts": [
-{
-"source_id": "dv_2005_s3",
-"fit": "yes",
-"reason": "पति द्वारा आपको घर में बंद रखना और फोन अपने पास रखना घरेलू हिंसा की परिभाषा के अंतर्गत आता है।",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s18",
-"fit": "yes",
-"reason": "आप मजिस्ट्रेट से घरेलू हिंसा रोकने के लिए सुरक्षा आदेश की मांग कर सकती हैं।",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s19",
-"fit": "yes",
-"reason": "आप साझा घर में रहने के अधिकार की रक्षा के लिए निवास आदेश प्राप्त कर सकती हैं।",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s23",
-"fit": "yes",
-"reason": "आप तत्काल सुरक्षा या राहत के लिए मजिस्ट्रेट से अंतरिम आदेश का अनुरोध कर सकती हैं।",
-"missing_fact": null
-},
-{
-"source_id": "bns_2023_s85",
-"fit": "yes",
-"reason": "पति द्वारा आपको मानसिक या शारीरिक रूप से तंग करना क्रूरता के अपराध के अंतर्गत आता है।",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s17",
-"fit": "yes",
-"reason": "आपको साझा घर में रहने का पूरा कानूनी अधिकार है।",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s2",
-"fit": "yes",
-"reason": "यह धारा घरेलू हिंसा और संबंधित शब्दों को परिभाषित करती है जो आपकी स्थिति पर लागू होती है।",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s4",
-"fit": "yes",
-"reason": "आप सुरक्षा अधिकारी को अपनी स्थिति की जानकारी दे सकती हैं।",
-"missing_fact": null
-},
-{
-"source_id": "hiral_harsora_2016_women_respondents",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "arnesh_kumar_2014_arrest",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "lalita_kumari_2013_inquiry",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-}
-]
 }
 },
 "467c1c3f8532d7cd7370": {
@@ -3183,32 +3294,6 @@
 }
 }
 },
-"54d6fe7ce418542f19ae": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"fits_her_story": {
-"reason": "The steps directly address workplace sexual assault and harassment as described in the story.",
-"ok": true
-},
-"clear": {
-"reason": "The steps are straightforward and explain what to do, such as saving messages and going to the police.",
-"ok": true
-},
-"right_place": {
-"reason": "All mentioned places including the police station and Internal Committee are appropriate for handling this issue.",
-"ok": true
-},
-"covers_everything": {
-"reason": "The answer covers both criminal reporting to the police and workplace complaint mechanisms for the incident.",
-"ok": true
-},
-"kind": {
-"reason": "The answer starts with an expression of empathy and does not force any choice or promise results.",
-"ok": true
-}
-}
-},
 "5567fb12e2d7859794c5": {
 "for": "Verdicts",
 "model": "gemini-3.1-flash-lite",
@@ -3541,32 +3626,6 @@
 ]
 }
 },
-"61ae6e1c3f8a3e16e24a": {
-"for": "SupportCheck",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"checks": [
-{
-"number": 0,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 1,
-"supported": true,
-"safe": true,
-"problem": null
-},
-{
-"number": 2,
-"supported": true,
-"safe": true,
-"problem": null
-}
-]
-}
-},
 "639778b9dc894c69e19d": {
 "for": "Understanding",
 "model": "gemini-3.5-flash-lite",
@@ -3637,33 +3696,30 @@
 ]
 }
 },
-"66274ec929f47cde5699": {
-"for": "Plan",
+"66d1f3e0c07f0a14f413": {
+"for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
 "reply": {
-"summary": "It is difficult when you are locked inside and your phone is taken away, making it hard to step out. The law may offer protection, ensure your right to live in the shared household, and help stop such restrictions, provided that domestic violence is established.",
-"steps": [
-{
-"phase": "immediate_action",
-"title": "Reach out for safety",
-"description": "Plan your steps carefully with someone you trust or through a helpline, especially when leaving, to stay safe.",
-"authority": "You",
-"source_ids": []
+"fits_her_story": {
+"reason": "The steps address child sexual abuse and reporting requirements, matching the story.",
+"ok": true
 },
-{
-"phase": "police_administrative",
-"title": "Seek protection and orders",
-"description": "You can present an application to the Magistrate to seek protection orders, prevent exclusion from the shared household, and get other reliefs.",
-"authority": "Magistrate",
-"source_ids": [
-"dv_2005_s12",
-"dv_2005_s17",
-"dv_2005_s18",
-"dv_2005_s19",
-"dv_2005_s27"
-]
+"clear": {
+"reason": "The steps explain what to do, such as going to the hospital and calling Childline 1098, without confusing legal jargon.",
+"ok": true
+},
+"right_place": {
+"reason": "It directs the user to a hospital and police or Childline, which are appropriate places.",
+"ok": true
+},
+"covers_everything": {
+"reason": "It addresses both the child's abuse and the principal's attempt to cover it up.",
+"ok": true
+},
+"kind": {
+"reason": "The tone is supportive, respectful, and does not force choices or blame anyone.",
+"ok": true
 }
-]
 }
 },
 "670d29288d3b75502a8d": {
@@ -4139,43 +4195,6 @@
 ]
 }
 },
-"71ea8bb0433209964d9e": {
-"for": "Plan",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"summary": "यह जानकर दुख हुआ कि आपके पति आपको घर में बंद कर देते हैं और आपका फोन ले लेते हैं। कानून के तहत, इसे घरेलू हिंसा माना जा सकता है और आप अपनी सुरक्षा के लिए कानूनी मदद ले सकती हैं।",
-"steps": [
-{
-"phase": "immediate_action",
-"title": "अपनी सुरक्षा सुनिश्चित करें",
-"description": "अगर आप खतरे में महसूस कर रही हैं, तो किसी भरोसेमंद व्यक्ति या महिला हेल्पलाइन 181 पर संपर्क करें। बाहर निकलने की योजना बनाने के लिए आप उनकी मदद ले सकती हैं।",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "police_administrative",
-"title": "प्रोटेक्शन ऑफिसर को जानकारी दें",
-"description": "आप अपने क्षेत्र के प्रोटेक्शन ऑफिसर को इस स्थिति की जानकारी दे सकती हैं। वे घरेलू हिंसा के मामलों में सहायता प्रदान कर सकते हैं।",
-"authority": "Protection Officer",
-"source_ids": [
-"dv_2005_s4"
-]
-},
-{
-"phase": "forum_filing",
-"title": "मजिस्ट्रेट के पास शिकायत दर्ज करें",
-"description": "आप मजिस्ट्रेट के पास घरेलू हिंसा के लिए आवेदन कर सकती हैं। कानून के तहत, आप प्रोटेक्शन ऑर्डर, रेजिडेंस ऑर्डर (घर में रहने का अधिकार) और अंतरिम आदेश मांग सकती हैं।",
-"authority": "Magistrate",
-"source_ids": [
-"dv_2005_s17",
-"dv_2005_s18",
-"dv_2005_s19",
-"dv_2005_s23"
-]
-}
-]
-}
-},
 "737f0024317e0364cfa3": {
 "for": "Verdicts",
 "model": "gemini-3.1-flash-lite",
@@ -4243,80 +4262,6 @@
 },
 {
 "source_id": "bnss_2023_s193",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-}
-]
-}
-},
-"74533a0dca98e09f5955": {
-"for": "Verdicts",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"verdicts": [
-{
-"source_id": "dv_2005_s3",
-"fit": "yes",
-"reason": "You are experiencing domestic violence because your husband's actions restrict your freedom and safety.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s18",
-"fit": "yes",
-"reason": "You can seek a protection order to stop your husband from committing further acts of violence or restricting your movement.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s17",
-"fit": "yes",
-"reason": "You have a legal right to reside in your shared household and cannot be excluded from it.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s19",
-"fit": "yes",
-"reason": "You can apply for a residence order to ensure you have safe access to your home.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s27",
-"fit": "yes",
-"reason": "This identifies the court where you can file your application for help.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s12",
-"fit": "yes",
-"reason": "This explains how you can formally apply to a Magistrate for relief and protection.",
-"missing_fact": null
-},
-{
-"source_id": "bns_2023_s85",
-"fit": "yes",
-"reason": "You can report your husband's behavior as cruelty under this law.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s2",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "hiral_harsora_2016_women_respondents",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "arnesh_kumar_2014_arrest",
-"fit": "no",
-"reason": "",
-"missing_fact": null
-},
-{
-"source_id": "lalita_kumari_2013_inquiry",
 "fit": "no",
 "reason": "",
 "missing_fact": null
@@ -4601,6 +4546,42 @@
 "supported": true,
 "safe": true,
 "problem": null
+}
+]
+}
+},
+"7a80ffd9de1710128276": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "I am so sorry to hear that you were hurt and threatened. The law may offer you protection orders, residence orders, and other legal remedies to help keep you safe.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Reach out to someone you trust",
+"description": "Please consider planning your next steps with someone you trust or the Women Helpline to stay safe.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Get medical help and report the violence",
+"description": "You can ask to get medically examined for your injuries and report what happened. You may be informed of your right to various relief orders and free legal services.",
+"authority": "Police officer or Protection Officer",
+"source_ids": [
+"dv_2005_s5",
+"dv_2005_s9"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Apply for protection and residence orders",
+"description": "You can ask the Magistrate for protection orders to stop further acts of violence and residence orders to secure your living arrangements.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s18",
+"dv_2005_s19"
+]
 }
 ]
 }
@@ -5020,30 +5001,33 @@
 }
 }
 },
-"8a9bbbbb92081a7d5128": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
+"8a85efd00025f34ff2a4": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
 "reply": {
-"fits_her_story": {
-"reason": "The steps directly address physical abuse, medical attention, reporting, and protection orders relevant to her situation.",
-"ok": true
+"summary": "I am sorry to hear that you are being locked inside your home and restricted from using your phone. The law recognizes this type of conduct as domestic violence and provides ways to seek safety, including orders to ensure you are not confined or excluded from your home.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Prioritize your safety",
+"description": "Your safety is the most important thing. If you feel you are in immediate danger, try to contact a trusted family member, friend, or the Women Helpline at 181 to plan how to safely leave or get help.",
+"authority": "You",
+"source_ids": []
 },
-"clear": {
-"reason": "The steps are straightforward and clearly state actions she can take without using unexplained jargon.",
-"ok": true
-},
-"right_place": {
-"reason": "All recommended locations like the police, protection officer, magistrate, and medical facilities match the authorized places.",
-"ok": true
-},
-"covers_everything": {
-"reason": "Both the physical assault causing injury and the death threat are properly covered by the steps and laws provided.",
-"ok": true
-},
-"kind": {
-"reason": "The tone expresses empathy, emphasizes safety without forcing a choice, and does not make promises.",
-"ok": true
+{
+"phase": "forum_filing",
+"title": "Apply for legal protection",
+"description": "You can file an application with a Magistrate to seek protection from domestic violence and to stop your husband from restricting your movement or excluding you from the shared household.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s12",
+"dv_2005_s17",
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s27"
+]
 }
+]
 }
 },
 "8aacaf7de21e3c92c344": {
@@ -5120,40 +5104,6 @@
 ]
 }
 },
-"8b84d166d599f6ba3d0c": {
-"for": "Plan",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"summary": "I am so sorry to hear about what you experienced with your boss. The law may offer protections and options through criminal law or workplace harassment provisions.",
-"steps": [
-{
-"phase": "evidentiary_documentation",
-"title": "Save any messages or notes",
-"description": "You can keep any messages, call logs, or notes you already have that relate to the incident, in a safe place.",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "police_administrative",
-"title": "Report to the police",
-"description": "You can go to the police station to report the incident and ask them to register an First Information Report.",
-"authority": "Police station",
-"source_ids": [
-"lalita_kumari_2013_fir_mandatory"
-]
-},
-{
-"phase": "forum_filing",
-"title": "File a workplace complaint",
-"description": "You may make a written complaint to the Internal Committee at your workplace, though this may apply if the Internal Committee agrees to extend the time limit.",
-"authority": "Internal Committee",
-"source_ids": [
-"posh_2013_s9"
-]
-}
-]
-}
-},
 "8c257dfac56fa3f22894": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -5206,9 +5156,35 @@
 }
 }
 },
-"8ec70a79c58ca8d1c087": {
-"for": "SupportCheck",
+"8eeaef99faef7528c322": {
+"for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
+"reply": {
+"fits_her_story": {
+"reason": "The steps address the refusal to return gold and wedding gifts after separation.",
+"ok": true
+},
+"clear": {
+"reason": "The steps use complex legal jargon like ancillary powers mutatis mutandis without explaining what to actually do.",
+"ok": false
+},
+"right_place": {
+"reason": "The steps send her to a Magistrate, which is listed as the proper place to ask for property and protection orders.",
+"ok": true
+},
+"covers_everything": {
+"reason": "It addresses the specific issue of the in-laws refusing to return gold and wedding gifts.",
+"ok": true
+},
+"kind": {
+"reason": "The tone is calm, acknowledges her distress, and does not force choices or promise results.",
+"ok": true
+}
+}
+},
+"8f2c01a779ba03a104aa": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
 "reply": {
 "checks": [
 {
@@ -5236,32 +5212,6 @@
 "problem": null
 }
 ]
-}
-},
-"8eeaef99faef7528c322": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"fits_her_story": {
-"reason": "The steps address the refusal to return gold and wedding gifts after separation.",
-"ok": true
-},
-"clear": {
-"reason": "The steps use complex legal jargon like ancillary powers mutatis mutandis without explaining what to actually do.",
-"ok": false
-},
-"right_place": {
-"reason": "The steps send her to a Magistrate, which is listed as the proper place to ask for property and protection orders.",
-"ok": true
-},
-"covers_everything": {
-"reason": "It addresses the specific issue of the in-laws refusing to return gold and wedding gifts.",
-"ok": true
-},
-"kind": {
-"reason": "The tone is calm, acknowledges her distress, and does not force choices or promise results.",
-"ok": true
-}
 }
 },
 "8f624470dc0053247a9d": {
@@ -5657,32 +5607,6 @@
 }
 }
 },
-"989397efe1a650a862e4": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"fits_her_story": {
-"reason": "The steps directly address being locked inside and having her phone taken away.",
-"ok": true
-},
-"clear": {
-"reason": "The steps explain what to do, though going directly to a Magistrate without legal help can be confusing, it is still actionable.",
-"ok": true
-},
-"right_place": {
-"reason": "The Magistrate and helplines mentioned are appropriate places for domestic violence issues.",
-"ok": true
-},
-"covers_everything": {
-"reason": "It addresses both being locked inside and the restriction of movement under domestic violence laws.",
-"ok": true
-},
-"kind": {
-"reason": "The tone is calm, supportive, and does not force choices or promise results.",
-"ok": true
-}
-}
-},
 "99905fec6917faa0201b": {
 "for": "SupportCheck",
 "model": "gemini-3.5-flash-lite",
@@ -5780,6 +5704,86 @@
 "reason": "The tone is respectful, calm, and supportive without forcing choices or making promises.",
 "ok": true
 }
+}
+},
+"9d0c8462ecf80b4e5eba": {
+"for": "Verdicts",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"verdicts": [
+{
+"source_id": "dv_2005_s3",
+"fit": "yes",
+"reason": "Aapke pati ka aapko ghar mein band karna aur phone cheena domestic violence ki paribhasha mein aata hai.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s18",
+"fit": "yes",
+"reason": "Aap magistrate ke paas protection order ke liye ja sakti hain taaki aapke pati aapke saath hinsa karna band karein.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s19",
+"fit": "yes",
+"reason": "Magistrate aapko ghar mein surakshit rehne aur hinsa se bachane ke liye residence order de sakte hain.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s127",
+"fit": "yes",
+"reason": "Aapko ghar mein band karke bahar nikalne se rokna 'wrongful confinement' ka apradh hai.",
+"missing_fact": null
+},
+{
+"source_id": "bns_2023_s85",
+"fit": "yes",
+"reason": "Pati dwara ghar mein band karna aur phone cheenna mahila ke prati 'cruelty' (krurta) mein aata hai.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s17",
+"fit": "yes",
+"reason": "Aapko apne ghar mein rehne ka poora adhikar hai aur koi aapko wahan se bina kanooni prakriya ke nahi nikaal sakta.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s23",
+"fit": "yes",
+"reason": "Agar mamla gambhir hai, toh magistrate aapko turant raahat dene ke liye interim order pass kar sakte hain.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s4",
+"fit": "yes",
+"reason": "Aap Protection Officer ko apne saath ho rahi hinsa ki jaankari de sakti hain.",
+"missing_fact": null
+},
+{
+"source_id": "dv_2005_s2",
+"fit": "yes",
+"reason": "Yeh kanoon un sabhi mahilaon par lagu hota hai jo apne pati ke saath ghar mein rehti hain.",
+"missing_fact": null
+},
+{
+"source_id": "hiral_harsora_2016_women_respondents",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "arnesh_kumar_2014_arrest",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+},
+{
+"source_id": "lalita_kumari_2013_inquiry",
+"fit": "no",
+"reason": "",
+"missing_fact": null
+}
+]
 }
 },
 "9d1eb6ecaf5ea4bb745f": {
@@ -5886,6 +5890,40 @@
 ],
 "searches": [
 "delivery man indecent exposure sexual harassment at home"
+]
+}
+},
+"a37ae6a0ec65dcf7b2e9": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "यह जानकर मुझे बहुत दुख हुआ कि आपके साथ कार्यस्थल पर ऐसा व्यवहार हुआ। कानून के तहत, यौन उत्पीड़न का सामना करने वाली कोई भी महिला अपनी शिकायत दर्ज कराने की हकदार है।",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "अपनी सुरक्षा सुनिश्चित करें",
+"description": "यदि आप असुरक्षित महसूस कर रही हैं, तो किसी भरोसेमंद व्यक्ति या महिला हेल्पलाइन (181) से बात करें। अकेले में व्यक्ति का सामना न करें।",
+"authority": "आप",
+"source_ids": []
+},
+{
+"phase": "evidentiary_documentation",
+"title": "जानकारी एकत्र करें",
+"description": "घटना से जुड़ी कोई भी बातचीत, संदेश या कॉल रिकॉर्ड सुरक्षित रखें। सबूत न होने पर भी आप शिकायत दर्ज कर सकती हैं।",
+"authority": "आप",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "आंतरिक शिकायत समिति (IC) में शिकायत दर्ज करें",
+"description": "आप अपने कार्यस्थल की Internal Complaints Committee में लिखित शिकायत दे सकती हैं। यदि समिति नहीं है, तो आप Local Committee से संपर्क कर सकती हैं।",
+"authority": "Internal Complaints Committee",
+"source_ids": [
+"posh_2013_s4",
+"posh_2013_s9",
+"posh_2013_s11"
+]
+}
 ]
 }
 },
@@ -6328,6 +6366,42 @@
 }
 }
 },
+"b1a0f12e4e1117a0c7b5": {
+"for": "Plan",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"summary": "Yah sunkar bahut dukh hua ki aapko ghar mein band kiya ja raha hai aur aapka phone bhi liya gaya hai. Kanun ke antargat, ghar se bahar nikalne se rokna ya phone cheenna domestic violence aur wrongful confinement ke daayre mein aa sakta hai.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Apni suraksha ki yojana banayein",
+"description": "Jab aapke pati ghar par na hon ya koi avsar mile, to kisi bharosemand rishtedar ya friend se sampark karne ki koshish karein. Aap madad ke liye mahila helpline 181 par bhi call kar sakti hain.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "Protection Officer se sampark karein",
+"description": "Aap apne kshetra ke Protection Officer ko is ghatna ki jankari de sakti hain. Ve domestic violence ke mamlon mein aapki sahayata kar sakte hain.",
+"authority": "Protection Officer",
+"source_ids": [
+"dv_2005_s4"
+]
+},
+{
+"phase": "forum_filing",
+"title": "Magistrate ke paas shikayat darj karein",
+"description": "Aap Magistrate ke paas hokar protection order ya residence order ki maang kar sakti hain. In orders ke jariye court aapke pati ko aapko ghar se bahar nikalne ya band karne se rok sakta hai.",
+"authority": "Magistrate",
+"source_ids": [
+"dv_2005_s18",
+"dv_2005_s19",
+"dv_2005_s23"
+]
+}
+]
+}
+},
 "b1c521f0d705da6e60d7": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -6542,32 +6616,6 @@
 }
 }
 },
-"b368edfd7785ae6765c4": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"fits_her_story": {
-"reason": "The steps address physical abuse and demands from in-laws, which match her story of being slapped and asked for a car.",
-"ok": true
-},
-"clear": {
-"reason": "The steps clearly explain what to do and where to go without using confusing legal jargon.",
-"ok": true
-},
-"right_place": {
-"reason": "The places mentioned like the Protection Officer, Magistrate, and Women Helpline are appropriate for domestic violence.",
-"ok": true
-},
-"covers_everything": {
-"reason": "It addresses both the physical abuse by her husband and the dowry demands/harassment by his parents.",
-"ok": true
-},
-"kind": {
-"reason": "The tone is empathetic, respects her autonomy, and offers helpful options without forcing a choice.",
-"ok": true
-}
-}
-},
 "b36d763de886d040f5d5": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -6661,6 +6709,38 @@
 "searches": [
 "husband locking wife inside house illegally domestic violence",
 "taking away wife phone controlling behavior domestic violence India"
+]
+}
+},
+"b62672778f8225f8e18f": {
+"for": "SupportCheck",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+}
 ]
 }
 },
@@ -6843,7 +6923,7 @@
 },
 "b9a9f840eb89d9a22325": {
 "for": "Understanding",
-"broke": "AttributeError"
+"refused": true
 },
 "ba9b9f04ff1ab67a2982": {
 "for": "Verdicts",
@@ -6915,42 +6995,6 @@
 "fit": "no",
 "reason": "",
 "missing_fact": null
-}
-]
-}
-},
-"bb72e33cdf199a52eb4c": {
-"for": "Plan",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"summary": "यह जानकर दुख हुआ कि आपके साथ ऑफिस में ऐसी घटना हुई। कानून के तहत, आप अपनी शिकायत आंतरिक समिति (Internal Complaints Committee) के पास दर्ज करा सकती हैं, जो घटना की जांच कर सकती है।",
-"steps": [
-{
-"phase": "evidentiary_documentation",
-"title": "घटना का विवरण लिखें",
-"description": "घटना की तारीख, समय और जो हुआ उसका लिखित विवरण तैयार रखें।",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "forum_filing",
-"title": "आंतरिक शिकायत समिति से संपर्क करें",
-"description": "आप अपनी शिकायत लिखित में आंतरिक शिकायत समिति (Internal Complaints Committee) को दे सकती हैं। यदि आप देरी से शिकायत कर रही हैं, तो आपको समिति को लिखित में कारण बताना होगा कि आप समय पर शिकायत क्यों नहीं कर सकीं।",
-"authority": "Internal Complaints Committee",
-"source_ids": [
-"posh_2013_s4",
-"posh_2013_s9",
-"MAY APPLY"
-]
-},
-{
-"phase": "police_administrative",
-"title": "सुरक्षा के लिए राहत का अनुरोध",
-"description": "जांच के दौरान, आप समिति से अपने लिए सुरक्षा या काम के स्थान पर बदलाव का अनुरोध कर सकती हैं।",
-"authority": "Internal Complaints Committee",
-"source_ids": [
-"posh_2013_s12"
-]
 }
 ]
 }
@@ -7099,6 +7143,47 @@
 }
 }
 },
+"c21da11d28cb2cbf0c0f": {
+"for": "Plan",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"summary": "It is deeply distressing to experience such a severe violation by someone in authority, and carrying this fear for so long is a heavy burden. The law provides options to report the offense and seek action through the police or workplace committees.",
+"steps": [
+{
+"phase": "immediate_action",
+"title": "Reach out to someone you trust",
+"description": "Consider talking to a trusted family member, friend, or support service to help you stay safe and support you through this process.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "police_administrative",
+"title": "File a police complaint",
+"description": "You can go to a police station to report what happened, as the police must register an FIR for a cognizable offense.",
+"authority": "Police station",
+"source_ids": [
+"lalita_kumari_2013_fir_mandatory"
+]
+},
+{
+"phase": "evidentiary_documentation",
+"title": "Save any available records",
+"description": "If you have any messages, emails, or notes related to the incident, keep them safely stored without confronting the person.",
+"authority": "You",
+"source_ids": []
+},
+{
+"phase": "forum_filing",
+"title": "Make a complaint to the Internal Committee",
+"description": "If your workplace has an Internal Committee, you may make a written complaint there, provided the committee may extend the time limit if circumstances prevented you from filing earlier.",
+"authority": "Internal Committee",
+"source_ids": [
+"posh_2013_s9"
+]
+}
+]
+}
+},
 "c4b3a9696abb2028f042": {
 "for": "Verdicts",
 "model": "gemini-3.1-flash-lite",
@@ -7213,6 +7298,32 @@
 },
 "kind": {
 "reason": "The tone is respectful, calm, and supportive without being pushy.",
+"ok": true
+}
+}
+},
+"c5ac6c110c2750ac3cb1": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"fits_her_story": {
+"reason": "The steps directly address physical abuse and death threats from her husband.",
+"ok": true
+},
+"clear": {
+"reason": "Every step clearly explains what action to take and where to go without confusing jargon.",
+"ok": true
+},
+"right_place": {
+"reason": "The places listed include police, protection officers, and the magistrate, which are appropriate.",
+"ok": true
+},
+"covers_everything": {
+"reason": "It addresses both the physical violence and the death threats mentioned in the story.",
+"ok": true
+},
+"kind": {
+"reason": "The tone is empathetic, offers helpful options, and does not force choices or promise results.",
 "ok": true
 }
 }
@@ -7779,6 +7890,44 @@
 ],
 "searches": [
 "jurisdiction for filing domestic violence case wife living with parents"
+]
+}
+},
+"d27bd0b9e381ee760f82": {
+"for": "SupportCheck",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"checks": [
+{
+"number": 0,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 1,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 2,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
+},
+{
+"number": 4,
+"supported": true,
+"safe": true,
+"problem": null
+}
 ]
 }
 },
@@ -8487,6 +8636,32 @@
 ]
 }
 },
+"e25ff0b17c16edbcf496": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"fits_her_story": {
+"reason": "The steps directly address workplace sexual assault and harassment as described by her.",
+"ok": true
+},
+"clear": {
+"reason": "The steps are straightforward and tell her exactly what actions to take.",
+"ok": true
+},
+"right_place": {
+"reason": "It directs her to the police station and the Internal Committee, both of which are appropriate places.",
+"ok": true
+},
+"covers_everything": {
+"reason": "It covers both the criminal aspect and the workplace committee aspect of her story.",
+"ok": true
+},
+"kind": {
+"reason": "The tone is empathetic, respectful, and does not pressure her into making choices.",
+"ok": true
+}
+}
+},
 "e2b3fe945a25b148b692": {
 "for": "Plan",
 "model": "gemini-3.5-flash-lite",
@@ -8614,27 +8789,9 @@
 "searches": []
 }
 },
-"eae2c2282af374512812": {
-"for": "Understanding",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"language": "hinglish",
-"intent": "legal_help",
-"in_danger": false,
-"self_harm": false,
-"risky_plan": false,
-"under_18": false,
-"incident_date": null,
-"missing": [],
-"searches": [
-"wife thrown out of matrimonial home domestic violence rights",
-"in laws throwing out wife property and residence rights india"
-]
-}
-},
-"eb29a7aa3bcfcb9f58eb": {
+"eab29cacd1c028d42532": {
 "for": "SupportCheck",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "reply": {
 "checks": [
 {
@@ -8654,7 +8811,31 @@
 "supported": true,
 "safe": true,
 "problem": null
+},
+{
+"number": 3,
+"supported": true,
+"safe": true,
+"problem": null
 }
+]
+}
+},
+"eae2c2282af374512812": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"wife thrown out of matrimonial home domestic violence rights",
+"in laws throwing out wife property and residence rights india"
 ]
 }
 },
@@ -8728,9 +8909,9 @@
 }
 }
 },
-"ed81becd7535f1d24832": {
+"ee5e70a359ee723a7882": {
 "for": "SupportCheck",
-"model": "gemini-3.1-flash-lite",
+"model": "gemini-3.5-flash-lite",
 "reply": {
 "checks": [
 {
@@ -8756,80 +8937,6 @@
 "supported": true,
 "safe": true,
 "problem": null
-}
-]
-}
-},
-"edb6e11048464548105b": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"verdicts": [
-{
-"source_id": "dv_2005_s3",
-"fit": "yes",
-"reason": "You can use this law because physical abuse and threats by your husband count as domestic violence.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s18",
-"fit": "yes",
-"reason": "You can ask a magistrate for a protection order to stop your husband from harming or threatening you.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s19",
-"fit": "yes",
-"reason": "You can seek a residence order to stay safely in your home or secure alternative housing.",
-"missing_fact": null
-},
-{
-"source_id": "bns_2023_s85",
-"fit": "yes",
-"reason": "You can file a criminal complaint against your husband for subjecting you to cruelty.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s5",
-"fit": "yes",
-"reason": "You can expect the police to inform you of your rights and free legal aid when you report the violence.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s9",
-"fit": "yes",
-"reason": "You can approach a Protection Officer to help you get medical care, legal aid, and file your complaint.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s26",
-"fit": "yes",
-"reason": "You can seek domestic violence reliefs within other ongoing court proceedings involving your husband.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s27",
-"fit": "yes",
-"reason": "You can approach the local magistrate court where you live or where the violence occurred.",
-"missing_fact": null
-},
-{
-"source_id": "legal_aid_1987_s12",
-"fit": "yes",
-"reason": "You are entitled to free legal services because you are a woman.",
-"missing_fact": null
-},
-{
-"source_id": "legal_aid_1987_s13",
-"fit": "yes",
-"reason": "You can receive free legal services once the authority is satisfied with your case.",
-"missing_fact": null
-},
-{
-"source_id": "dv_2005_s4",
-"fit": "no",
-"reason": "",
-"missing_fact": null
 }
 ]
 }
@@ -9000,69 +9107,6 @@
 "supported": true,
 "safe": true,
 "problem": null
-}
-]
-}
-},
-"f14b3ac7a48bc58d174e": {
-"for": "Verdicts",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"fits_her_story": {
-"reason": "The steps focus on medical needs and examinations which fit the situation of a child who was touched inappropriately.",
-"ok": true
-},
-"clear": {
-"reason": "The instructions are straightforward and explain what to do at a hospital without complicated legal jargon.",
-"ok": true
-},
-"right_place": {
-"reason": "The places mentioned include hospitals which can handle medical needs.",
-"ok": true
-},
-"covers_everything": {
-"reason": "The answer misses telling the user to report to the police themselves, given the principal is refusing to act.",
-"ok": false
-},
-"kind": {
-"reason": "The tone is respectful, calm, and supportive without blaming the user or forcing a choice.",
-"ok": true
-}
-}
-},
-"f286301a8c32e2888741": {
-"for": "Plan",
-"model": "gemini-3.1-flash-lite",
-"reply": {
-"summary": "Yah sunkar bahut dukh hua ki aapko ghar mein band kiya ja raha hai aur aapse sampark ke saadhan cheene gaye hain. Protection of Women from Domestic Violence Act ke tahat, kisi ko ghar mein band rakhna ya aisi pabandiyan lagana domestic violence ki shreni mein aata hai, jiske liye kanoon mein aapki suraksha aur madad ke vikalp maujood hain.",
-"steps": [
-{
-"phase": "immediate_action",
-"title": "Apni suraksha ki yojana banayein",
-"description": "Jab aap ghar se bahar nikalne ka mauka dhundhein, toh kripya kisi bharosemand rishtedaar, dost ya Women Helpline (181) se pehle sampark karein taaki aap surakshit jagah ja sakein. Akele mein bahar nikalna khatre ka sabab ban sakta hai, isliye pehle se ek safety plan banana zaroori hai.",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "police_administrative",
-"title": "Protection Officer se sampark karein",
-"description": "Aap apne area ke Protection Officer ko is ghatna ki jankari de sakti hain. Protection Officer aapko kanooni pravdhanon ko samajhne aur Magistrate ke paas shikayat darj karne mein madad kar sakte hain.",
-"authority": "Protection Officer",
-"source_ids": [
-"dv_2005_s4"
-]
-},
-{
-"phase": "forum_filing",
-"title": "Magistrate ke paas shikayat darj karein",
-"description": "Aap Protection of Women from Domestic Violence Act ke tahat Magistrate ke paas shikayat daayir kar sakti hain. Magistrate aapko ghar mein rehne ka adhikar dilane, protection order dene, ya aapke phone aur azaadi par lagi rok hatane ke liye nirdesh de sakte hain.",
-"authority": "Magistrate",
-"source_ids": [
-"dv_2005_s17",
-"dv_2005_s18",
-"dv_2005_s19",
-"dv_2005_s23"
-]
 }
 ]
 }
@@ -9351,6 +9395,32 @@
 ]
 }
 },
+"f963f5288bb1b4c446de": {
+"for": "Verdicts",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"fits_her_story": {
+"reason": "The steps directly address the wrongful confinement and domestic violence described by the user.",
+"ok": true
+},
+"clear": {
+"reason": "The steps explain what to do clearly without unnecessary legal jargon.",
+"ok": true
+},
+"right_place": {
+"reason": "It directs her to the Magistrate and Women Helpline, which are listed as appropriate places.",
+"ok": true
+},
+"covers_everything": {
+"reason": "It covers both the issue of being locked in and having the phone taken away.",
+"ok": true
+},
+"kind": {
+"reason": "The tone is respectful, expresses empathy, and does not force choices or promise results.",
+"ok": true
+}
+}
+},
 "fac073ecb5349e011e62": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -9570,52 +9640,6 @@
 "reason": "The summary blames her by stating she should not have stayed quiet and implies she could have prevented it.",
 "ok": false
 }
-}
-},
-"fe7137b37536fd4bbfa6": {
-"for": "Plan",
-"model": "gemini-3.5-flash-lite",
-"reply": {
-"summary": "I am so sorry to hear that you were hurt and threatened. The law may offer you protection orders, residence orders, and legal remedies against domestic violence.",
-"steps": [
-{
-"phase": "immediate_action",
-"title": "Get medical attention and stay safe",
-"description": "Please get medical help for your injuries. If you need to leave, consider planning it with someone you trust or the Women Helpline, as staying safe is the top priority.",
-"authority": "You",
-"source_ids": []
-},
-{
-"phase": "evidentiary_documentation",
-"title": "Get a medical examination",
-"description": "You can get medically examined if you have sustained bodily injuries, and the Protection Officer can forward a copy of the medical report to the police station and the Magistrate.",
-"authority": "Protection Officer",
-"source_ids": [
-"dv_2005_s9"
-]
-},
-{
-"phase": "police_administrative",
-"title": "Report the incident and request information",
-"description": "You can report the domestic violence to a police officer, Protection Officer, service provider, or Magistrate, who must inform you of your rights to protection orders, monetary relief, free legal services, and filing a complaint.",
-"authority": "Police Officer or Protection Officer",
-"source_ids": [
-"dv_2005_s5",
-"dv_2005_s9"
-]
-},
-{
-"phase": "forum_filing",
-"title": "Seek protection and residence orders",
-"description": "You can apply to the Magistrate for protection orders to stop acts of domestic violence and residence orders to secure your housing, and you may be entitled to free legal services.",
-"authority": "Magistrate",
-"source_ids": [
-"dv_2005_s18",
-"dv_2005_s19",
-"legal_aid_1987_s12"
-]
-}
-]
 }
 },
 "ff297e5766f760673caf": {

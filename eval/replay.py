@@ -35,6 +35,7 @@ class Replay:
         self.more_replies, self.more_vectors = self._load(also) if also else ({}, {})
         self.used: set[str] = set()
         self.missing: list[str] = []  # what kind of request had no reply; never empty means the result can't be trusted
+        self.refused: set[str] = set()  # messages that Google wouldn't read
         self.asked = 0
 
     @staticmethod
@@ -60,18 +61,21 @@ class Replay:
         with self.lock:
             self.used.add(k)
             row = self.replies.get(k) or self.more_replies.get(k)
+        if row and ("broke" in row or "refused" in row) and self.record:
+            row = None  # try a refused message again
         if row is None:
             if not self.record:
                 self.missing.append(shape.__name__)
                 raise LLMError("no saved reply")
             try:
                 reply, model = real()
-            except LLMError:
-                self.missing.append(shape.__name__)
-                raise
-            except Exception as e:  # not busy but broken, such as a message Google won't read: save that too, so a replay fails the same way
-                with self.lock:
-                    self.replies[k] = {"for": shape.__name__, "broke": type(e).__name__}
+            except LLMError as e:
+                if str(e) == llm.REFUSED:  # not busy: Google won't read this message. Save that too, so a replay does the same
+                    with self.lock:
+                        self.replies[k] = {"for": shape.__name__, "refused": True}
+                        self.refused.add(user)
+                else:
+                    self.missing.append(shape.__name__)
                 raise
             row = {"for": shape.__name__, "model": model, "reply": reply.model_dump(mode="json")}
             with self.lock:
@@ -79,8 +83,9 @@ class Replay:
                 self.asked += 1
                 if self.asked % 10 == 0:
                     self.save()
-        if "broke" in row:
-            raise RuntimeError(row["broke"])
+        if "refused" in row:
+            self.refused.add(user)
+            raise LLMError(llm.REFUSED)
         return shape.model_validate(row["reply"]), row["model"]
 
     def embed(self, texts: list[str]) -> np.ndarray:

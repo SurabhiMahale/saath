@@ -3,9 +3,12 @@
 import calendar
 from datetime import date, timedelta
 
-from app.schema import Deadline
+from app.schema import Deadline, ReplyLanguage
 
 FROM_INCIDENT = {"the last incident", "the offence"}
+UNITS = {"hinglish": {"days": "din", "months": "mahine", "years": "saal"}, "hindi": {"days": "दिन", "months": "महीने", "years": "साल"}}
+ABOUT = {"english": "about", "hinglish": "lagbhag", "hindi": "लगभग"}
+MONTHS = "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split()
 
 
 def last_day(d: Deadline, start: date) -> date:
@@ -16,13 +19,22 @@ def last_day(d: Deadline, start: date) -> date:
     return date(year, month, min(start.day, calendar.monthrange(year, month)[1]))
 
 
-def describe(d: Deadline, incident: date | None = None) -> str:
+def describe(d: Deadline, incident: date | None = None, language: ReplyLanguage = ReplyLanguage.ENGLISH) -> str:
+    own, lang = d.words.get(language.value), language.value if language.value in d.words else "english"
     text = f"{d.amount} {d.unit} from {d.counted_from}"
+    if own:
+        text = f"{own.counted_from} {'से' if lang == 'hindi' else 'se'} {d.amount} {UNITS[lang][d.unit]}"
     if incident and d.counted_from in FROM_INCIDENT:
-        text += f" (about {last_day(d, incident):%d %B %Y})"
-    return text + "." + (f" {d.note}" if d.note else "")
+        last = last_day(d, incident)
+        text += f" ({ABOUT[lang]} {f'{last.day} {MONTHS[last.month - 1]} {last.year}' if lang == 'hindi' else f'{last:%d %B %Y}'})"
+    note = own.note if own else d.note
+    return text + ("।" if lang == "hindi" else ".") + (f" {note}" if note else "")
 
 
-def for_sources(source_ids: list[str], deadlines: dict[str, Deadline], incident: date | None) -> str | None:
-    found = [describe(d, incident) for d in deadlines.values() if set(d.applies_to) & set(source_ids)]
+def title(d: Deadline, language: ReplyLanguage) -> str:
+    return d.words[language.value].title if language.value in d.words else d.title
+
+
+def for_sources(source_ids: list[str], deadlines: dict[str, Deadline], incident: date | None, language: ReplyLanguage = ReplyLanguage.ENGLISH) -> str | None:
+    found = [describe(d, incident, language) for d in deadlines.values() if set(d.applies_to) & set(source_ids)]
     return " ".join(found) or None

@@ -62,7 +62,7 @@ def agent(engine, *turns, read=None, review=lambda question, answer: None):
     ],
 )
 def test_date_arithmetic(amount, unit, start, end):
-    d = Deadline(id="x", title="x", source_id="x", quote="x" * 10, amount=amount, unit=unit, counted_from="x", applies_to=[])
+    d = Deadline(id="x", title="x", source_id="x", quote="x" * 10, amount=amount, unit=unit, counted_from="x", applies_to=[], words={k: {"title": "x", "counted_from": "x"} for k in ("hindi", "hinglish")})
     assert last_day(d, start) == end
 
 

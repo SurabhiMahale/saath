@@ -129,12 +129,19 @@ class LawRule(StrictModel):
     quote: str = Field(min_length=10)
 
 
+class DeadlineWords(StrictModel):
+    title: str
+    counted_from: str
+    note: str | None = None
+
+
 class Deadline(LawRule):
     amount: int = Field(ge=1)
     unit: Literal["days", "months", "years"]
     counted_from: str
     applies_to: list[str]  # doc_ids of the sections it covers
     note: str | None = None
+    words: dict[Literal["hinglish", "hindi"], DeadlineWords] = Field(min_length=2)  # the same in her language
 
 
 class Authority(LawRule):

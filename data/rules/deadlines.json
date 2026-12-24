@@ -10,7 +10,19 @@
     "applies_to": [
       "posh_2013_s9"
     ],
-    "note": "The committee can allow up to three more months if circumstances prevented an earlier complaint."
+    "note": "The committee can allow up to three more months if circumstances prevented an earlier complaint.",
+    "words": {
+      "hinglish": {
+        "title": "Workplace harassment ki shikayat karna",
+        "counted_from": "Aakhri ghatna",
+        "note": "Agar kisi wajah se pehle shikayat nahi ho paayi, toh committee teen mahine tak aur de sakti hai."
+      },
+      "hindi": {
+        "title": "कार्यस्थल पर यौन उत्पीड़न की शिकायत करना",
+        "counted_from": "आखिरी घटना",
+        "note": "अगर किसी वजह से पहले शिकायत नहीं हो पाई, तो समिति तीन महीने तक और दे सकती है।"
+      }
+    }
   },
   {
     "id": "posh_appeal",
@@ -22,7 +34,17 @@
     "counted_from": "the recommendations",
     "applies_to": [
       "posh_2013_s18"
-    ]
+    ],
+    "words": {
+      "hinglish": {
+        "title": "Workplace committee ki sifarish ke khilaaf appeal",
+        "counted_from": "Committee ki sifarish"
+      },
+      "hindi": {
+        "title": "कार्यस्थल समिति की सिफ़ारिश के खिलाफ़ अपील",
+        "counted_from": "समिति की सिफ़ारिश"
+      }
+    }
   },
   {
     "id": "dv_appeal",
@@ -34,7 +56,17 @@
     "counted_from": "the date the order was served, on her or on the respondent, whichever is later",
     "applies_to": [
       "dv_2005_s29"
-    ]
+    ],
+    "words": {
+      "hinglish": {
+        "title": "Domestic Violence Act mein Magistrate ke order ke khilaaf appeal",
+        "counted_from": "Order aapko ya doosre paksh ko milne ki tareekh (jo baad mein ho)"
+      },
+      "hindi": {
+        "title": "घरेलू हिंसा कानून में मजिस्ट्रेट के आदेश के खिलाफ़ अपील",
+        "counted_from": "आदेश आपको या दूसरे पक्ष को मिलने की तारीख (जो बाद में हो)"
+      }
+    }
   },
   {
     "id": "offence_up_to_3_years",
@@ -49,6 +81,18 @@
       "bns_2023_s79",
       "bns_2023_s351"
     ],
-    "note": "A court can accept a late case in some situations. More serious offences have no limit in this section. Cruelty can be a continuing offence, so get legal advice before assuming it is too late."
+    "note": "A court can accept a late case in some situations. More serious offences have no limit in this section. Cruelty can be a continuing offence, so get legal advice before assuming it is too late.",
+    "words": {
+      "hinglish": {
+        "title": "Ek se teen saal tak ki saza waale apradh ki report",
+        "counted_from": "Apradh",
+        "note": "Kuch haalaat mein court der se aaya case bhi le sakti hai. Zyada gambhir apradhon ke liye is dhara mein koi samay seema nahi hai. Cruelty lagataar chalne wala apradh ho sakta hai, isliye der ho gayi maanne se pehle vakeel se poochein."
+      },
+      "hindi": {
+        "title": "एक से तीन साल तक की सज़ा वाले अपराध की रिपोर्ट",
+        "counted_from": "अपराध",
+        "note": "कुछ हालात में अदालत देर से आया मामला भी ले सकती है। ज़्यादा गंभीर अपराधों के लिए इस धारा में कोई समय सीमा नहीं है। क्रूरता लगातार चलने वाला अपराध हो सकता है, इसलिए देर हो गई मानने से पहले वकील से पूछें।"
+      }
+    }
   }
 ]

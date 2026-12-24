@@ -34,7 +34,7 @@ from app.search import LawSearch
 from app.versions import release, short
 from eval.gate import DAY, HERE, load
 from eval.replay import SAVED, Replay
-from eval.run_scenarios import pace, run, summary
+from eval.run_scenarios import pace, refused, run, summary
 from eval.slices import language, split, topic_of, translated
 
 OUT, WEBSITE = HERE / "judge.json", HERE.parent / "web" / "data" / "judge.json"
@@ -156,7 +156,8 @@ def main() -> int:
     legal = [*old, *(s for s in new if "laws" in s)]
     again = translated(load("language_stories.json"), legal)
     answers: dict[str, dict] = {}
-    blocked: list[str] = []  # stories Google's own filter won't read. They count as failed, not as missing
+    blocked: list[str] = []  # no answer at all. They count as failed, not as missing
+    ready_made: list[str] = []  # Google wouldn't read the story, so she got the plan that needs no AI. The judge doesn't read those
     with Replay(record, SAVED / "judge", also=SAVED) as replay:
         engine = LawSearch(corpus, load_vectors(corpus), embed_query=replay.embed)
         bot = Assistant(engine, corpus, rules)
@@ -167,6 +168,8 @@ def main() -> int:
                 r = bot.respond(s["text"], date.fromisoformat(s["on"]) if s["on"] else None, DAY)
                 if r.result and not r.offline:
                     answers[s["id"]] = as_dict(r)
+                elif r.offline and refused(s["text"]):
+                    ready_made.append(s["id"])
                 elif r.failed:
                     blocked.append(s["id"])
 
@@ -194,6 +197,7 @@ def main() -> int:
         "judge": {"model": get_settings().model_primary, "questions": short(JUDGE)},
         "new_stories": unseen_scores(rows, new),
         "no_answer_at_all": [len(blocked), len(legal)],
+        "ready_made_plan": [len(ready_made), len(legal)],
         "judge_said_yes": {p: [sum(v[p] for v in judged.values()), len(judged)] for p in POINTS},
         "faults_caught": caught,
         "by_language": split([r for r in tried if r["id"] in {s["id"] for s in pairs}], pairs, language),
@@ -207,15 +211,15 @@ def main() -> int:
         print(f"\n{name} (stories with every expected law, and the likely range)")
         for k, v in result[name].items():
             print(f"  {k:<30} {v['right'][0]} of {v['right'][1]}   {v['range'][0]}-{v['range'][1]}%{'   too few to tell' if v['too_few'] else ''}")
-    print(f"\nno answer at all: {', '.join(blocked) or 'none'}\n")
+    print(f"\nno answer at all: {', '.join(blocked) or 'none'}. Ready-made plan, because Google refused: {', '.join(ready_made) or 'none'}\n")
     for r in tried:
         if not all(r.get("groups", [True])) or r.get("wrong_version"):
             print(f"missed: {r['id']} cited {r['cited']}")
     for i, v in judged.items():
         for p, why in v["why"].items():
             print(f"judge: {i} {p}: {why}")
-    if replay.missing or len(answers) + len(blocked) < len(legal) or len(tried) < len(new) + len(old) + len(again):
-        print(f"\nNOT FINISHED: {len(replay.missing)} AI replies are missing, and {len(legal) - len(answers) - len(blocked)} stories have no answer. Run it again with --record.")
+    if replay.missing or len(answers) + len(blocked) + len(ready_made) < len(legal) or len(tried) < len(new) + len(old) + len(again):
+        print(f"\nNOT FINISHED: {len(replay.missing)} AI replies are missing, and {len(legal) - len(answers) - len(blocked) - len(ready_made)} stories have no answer. Run it again with --record.")
         return 1
     for path in (OUT, WEBSITE):
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

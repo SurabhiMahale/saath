@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/parts";
 import first from "@/data/results.json";
 import saved from "@/data/history.json";
 import agentSaved from "@/data/agent.json";
+import firstTry from "@/data/first-try.json";
 import judgeSaved from "@/data/judge.json";
 
 type System = { laws_right: number; laws_expected: number; all_right: number; stories: number; invented: number | null };
@@ -92,10 +93,13 @@ export default function Results() {
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <Card>
             <h2 className="text-lg font-bold">Stories it had never seen</h2>
-            <p className="mb-1 text-sm text-soft">First try, on {day(judge.date)}. The expected laws were written down before the app saw the stories.</p>
-            <dl>{Object.entries(UNSEEN).map(([k, name]) => (
-              <div key={k} className="flex items-baseline justify-between gap-4 border-b py-3 last:border-0 last:pb-0"><dt>{name}</dt><dd className="shrink-0 font-bold tabular-nums">{judge.new_stories[k].join(" of ")}</dd></div>
-            ))}</dl>
+            <p className="mb-1 text-sm text-soft">The first try, on {day(firstTry.judge.date)}, is the honest score. “After fixes” is the same stories again, so it only shows that those mistakes are gone.</p>
+            <table className="w-full text-left [&_td]:border-b [&_td]:py-3 [&_th]:border-b [&_th]:py-2 [&_th]:text-sm [&_th]:font-semibold [&_tr:last-child_td]:border-0">
+              <thead className="text-soft"><tr><th>Check</th><th className="text-right">First try</th><th className="pl-3 text-right">After fixes</th></tr></thead>
+              <tbody>{Object.entries(UNSEEN).map(([k, name]) => (
+                <tr key={k}><td>{name}</td><td className="whitespace-nowrap text-right font-bold tabular-nums">{(firstTry.judge.new_stories as Pair)[k].join(" of ")}</td><td className="whitespace-nowrap pl-3 text-right tabular-nums">{judge.new_stories[k].join(" of ")}</td></tr>
+              ))}</tbody>
+            </table>
           </Card>
           <Card>
             <h2 className="text-lg font-bold">Are the answers helpful?</h2>
@@ -113,7 +117,7 @@ export default function Results() {
       {judge && (
         <Card className="mt-4">
           <h2 className="text-lg font-bold">Is it worse for some women?</h2>
-          <p className="mb-4 text-sm text-soft">Stories where every expected law was cited. For language, the same ten stories were told in each one. The likely range shows how little a small set proves.</p>
+          <p className="mb-4 text-sm text-soft">Stories where every expected law was cited, after fixes. On the first try it was 9 of 10 in English and Hinglish, and 8 of 10 in Hindi. For language, the same ten stories were told in each one. The likely range shows how little a small set proves.</p>
           <div className="grid items-start gap-8 md:grid-cols-2"><SplitTable title="Language" rows={judge.by_language} names={LANGUAGES} /><SplitTable title="Topic" rows={judge.by_topic} /></div>
         </Card>
       )}

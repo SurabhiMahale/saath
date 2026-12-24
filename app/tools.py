@@ -1,13 +1,14 @@
 """Tools for follow-up questions. Each is plain code over checked data: none can send, file or delete anything."""
 
 import json
+from collections.abc import Iterable
 from datetime import date
 from enum import Enum
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.deadlines import describe, last_day
+from app.deadlines import FROM_INCIDENT, describe, last_day
 from app.rag_baseline import format_source
 from app.rules import RULES_DIR, Rules
 from app.schema import RetrievedContext
@@ -120,8 +121,9 @@ class Toolbox:
         "draft_document": DraftDocument,
     }
 
-    def __init__(self, engine: LawSearch, rules: Rules, on: date | None = None, folder: Path = RULES_DIR):
+    def __init__(self, engine: LawSearch, rules: Rules, on: date | None = None, folder: Path = RULES_DIR, given: Iterable[date] = ()):
         self.engine, self.rules, self.on = engine, rules, on
+        self.given = sorted(given)  # dates she wrote herself
         self.evidence = {e["id"]: e for e in json.loads((folder / "evidence.json").read_text(encoding="utf-8"))}
         self.found: dict[str, RetrievedContext] = {}
         self.draft: DraftDocument | None = None
@@ -152,8 +154,15 @@ class Toolbox:
         d = self.rules.deadlines.get(a.deadline_id)
         if d is None:
             return "Error: unknown deadline_id. Use one of: " + ", ".join(self.rules.deadlines)
+        # The date she picked in the calendar never reaches the AI, so it is used here.
+        start = a.start_date or (self.on if d.counted_from in FROM_INCIDENT else None)
         text = f"{d.title}: {describe(d)} Source: {d.source_id}."
-        return text + (f" Counted from {a.start_date}, the last day is about {last_day(d, a.start_date):%d %B %Y}." if a.start_date else "")
+        if start is None:
+            # Worked out for each date she wrote, because the AI once asked her for a date she had already given.
+            for x in self.given[:2]:
+                text += f" If that was on {x:%d %B %Y}, the last day is about {last_day(d, x):%d %B %Y}: tell her."
+            return text
+        return text + f" Counted from {start}, the last day is about {last_day(d, start):%d %B %Y}. Tell her this date."
 
     def find_authority(self, a: FindAuthority) -> str:
         rows = [x for x in self.rules.authorities.values() if a.topic.value in {d.value for d in x.domains}]

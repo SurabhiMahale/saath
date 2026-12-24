@@ -1,6 +1,6 @@
 {
   "release": {
-    "release": "27005abc",
+    "release": "650f294e",
     "prompts": {
       "understand": "a7ef5c4c",
       "fit": "123ca3e8",
@@ -16,7 +16,7 @@
       "gemini-3.8-flash"
     ],
     "embedding": "gemini-embedding-001",
-    "laws": "2eab9456",
+    "laws": "0f56ae66",
     "search": {
       "laws": 9,
       "help_laws": 2,

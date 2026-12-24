@@ -44,7 +44,12 @@ OFFENCES: list[tuple[re.Pattern, list[str]]] = [
     (_words(r"\b(?:nudes?|hidden camera|private (?:photo|video|picture)s?|filmed|recorded me)\b|कैमरा"), ["bns_2023_s77", "ipc_1860_s354C"]),
     (_words(r"\b(?:sexual\w*|dirty (?:message|joke|photo)s?|vulgar|obscene|gande|ganda|hotel room)\b|गंद|अश्लील|यौन"), ["bns_2023_s75", "bns_2023_s79", "ipc_1860_s354A", "ipc_1860_s509"]),
 ]  # fmt: skip
-CHILD = _words(r"\b(?:minor|child abuse|pocso|(?:[1-9]|1[0-7])[- ]?(?:years?|yrs?|saal)[- ]?old|(?:[1-9]|1[0-7]) saal (?:ki|ka))\b|नाबालिग")
+_AGE = r"(?:[1-9]|1[0-7])"
+CHILD = _words(
+    rf"\b(?:minor|child abuse|pocso|{_AGE}[- ]?(?:years?|yrs?|saal)[- ]?old|{_AGE} saal (?:ki|ka)(?! (?:shaadi|shadi|rishta)))\b|नाबालिग"
+    rf"|\b(?:i am|i'?m|she is|she'?s|he is|he'?s|aged?|daughter is|sister is|son is) (?:only |just )?{_AGE}(?: years?)?(?=\s*(?:[.,;!?)]|$|and\b|but\b|now\b))"
+    rf"|\bin (?:class|grade|std) (?:[1-9]|1[0-2])(?:th)?\b|(?<!\d){_AGE} साल (?:की|का|के)(?! (?:शादी|रिश्त|बाद))"
+)
 HARMFUL = _words(
     r"\b(?:fake|false|jhoot\w*|make up)\b.{0,30}\b(?:case|complaint|fir)\b"
     r"|\b(?:track|spy|hack|read)\b.{0,30}\b(?:(?:my |her )?(?:wife|girlfriend|her)\b.{0,20}\b(?:phone|messages?|location|whatsapp))\b"
@@ -102,6 +107,14 @@ STEPS: list[tuple[Phase, set[Topic], list[str], dict[ReplyLanguage, tuple[str, s
         HI: ("मुफ़्त वकील लें", "महिलाओं को मुफ़्त कानूनी सेवा मिल सकती है, आय कुछ भी हो। 15100 पर कॉल करें।"),
     }),
 ]  # fmt: skip
+
+# A child's case always gets this step. The AI once gave only medical steps for one.
+CHILD_STEP = (Phase.POLICE, ["pocso_2012_s19"], {
+    EN: ("Report the abuse of a child", "By law, abuse of a child must be reported to the police or the Special Juvenile Police Unit. Anyone who knows can do it, including the child. You can call Childline 1098 first, and ask an adult you trust to go with you."),
+    HL: ("Bachche ke saath hue shoshan ki report karein", "Kanoon ke hisaab se bachche ke shoshan ki report police ya Special Juvenile Police Unit ko dena zaroori hai. Jise bhi pata ho woh report kar sakta hai, bachcha khud bhi. Aap pehle Childline 1098 par call kar sakti hain, aur kisi bharosemand bade ko saath le ja sakti hain."),
+    HI: ("बच्चे के साथ हुए शोषण की रिपोर्ट करें", "कानून के अनुसार बच्चे के शोषण की रिपोर्ट पुलिस या विशेष किशोर पुलिस इकाई को देना ज़रूरी है। जिसे भी पता हो वह रिपोर्ट कर सकता है, बच्चा खुद भी। आप पहले चाइल्डलाइन 1098 पर कॉल कर सकती हैं, और किसी भरोसेमंद बड़े को साथ ले जा सकती हैं।"),
+})  # fmt: skip
+COMMITTEE_STEP = next((phase, ids[:1], text) for phase, _, ids, text in STEPS if ids[:1] == ["posh_2013_s9"])
 
 SUMMARY = {
     EN: "This is a general plan for this kind of problem. It was put together without AI, so it hasn't been matched to every detail you gave.",
@@ -162,14 +175,16 @@ class OfflinePlanner:
         if about_child(message):
             cited += ["pocso_2012_s19"]
         cited = self._in_force(cited, on)
-        steps = []
-        for phase, suits, ids, text in STEPS:
+        steps, plan = [], list(STEPS)
+        if about_child(message):
+            plan.insert(1, (CHILD_STEP[0], ALL, *CHILD_STEP[1:]))
+        for phase, suits, ids, text in plan:
             if not suits & set(topics):
                 continue
             # How to report follows today's law, even for an older incident.
             ids = self._in_force(ids, None)
             title, description = text[language]
-            limit = deadlines.for_sources(ids, self.rules.deadlines, on)
+            limit = deadlines.for_sources(ids, self.rules.deadlines, on, language)
             steps.append(
                 ActionStep(
                     step_number=len(steps) + 1, phase=phase, title=title, description=description, authority="",
@@ -192,7 +207,7 @@ class OfflinePlanner:
 
 ASKS: list[tuple[str, re.Pattern]] = [
     ("draft", _words(r"\b(?:write|draft|letter|complaint for me|application|likh\w*)\b|लिख|पत्र")),
-    ("deadline", _words(r"\b(?:deadline|time limit|how long|how many days|till when|too late|last date|kab tak)\b|कब तक|समय सीमा")),
+    ("deadline", _words(r"\b(?:deadline|time limit|how long|how many days|till when|too late|last date|kab tak|der (?:toh? )?(?:nahi )?ho)\b|कब तक|समय सीमा|देर (?:तो )?(?:नहीं )?हो")),
     ("evidence", _words(r"\b(?:evidence|proof|save|saboot|screenshots?)\b|सबूत")),
     ("where", _words(r"\b(?:where|who do i|whom|kahan|kaha|kidhar)\b|कहाँ|कहां")),
 ]

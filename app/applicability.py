@@ -75,6 +75,8 @@ def add_companions(
     for c in companions.values():
         have = {v.source_id for _, v in kept}
         parent = next((v for _, v in kept if v.source_id in c.when), None)  # "yes" comes before "maybe"
+        if parent and parent.fit is Fit.YES:  # not "maybe" on its own: she would then not see how to complain
+            kept = [(law, v.model_copy(update={"fit": Fit.YES, "missing_fact": None}) if v.source_id == c.source_id else v) for law, v in kept]
         if parent and c.source_id not in have:
             reason = c.reason.get(language.value, c.reason["english"])
             verdict = Verdict(source_id=c.source_id, fit=parent.fit, reason=reason, missing_fact=parent.missing_fact)
