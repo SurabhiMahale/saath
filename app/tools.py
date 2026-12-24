@@ -127,6 +127,7 @@ class Toolbox:
         self.evidence = {e["id"]: e for e in json.loads((folder / "evidence.json").read_text(encoding="utf-8"))}
         self.found: dict[str, RetrievedContext] = {}
         self.draft: DraftDocument | None = None
+        self.last_days: dict[date, date] = {}  # each last day that was worked out, and the date it is counted from
 
     def specs(self) -> list[dict]:
         ids = "; ".join(f"{d.id} ({d.title})" for d in self.rules.deadlines.values())
@@ -162,6 +163,7 @@ class Toolbox:
             for x in self.given[:2]:
                 text += f" If that was on {x:%d %B %Y}, the last day is about {last_day(d, x):%d %B %Y}: tell her."
             return text
+        self.last_days[last_day(d, start)] = start
         return text + f" Counted from {start}, the last day is about {last_day(d, start):%d %B %Y}. Tell her this date."
 
     def find_authority(self, a: FindAuthority) -> str:

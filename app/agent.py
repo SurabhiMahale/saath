@@ -204,6 +204,9 @@ class Agent:
                 except LLMError:
                     reply.safety = True  # nobody checked it for risk, so show the fixed note
             if not problems:
+                # The AI sometimes leaves out the last day it was given, and that date is what she needs.
+                missing = [x for x in box.last_days if x not in dates(text)]
+                text = " ".join([text, *(deadlines.counted(box.last_days[x], x, reply.language) for x in missing)])
                 reply.text, reply.draft, reply.sources, reply.answered = text, box.draft, list(box.found.values()), True
                 return
             if repaired:

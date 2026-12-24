@@ -13,6 +13,7 @@ from app.rules import load_rules
 from app.schema import ReplyLanguage
 from app.tools import Toolbox
 from tests.helpers import TODAY, FakeEngine, about, plan, step, verdict
+from tests.test_agent_api import agent, says, uses
 from tests.test_answer import Reply, fake_models  # noqa: F401
 
 CHILD = "I am 15. My cousin shows me dirty videos and makes me touch him."
@@ -112,3 +113,13 @@ def test_every_time_limit_reads_well_in_each_language(corpus):
     for d in load_rules(corpus).deadlines.values():
         hindi, hinglish = describe(d, language=ReplyLanguage.HINDI), describe(d, language=ReplyLanguage.HINGLISH)
         assert f"{d.amount} " in hindi and f"{d.amount} " in hinglish and " months" not in hindi + hinglish
+
+
+@pytest.mark.parametrize("language, added", [
+    ("english", "Counted from 01 December 2026, the last day is about 01 March 2027."),
+    ("hindi", "1 दिसंबर 2026 से गिनें तो आखिरी दिन लगभग 1 मार्च 2027 है।"),
+])  # fmt: skip
+def test_the_last_day_is_added_if_the_ai_leaves_it_out(corpus, language, added):
+    turns = [uses("calculate_deadline", deadline_id="posh_complaint"), says("You have 3 months from the last incident.")]
+    bot, _ = agent(FakeEngine(), *turns, read=about(language=language))
+    assert bot.respond("My manager touches me", "When is my deadline?", date(2026, 12, 1), TODAY).text == f"You have 3 months from the last incident. {added}"
