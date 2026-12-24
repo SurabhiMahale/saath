@@ -14,7 +14,7 @@ Legal information for women in India facing abuse or harassment: which laws appl
 
 | A plan with steps and deadlines | Each law, with its official text | On a phone |
 |---|---|---|
-| <img src="docs/images/plan.png" width="380" alt="Action plan: stay safe, save records, complain at work"> | <img src="docs/images/law.png" width="380" alt="Section 9 of the workplace harassment law, with why it is here and its text"> | <img src="docs/images/phone.png" width="150" alt="The same plan on a phone in dark mode"> |
+| <img src="docs/images/plan.png" width="380" alt="Action plan: save messages, complain at work, report to the police"> | <img src="docs/images/law.png" width="380" alt="Section 9 of the workplace harassment law, with why it is here and its text"> | <img src="docs/images/phone.png" width="150" alt="The same plan on a phone in dark mode"> |
 
 ```
 danger check -> hide personal details -> understand -> search laws -> does each law fit? -> write -> check -> show
