@@ -80,6 +80,45 @@ def test_useful_facts_are_kept(text):
     assert hide(text) == (text, [])
 
 
+@pytest.mark.parametrize(
+    "text, safe",
+    [
+        ("Kavita told Rakesh about it and Sunil saw us.", "[name] told [name] about it and [name] saw us."),
+        ("rakesh ne mujhe maara, phir suresh bhi aaya", "[name] ne mujhe maara, phir [name] bhi aaya"),
+        ("राकेश ने मुझे मारा और सुनीता ने देखा", "[name] ने मुझे मारा और [name] ने देखा"),
+        ("Zubin hit me when I was alone", "[name] hit me when I was alone"),  # not in the list: found by the words around it
+        ("I was working with Thangam that day", "I was working with [name] that day"),
+        ("Rakesh Zorabian follows me", "[name] follows me"),
+        ("He lives at flat 12 MG Road Pune", "He lives at [address] Pune"),
+        ("We live on 14/2 Sarojini Nagar, Delhi", "We live on [address], Delhi"),
+        ("Come to B-204, Green Park Society", "Come to [address]"),
+        ("Our home is in Pune - 411001", "Our home is in Pune[pin code]"),
+        ("house 45 is his", "[address] is his"),
+        ("vikram sharma is my manager", "[name] is my manager"),
+        ("Arvind and Sushila throw food at me", "[name] and [name] throw food at me"),
+    ],
+)
+def test_names_and_addresses_in_ordinary_sentences_are_hidden(text, safe):
+    assert hide(text)[0] == safe
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I moved from Patiala to Coimbatore in April. Mumbai police told me to go back.",  # the city decides which court
+        "My husband hit me. Nobody told me about the law. Yesterday he came again.",
+        "asha hai ki mujhe khushi milegi, ram jaane",  # everyday words that are also names
+        "He locked me in the room 2 days ago and wants 500000 rupees",
+        "मुझे विकास और प्रकाश की कविता पसंद है",
+        "WhatsApp messages came from Facebook in March. HR refused my complaint.",
+        "The Internal Committee asked Police to help. Section 498A, BNS 85.",
+        "House rules are strict. Block him on every app.",
+    ],
+)
+def test_places_dates_and_everyday_words_are_not_hidden(text):
+    assert hide(text) == (text, [])
+
+
 def ids(lines):
     return [h.id for h in lines]
 

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type Step = { name: string; text: string; ai: boolean; again?: string };
 const STEPS: Step[] = [
   { name: "Danger check", ai: false, text: "Looks for danger phrases in English, Hinglish and Hindi, and shows helplines even if the AI is down." },
-  { name: "Privacy", ai: false, text: "Hides phone numbers, emails, ID numbers and common name patterns before the AI reads anything." },
+  { name: "Privacy", ai: false, text: "Hides phone numbers, emails, ID numbers, and many names and addresses, before the AI reads anything." },
   { name: "Understand", ai: true, text: "Finds the language, intent, date and each separate problem. Harmful requests stop here with a fixed refusal." },
   { name: "Search", ai: false, text: "Finds laws by meaning, plus exact words when a section is named. Only laws in force on the incident date can appear." },
   { name: "Fit check", ai: true, text: "Compares each law with the facts and drops those that don’t fit.", again: "Nothing fits? Search once more, wider." },

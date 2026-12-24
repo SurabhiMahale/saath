@@ -27,7 +27,7 @@ User message
     |
 [1] Danger (code)          phrases in 3 languages --> 112 / 181 shown, then continue
     |
-[2] Privacy (code)         names, phones, IDs -> [name], [phone]. If this fails, nothing is sent
+[2] Privacy (code)         names, addresses, phones, IDs -> [name], [phone]. If this fails, nothing is sent
     |
 [3] Understand (AI)        language, intent, danger, date, under 18?, missing facts, 1-3 searches
     |        \
@@ -140,7 +140,7 @@ Enforced by the prompt and a banned-phrase check in code.
 | Prompt injection | Labels, fixed refusals, no stored user data | `check_guardrails` | New wording may get the wrong label |
 | Used by an abuser | Refusals, drafts from confirmed facts | `check_guardrails` | He can pretend to be her |
 | Someone else opens her phone | Tab-only history, Quick exit | Browser check | Browser history remains |
-| Personal details sent to Google | Hidden by code first | Tests | Unusual names can be missed |
+| Personal details sent to Google | Hidden by code first: fixed patterns, a list of common names, and the words around a name | Tests | On 20 new examples it hid 13 at first try. Unusual names, and addresses in small letters, can be missed |
 | AI down or slow | Backups, offline plans | Tests | Offline plans are general |
 
 ## 4. Data
