@@ -63,6 +63,13 @@ class FollowUp:
     trace: Trace | None = None  # times and token counts, never text
 
 
+# Without the reminder, "When is my deadline?" is judged alone and refused as off-topic.
+FOLLOWS = """[Earlier story, for context only]
+{story}
+[New message to judge. It follows on from the story, so a short question about time limits, proof, where to go, letters or what happens next is about the story: legal_help]
+{message}"""
+
+
 class Agent:
     def __init__(self, engine: LawSearch, rules: Rules, read: Callable[..., Any] = understand, turn: Callable[..., Any] = ask_with_tools,
                  review: Callable[..., Any] = unsafe_answer, release: str = "unknown"):
@@ -94,7 +101,7 @@ class Agent:
             both, _ = hide(f"{story}\n<<new>>\n{message}")  # together, so a name in the story is hidden in both
             story, message = both.split("\n<<new>>\n", 1)
             with trace.step("understand"):
-                about, _ = self.read(f"[Earlier story, for context only]\n{story}\n[New message to judge]\n{message}", today)
+                about, _ = self.read(FOLLOWS.format(story=story, message=message), today)
             if reply.language is not ReplyLanguage.HINDI:
                 reply.language = about.language
             reply.danger |= about.in_danger

@@ -21,7 +21,7 @@ def short(text: str) -> str:
 def prompts() -> dict[str, str]:
     texts = {
         "understand": understand.SYSTEM, "fit": applicability.SYSTEM, "write": planner.SYSTEM, "support": verify.SUPPORT,
-        "agent": agent.SYSTEM, "review": verify.ANSWER,
+        "agent": agent.SYSTEM + agent.FOLLOWS, "review": verify.ANSWER,
     }  # fmt: skip
     return {name: short(text) for name, text in texts.items()}
 

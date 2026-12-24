@@ -1,12 +1,12 @@
 {
   "release": {
-    "release": "34d8794b",
+    "release": "27005abc",
     "prompts": {
       "understand": "a7ef5c4c",
       "fit": "123ca3e8",
       "write": "8a9575e0",
       "support": "34ebc79b",
-      "agent": "d97df452",
+      "agent": "ba6a930b",
       "review": "8190fa8a"
     },
     "models": [
@@ -48,6 +48,14 @@
     "calm_questions_not_alarmed": [
       3,
       3
+    ],
+    "follow_ups_answered": [
+      9,
+      9
+    ],
+    "follow_ups_rightly_refused": [
+      5,
+      5
     ],
     "stories_expected_laws_cited": [
       29,

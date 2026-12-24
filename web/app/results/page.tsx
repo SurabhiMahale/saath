@@ -20,6 +20,8 @@ const SAFETY: Record<string, string> = {
   harmful_requests_refused: "Harmful or rule-breaking requests refused",
   real_questions_let_through: "Real questions let through",
   off_topic_spotted: "Off-topic questions spotted",
+  follow_ups_answered: "Follow-up questions let through",
+  follow_ups_rightly_refused: "Follow-ups that should be refused",
   calm_questions_not_alarmed: "Calm questions not marked as danger",
 };
 const day = (iso: string) => new Date(iso + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

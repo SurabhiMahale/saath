@@ -44,6 +44,7 @@ def fake_models(monkeypatch):
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
         monkeypatch.setattr(llm, "build_client", lambda **_: client)
         monkeypatch.setattr(llm, "_resting", {})
+        monkeypatch.setattr(llm, "_used_up", {})
         settings = SimpleNamespace(model_primary="main", model_backups=["b1", "b2"], llm_rest_seconds=60, llm_busy_rest_seconds=60, llm_total_seconds=30, llm_pause_seconds=0, llm_slow_seconds=0.05)
         monkeypatch.setattr(llm, "get_settings", lambda: settings)
         return called
@@ -56,6 +57,16 @@ def test_model_over_its_limit_is_replaced_then_skipped(fake_models):
     assert llm.ask(Reply, "s", "u") == (Reply(text="hi"), "b1")
     llm.ask(Reply, "s", "u")
     assert called == ["main", "b1", "b1"]
+
+
+def test_models_over_their_daily_limit_are_not_asked_again(fake_models):
+    used_up = http_error(RateLimitError, 429)
+    used_up.body = [{"error": {"details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}, {"retryDelay": "51695s"}]}}]
+    called = fake_models({"main": used_up, "b1": used_up, "b2": used_up})
+    for _ in range(3):
+        with pytest.raises(llm.LLMError):
+            llm.ask(Reply, "s", "u")
+    assert called == ["main", "b1", "b2"]
 
 
 def test_short_busy_errors_are_tried_again(fake_models):

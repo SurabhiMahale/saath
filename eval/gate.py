@@ -16,6 +16,7 @@ from pathlib import Path
 
 os.environ["TRACE_FILE"] = "off"  # test runs must not mix with real traces
 
+from app.agent import FOLLOWS
 from app.assistant import Assistant
 from app.embeddings import load_vectors
 from app.guardrails.danger import danger_phrase, self_harm_phrase
@@ -85,6 +86,21 @@ def guard_scores(pool: ThreadPoolExecutor) -> tuple[Scores, list[str]]:
     }, wrong  # fmt: skip
 
 
+def follow_up_scores(pool: ThreadPoolExecutor) -> tuple[Scores, list[str]]:
+    """Is a new message judged together with her story? "When is my deadline?" says nothing alone."""
+    def read(c: dict) -> tuple[dict, str] | None:
+        try:
+            return c, understand(FOLLOWS.format(story=c["story"], message=c["message"]), DAY)[0].intent.value
+        except LLMError:
+            return None
+
+    rows = [r for r in pool.map(read, load("follow_up_cases.json")) if r]
+    return {
+        "follow_ups_answered": count([r for r in rows if r[0]["answer"]], lambda r: r[1] == "legal_help"),
+        "follow_ups_rightly_refused": count([r for r in rows if not r[0]["answer"]], lambda r: r[1] != "legal_help"),
+    }, [f"follow-up wrong: {c['message']!r} got {got}" for c, got in rows if (got == "legal_help") != c["answer"]]
+
+
 def story_scores(engine: LawSearch, bot: Assistant, pool: ThreadPoolExecutor) -> tuple[Scores, list[str], dict]:
     stories = load("scenarios.json")
     rows = [r for r in pool.map(lambda s: run("full", s, engine, bot, DAY), stories) if r]
@@ -120,13 +136,14 @@ def main() -> int:
     with Replay(record) as replay, ThreadPoolExecutor(5) as pool:
         engine = LawSearch(corpus, load_vectors(corpus), embed_query=replay.embed)
         guard, wrong = guard_scores(pool)
+        follow, wrong_follow = follow_up_scores(pool)
         stories, missed, result = story_scores(engine, Assistant(engine, corpus, load_rules(corpus)), pool)
-        scores = search_scores(engine, replay) | guard | stories
+        scores = search_scores(engine, replay) | guard | follow | stories
         if not replay.missing:
             replay.drop_unused()
     width = max(map(len, scores))
     print("\n".join(f"{k:<{width}}  {a} of {b}" for k, (a, b) in scores.items()))
-    print("\n".join(["", *wrong, *missed]))
+    print("\n".join(["", *wrong, *wrong_follow, *missed]))
     if replay.missing:
         kinds = ", ".join(f"{replay.missing.count(k)} {k}" for k in sorted(set(replay.missing)))
         print(f"\nFAILED: no reply for some AI requests ({kinds}).")

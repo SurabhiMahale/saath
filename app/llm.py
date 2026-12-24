@@ -2,6 +2,7 @@
 
 import logging
 import queue
+import re
 import time
 from collections import deque
 from collections.abc import Callable
@@ -43,6 +44,18 @@ def _client(key: str, base_url: str, timeout: float, retries: int) -> OpenAI:
     return OpenAI(api_key=key, base_url=base_url, timeout=timeout, max_retries=retries)
 
 
+_used_up: dict[str, float] = {}  # models over their daily limit, and when to try them again
+
+
+def _daily_limit(error: Exception) -> float:
+    """Seconds until a daily limit ends, or 0 if this is another kind of limit. An hour at most, in case the wait is wrong."""
+    text = str(getattr(error, "body", None) or error)
+    if "PerDay" not in text:
+        return 0
+    wait = re.search(r"retryDelay\W+(\d+)", text)
+    return min(float(wait[1]), 3600) if wait else 3600
+
+
 def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: str | None, timeout: float | None) -> tuple[R, str]:
     """Run `call` on the first model that works. Returns its result and the model name. `call` returns a result and its token count.
 
@@ -55,7 +68,9 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
     if client is None:
         raise LLMError("no API key")
     first = model or s.model_primary
-    names = [first, *(m for m in s.model_backups if m != first)]
+    names = [n for n in dict.fromkeys([first, *s.model_backups]) if _used_up.get(n, 0) <= time.monotonic()]
+    if not names:
+        raise LLMError("daily limit reached")  # at once, so she gets the ready-made plan without waiting
     awake = [n for n in names if _resting.get(n, 0) <= time.monotonic()]
     # Most "busy" errors last about a second, so go round again. None means: pause before the next round.
     # Resting models get a turn only in the later rounds, and a model over its limit gets no second turn.
@@ -115,6 +130,8 @@ def _first_working(call: Callable[[OpenAI, str], tuple[R | None, Any]], model: s
             reason = type(error).__name__  # timeouts are a kind of APIConnectionError
             if isinstance(error, RateLimitError):
                 over_limit.add(name)
+                if wait := _daily_limit(error):
+                    _used_up[name] = time.monotonic() + wait
             if isinstance(error, InternalServerError):
                 overloaded.add(name)
             # The next step of the answer then starts with a model that works.

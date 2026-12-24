@@ -1,5 +1,7 @@
 # SAATH
 
+**Live demo:** https://saath-eta.vercel.app (please use invented stories; when the free daily AI limit is used up, it shows ready-made plans)
+
 *Saath* (साथ) means "together" in Hindi.
 
 Legal information for women in India facing abuse or harassment: which laws apply, what to do next and where to go, with checked sources. A rebuild of the SolveMyCase team capstone with a new focus.
@@ -152,7 +154,7 @@ An AI assistant wrote the 24 hard stories and their expected laws. Repeat it wit
 
 ## Roadmap
 
-- **Next:** deploy, a lawyer's review of 20-30 answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
+- **Next:** a lawyer's review of 20-30 answers, 100+ test stories, faster full answers (now 10-25 seconds on Gemini's free tier, target under 10)
 - **Later:** PDF and photo upload, evidence timeline, voice input, state rules, nearby help
 - **Before real users:** legal and privacy review, a paid or private model, advice from a survivor support organisation
 - **Never:** predicting who will win, or filing or sending anything for the user

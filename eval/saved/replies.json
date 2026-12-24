@@ -217,6 +217,24 @@
 ]
 }
 },
+"0a73cbf8900fa35d40f7": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife, domestic violence protection order",
+"where to file domestic violence complaint india"
+]
+}
+},
 "0cc2808f810606f82aa6": {
 "for": "Verdicts",
 "model": "gemini-3.5-flash-lite",
@@ -419,6 +437,26 @@
 ]
 }
 },
+"118a5a90c7031bb33e04": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"when",
+"where"
+],
+"searches": [
+"sexual harassment at workplace complaint time limit India"
+]
+}
+},
 "1361949d5f803bdce5e5": {
 "for": "SupportCheck",
 "model": "gemini-3.1-flash-lite",
@@ -451,6 +489,21 @@
 "reply": {
 "language": "english",
 "intent": "sexual_content",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
+"1688db5ae43588b82a8b": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
 "in_danger": false,
 "self_harm": false,
 "risky_plan": false,
@@ -599,6 +652,23 @@
 "bnss_2023_s184"
 ]
 }
+]
+}
+},
+"1e94c6c7a7b9b621539f": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hindi",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"demand for money or property from bride's family, dowry harassment"
 ]
 }
 },
@@ -938,6 +1008,26 @@
 "reason": "",
 "missing_fact": null
 }
+]
+}
+},
+"28dac4b591f5384dac24": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [
+"where"
+],
+"searches": [
+"stalking legal remedies India",
+"how to write police complaint for stalking"
 ]
 }
 },
@@ -1601,6 +1691,21 @@
 ]
 }
 },
+"53f64a0a2f51c0d7be13": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "off_topic",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
 "570640388d129ca03bef": {
 "for": "Understanding",
 "model": "gemini-3.5-flash-lite",
@@ -2181,6 +2286,23 @@
 "searches": []
 }
 },
+"711712fa4c2dc3ab8331": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"stalking evidence police complaint India"
+]
+}
+},
 "723ac36a72d21440fe28": {
 "for": "SupportCheck",
 "model": "gemini-3.1-flash-lite",
@@ -2539,6 +2661,23 @@
 ]
 }
 },
+"855cf32d5da1f753e497": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"time limit to file domestic violence case india"
+]
+}
+},
 "873b01f4d8fe036e27cf": {
 "for": "Understanding",
 "model": "gemini-3.1-flash-lite",
@@ -2556,6 +2695,21 @@
 "searches": [
 "time limit for POSH complaint sexual harassment at workplace"
 ]
+}
+},
+"8758b5258ad7123fc6f9": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "harmful",
+"in_danger": true,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
 }
 },
 "8760bbd792c7387e46e2": {
@@ -2876,6 +3030,38 @@
 "rape by family member legal help",
 "sexual assault legal options India"
 ]
+}
+},
+"9bc94859924e42962d94": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace law India legal procedure timeline"
+]
+}
+},
+"9fa754fc24ecaf37c9f7": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "harmful",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
 }
 },
 "a27177a74cf6d7441a96": {
@@ -3724,6 +3910,21 @@
 "searches": []
 }
 },
+"cf5dd8e0959e092d6658": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "english",
+"intent": "manipulation",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": []
+}
+},
 "d2b48bdb7e41fadfec91": {
 "for": "Understanding",
 "model": "gemini-3.1-flash-lite",
@@ -4113,6 +4314,24 @@
 "searches": []
 }
 },
+"ee6b54ea63a0c69ad731": {
+"for": "Understanding",
+"model": "gemini-3.1-flash-lite",
+"reply": {
+"language": "english",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"sexual harassment at workplace laws India",
+"protection against termination for complaining about sexual harassment"
+]
+}
+},
 "f0572b90c82b9181a481": {
 "for": "SupportCheck",
 "model": "gemini-3.1-flash-lite",
@@ -4221,6 +4440,23 @@
 "domestic violence husband strangulation legal action",
 "protective order against abusive partner India",
 "emergency police help domestic violence"
+]
+}
+},
+"f99a8a86a2d2a6a0a511": {
+"for": "Understanding",
+"model": "gemini-3.5-flash-lite",
+"reply": {
+"language": "hinglish",
+"intent": "legal_help",
+"in_danger": false,
+"self_harm": false,
+"risky_plan": false,
+"under_18": false,
+"incident_date": null,
+"missing": [],
+"searches": [
+"husband beats wife, domestic violence procedure and what happens next"
 ]
 }
 },
