@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowRight, Briefcase, CalendarDays, EyeOff, Gem, House, LogOut, ScrollText, UserRoundX, WifiOff } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowUp, Briefcase, EyeOff, Gem, House, LogOut, ScrollText, UserRoundX, WifiOff } from "lucide-react";
+import { useRef, useState } from "react";
 import Conversation from "@/components/Conversation";
 import { useMode } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
+import { DateChip } from "@/components/ui/date-chip";
 import { useChats } from "@/lib/chats";
+import { sends } from "@/lib/utils";
 
 const TOPICS = [
   { name: "Violence at home", help: "Hitting, threats, control", icon: House, story: "मेरे पति मुझे मारते हैं और घर से निकालने की धमकी देते हैं।" },
@@ -24,9 +26,14 @@ export default function Home() {
   const { open, start, remove } = useChats();
   const [text, setText] = useState("");
   const [on, setOn] = useState("");
-  const [today, setToday] = useState<string>();
   const box = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => setToday(new Date().toLocaleDateString("en-CA")), []); // the page is built ahead of time, on another day
+
+  const submit = () => {
+    if (!text.trim()) return;
+    start(text.trim(), on, offline);
+    setText("");
+    setOn("");
+  };
 
   if (open) return <Conversation key={open.id} chat={open} onEdit={() => { setText(open.turns[0].text); setOn(open.on); remove(open.id); setTimeout(() => box.current?.focus()); }} />;
   return (
@@ -37,17 +44,22 @@ export default function Home() {
         <p className="mt-3 max-w-xl text-lg text-soft sm:mx-auto">Find out which Indian laws may protect you, what you can do next, and where to go.</p>
       </div>
 
-      <form className="mt-8 rounded-[1.75rem] border bg-card p-3 shadow-[0_18px_50px_-24px_var(--glow)] transition-colors focus-within:border-rose" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { start(text.trim(), on, offline); setText(""); setOn(""); } }}>
+      <form className="mx-auto mt-8 max-w-3xl" onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <label htmlFor="story" className="sr-only">What happened?</label>
-        <textarea ref={box} id="story" rows={4} maxLength={6000} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)}
-          placeholder="Write in English, Hindi or Hinglish. Say what happened, when, and who did it, without real names."
-          className="field-sizing-content block max-h-96 min-h-32 w-full resize-none bg-transparent p-3 text-[1.0625rem] outline-none placeholder:text-soft" />
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-2">
-          <label htmlFor="on" className="flex min-h-11 flex-wrap items-center gap-x-2 rounded-2xl bg-muted px-4 text-sm max-sm:w-full max-sm:py-2 text-soft">
-            <CalendarDays aria-hidden className="size-4" />Last happened (optional)
-            <input id="on" type="date" max={today} value={on} onChange={(e) => setOn(e.target.value)} className="min-h-9 bg-transparent font-semibold text-ink" />
-          </label>
-          <Button type="submit" className="max-sm:w-full" disabled={!text.trim()}>Get my plan<ArrowRight aria-hidden /></Button>
+        <div onClick={(e) => { if (e.target === e.currentTarget) box.current?.focus(); }}
+          className="cursor-text rounded-[1.75rem] border-2 bg-card p-2 shadow-[0_12px_40px_-20px_var(--glow)] transition-[border-color,box-shadow] focus-within:border-rose focus-within:shadow-[0_0_0_4px_var(--glow)]">
+          <textarea ref={box} id="story" rows={1} maxLength={6000} autoComplete="off" aria-describedby="story-help" value={text} onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (sends(e)) { e.preventDefault(); submit(); } }}
+            placeholder="Tell SAATH what happened"
+            className="field-sizing-content block max-h-80 min-h-12 w-full resize-none bg-transparent px-3 py-2.5 text-[1.0625rem] outline-none placeholder:text-soft" />
+          <div className="flex items-center justify-between gap-2">
+            <DateChip label={on ? "Last happened" : "When did it last happen?"} value={on} onChange={setOn} describedBy="date-help" />
+            <Button type="submit" size="icon" aria-label="Get my plan" title="Get my plan" className="shrink-0" disabled={!text.trim()}><ArrowUp aria-hidden className="size-5!" /></Button>
+          </div>
+        </div>
+        <div className="mt-3 space-y-1 text-sm text-soft sm:text-center">
+          <p id="story-help">English, Hindi or Hinglish. Please don’t use real names. <span className="hidden pointer-fine:inline"><b>Enter</b> sends, <b>Shift + Enter</b> adds a line.</span></p>
+          <p id="date-help">The date is optional. It helps find the right law and your last date to complain.</p>
         </div>
       </form>
       <p className="mt-4 text-sm text-soft sm:text-center">

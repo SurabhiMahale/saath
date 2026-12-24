@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, inputStyle } from "@/components/ui/parts";
 import type { Early, FollowUp } from "@/lib/api";
 import { planOf, useChats, waiting, type Chat, type Turn } from "@/lib/chats";
+import { sends } from "@/lib/utils";
 
 const STAGES: [string, string][] = [
   ["danger", "Check if you are safe"], ["privacy", "Hide personal details"], ["understand", "Read your story"], ["search", "Find the laws"],
@@ -56,7 +57,7 @@ export default function Conversation({ chat, onEdit }: { chat: Chat; onEdit: () 
           <label htmlFor="ask" className="sr-only">Your message</label>
           <div className="flex items-end gap-2 rounded-3xl border bg-card p-2 shadow-[0_8px_30px_-12px_var(--glow)] focus-within:border-rose">
             <textarea id="ask" rows={1} autoComplete="off" maxLength={2000} value={text} onChange={(e) => setText(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(text); } }}
+              onKeyDown={(e) => { if (sends(e)) { e.preventDefault(); send(text); } }}
               placeholder={plan ? "Ask a follow-up question" : "Write a message"}
               className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 outline-none placeholder:text-soft" />
             <Button type="submit" size="icon" aria-label="Send" className="shrink-0" disabled={busy || !text.trim()}><SendHorizontal aria-hidden /></Button>
